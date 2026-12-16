@@ -138,3 +138,20 @@ def test_star_minimum_lot_and_small_full_exit():
     p.bars.loc[(slice(d[2], None), code), ["preclose", "open", "close"]] = 20
     assert run(p, Config(cash=10_000)).daily.holdings.max() == 0
     assert list(run(p, Config(cash=20_000)).orders.quantity) == [200, 100]
+
+
+def test_odd_lot_rounding_does_not_compound_in_hku():
+    from fishbowl.engine import run
+
+    h = pytest.importorskip("hikyuu")
+    p, d, c = sample(2)
+    # Simulated share conversion: 10,000 shares become 20,342 shares.
+    for code in c[:2]:
+        p.bars.loc[(d[2], code), "preclose"] = 100000 / 20342
+        p.bars.loc[(d[3], code), "open"] = 5.0175
+    cfg = Config(slip=0)
+    result = run(p, cfg, hku=h)
+    plain = run(p, cfg)
+    pd.testing.assert_frame_equal(result.daily, plain.daily)
+    assert list(result.orders.quantity.tail(2)) == [20342, 20342]
+    assert result.orders.price.iloc[-1] == 5.0175

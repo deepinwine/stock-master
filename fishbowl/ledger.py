@@ -11,7 +11,7 @@ class Ledger:
     def date(self, day):
         return self.h.Datetime(int(day.strftime("%Y%m%d")))
 
-    def book(self, day, code, price, delta, fee, action=False):
+    def book(self, day, code, price, delta, fee, action=False, *, gross=None):
         date = self.date(day)
         if code not in self.stocks:
             s = self.h.Stock(code[:2], code[2:], code)
@@ -31,13 +31,20 @@ class Ledger:
                 self.tm.checkin(date, fee)
         else:
             trade = self.tm.buy if delta > 0 else self.tm.sell
+            # Odd lots can land at half a cent. Hikyuu rounds half up while
+            # NumPy uses ties to even. Mirror the engine's settled consideration
+            # only at that boundary; the order log keeps the quoted price.
+            if gross is not None and self.h.roundEx(price * abs(delta), 2) != gross:
+                if abs(price * abs(delta) - gross) > 0.00500001:
+                    raise ValueError("Gross amount differs by more than half a cent")
+                price = gross / abs(delta)
             trade(date, s, price, abs(delta))
             if fee > 0:
                 self.tm.checkout(date, fee)
 
     def verify(self, day, code, quantity, cash):
         actual = self.tm.get_hold_num(self.date(day), self.stocks[code])
-        if actual != quantity or abs(self.tm.current_cash - cash) > 0.011:
+        if actual != quantity or abs(self.tm.current_cash - cash) >= 0.005:
             raise RuntimeError(
                 f"Hikyuu mismatch {day} {code}: {actual} vs {quantity}, cash {self.tm.current_cash} vs {cash}"
             )

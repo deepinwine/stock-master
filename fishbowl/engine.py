@@ -150,7 +150,7 @@ def run(panel, cfg, start=None, end=None, hku=None):
             cash = round(cash - sign * value - fee, 2)
             turnover += value
             if ledger:
-                ledger.book(day, code, price, sign * num, fee)
+                ledger.book(day, code, price, sign * num, fee, gross=value)
                 ledger.verify(day, code, (pos[code].qty if code in pos else 0) + sign * num, cash)
             record(code, signal, side, why, "filled", num, price, fee)
             return num, price, value + sign * fee
