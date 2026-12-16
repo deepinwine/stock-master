@@ -118,3 +118,14 @@ def test_bailian_maps_on_first_tradable_day_of_new_shares():
     idx = pd.DataFrame({"index": a.close, "benchmark": a.close}, index=a.index)
     p = build(idx, {"SH600631": a}, {d: {"SH600631"} for d in a.index})
     assert p.exchanges.get(pd.Timestamp("2011-08-31")) == [("SH600631", "SH600827", 0.861)]
+
+
+@pytest.mark.parametrize("last,expected", [(2.68377601, 2.68377600), (2.68377603, 2.68377602)])
+def test_half_tick_mean_rounds_to_even_on_both_paths(last, expected):
+    h = pytest.importorskip("hikyuu")
+    a = bars(20)
+    a.loc[a.index[-20:-10], "close"] = last - 1e-8
+    a.loc[a.index[-10:], "close"] = last
+    a["preclose"] = a.close.shift().fillna(a.close.iloc[0])
+    for backend in (h, None):
+        assert signals.features(a, backend).ma20.iloc[-1] == expected

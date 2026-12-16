@@ -5,12 +5,17 @@ import pandas as pd
 
 
 def _average(series, n, hku):
+    # All prices and ranges are in 1e-8 ticks. Accumulate integers so that
+    # a mathematical half tick cannot drift to opposite sides of a tie.
+    ticks = (series * 1e8).round()
     if hku is None:
-        return series.rolling(n).mean()
-    indicator = hku.MA(hku.PRICELIST(series.to_numpy(dtype=float)), n)
-    values = indicator.to_np()["value0"].copy()
-    values[: n - 1] = np.nan
-    return pd.Series(values, index=series.index)
+        mean = ticks.rolling(n).mean()
+    else:
+        indicator = hku.MA(hku.PRICELIST(ticks.to_numpy(dtype=float)), n)
+        values = indicator.to_np()["value0"].copy()
+        values[: n - 1] = np.nan
+        mean = pd.Series(values, index=series.index)
+    return mean.round() / 1e8
 
 
 def budgets(index):
