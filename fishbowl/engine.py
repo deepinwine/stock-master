@@ -17,6 +17,7 @@ class Panel:
     limits: dict
     benchmark: pd.Series
     exchanges: dict = field(default_factory=dict)
+    budgets: dict = field(default_factory=dict)
 
     @cached_property
     def quotes(self):
@@ -49,6 +50,27 @@ class Result:
     plans: pd.DataFrame
 
 
+def schedule(frames, cadence):
+    """Use all weekly anchors, including unavailable weeks and dates before the run."""
+    days = pd.DatetimeIndex(sorted(frames))
+    if cadence == "monthly":
+        days = days[~days.to_period("M").duplicated()]
+    elif cadence == "biweekly":
+        days = days[(days - pd.Timestamp("2010-01-04")).days % 14 < 7]
+    return set(days)
+
+
+def allocation(panel, day, cfg):
+    if cfg.allocation == "legacy":
+        return (panel.limits[day] if cfg.market else 10), 0.1
+    if cfg.allocation == "flat":
+        return 10, 0.05
+    budget = panel.budgets.get(day, {}).get(cfg.allocation, np.nan)
+    if not 0 < budget <= 1:
+        raise ValueError(f"Invalid market budget on {day}")
+    return 10, budget / 10
+
+
 def run(panel, cfg, start=None, end=None, hku=None):
     cal = panel.benchmark.index
     dates = cal[(cal >= pd.Timestamp(start or cal[0])) & (cal <= pd.Timestamp(end or cal[-1]))]
@@ -62,6 +84,7 @@ def run(panel, cfg, start=None, end=None, hku=None):
     orders, closed, daily, holdings, plans = [], [], [], [], []
     exits = {}
     buys = {}
+    decisions = schedule(panel.frames, cfg.cadence)
     for i in cal.get_indexer(dates):
         day = cal[i]
         turnover = 0.0
@@ -158,13 +181,19 @@ def run(panel, cfg, start=None, end=None, hku=None):
         # Retry full exits. Reductions and purchases expire after one opening.
         reductions = {}
         desired = {}
-        for c, (signal, *_) in buys.items():
+        for c, (signal, *_, weight) in buys.items():
             if tradable(c):
                 existing = pos[c].qty if c in pos else 0
-                diff = wealth * 0.1 / mark(c) - existing
-                if existing and (abs(diff) * mark(c) / wealth <= cfg.rebalance_band or diff < 0):
-                    if diff < 0 and abs(diff) * mark(c) / wealth > cfg.rebalance_band:
-                        reductions[c] = (signal, "reduce", int(-diff / 100) * 100)
+                diff = wealth * weight / mark(c) - existing
+                band = (
+                    cfg.rebalance_band
+                    if cfg.allocation == "legacy"
+                    else (0.2 * weight if cfg.retention == "wide" else cfg.band)
+                )
+                if existing and abs(diff) * mark(c) / wealth <= band:
+                    continue
+                if diff < 0:
+                    reductions[c] = (signal, "reduce", int(-diff / 100) * 100)
                     continue
                 desired[c] = int(diff / 100) * 100
         for c, (signal, why, num) in {**reductions, **exits}.items():
@@ -191,7 +220,7 @@ def run(panel, cfg, start=None, end=None, hku=None):
                 )
                 del pos[c]
                 exits.pop(c, None)
-        for c, (signal, kind, limit, atr, reference) in buys.items():
+        for c, (signal, kind, limit, atr, reference, _) in buys.items():
             if not tradable(c) or quote("can_buy", c) != 1:
                 record(c, signal, "buy", kind, "blocked")
                 continue
@@ -232,16 +261,19 @@ def run(panel, cfg, start=None, end=None, hku=None):
             cap = panel.limits[day]
             if cap is None:
                 paused = True
+            elif day not in decisions:
+                for c in sorted(pos.keys() - set(panel.frames[day].index)):
+                    exits.setdefault(c, (day, "eligibility", None))
             else:
-                cap = cap if cfg.market else 10
+                cap, weight = allocation(panel, day, cfg)
                 frame = panel.frames[day]
                 ages = {c: i + 1 - p.start for c, p in pos.items()}
                 target = select(frame, pos, cap, cfg, blocked=exits, ages=ages)
                 for c in sorted(pos.keys() - target.keys()):
                     exits.setdefault(c, (day, "rotation", None))
                 for c, kind in target.items():
-                    buys[c] = (day, kind, cap, frame.at[c, "atr"], quote("close", c))
-                plans.append((day, cap, " ".join(target), 1 - 0.1 * len(target)))
+                    buys[c] = (day, kind, cap, frame.at[c, "atr"], quote("close", c), weight)
+                plans.append((day, cap, " ".join(target), 1 - weight * len(target)))
         daily.append((day, nav, cash, len(pos), turnover, paused, panel.benchmark.at[day]))
     return Result(
         pd.DataFrame(

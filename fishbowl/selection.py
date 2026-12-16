@@ -20,20 +20,32 @@ class Config:
     min_fee: float = 5
     stamp: float = 0.001
     retention: str = "normal"
+    allocation: str = "legacy"
+    cadence: str = "weekly"
 
     @property
     def rank_field(self):
-        return {"ma": "slope", "quality": "quality"}.get(self.mode, "score")
+        return {"ma": "slope", "quality": "quality", "risk": "risk_score"}.get(self.mode, "score")
 
     @property
     def research(self):
-        return self.mode in ("legacy", "quality")
+        return self.mode in ("legacy", "quality", "risk")
 
     @property
     def rebalance_band(self):
         return 0.02 if self.retention == "wide" else self.band
 
     def __post_init__(self):
+        if (
+            self.allocation not in ("legacy", "flat", "vol8", "vol12")
+            or self.cadence not in ("weekly", "biweekly", "monthly")
+            or (
+                self.allocation != "legacy"
+                and (self.mode not in ("quality", "risk") or not self.market)
+            )
+            or (self.allocation == "legacy" and self.cadence != "weekly")
+        ):
+            raise ValueError("Invalid allocation or cadence")
         if not self.research and self.mode not in ("ma", "score", "dual", "breakout", "pullback"):
             raise ValueError("Unknown entry mode")
         if self.retention not in ("normal", "wide", "protect") or (

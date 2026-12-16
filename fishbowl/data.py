@@ -8,7 +8,7 @@ import pandas as pd
 
 from .engine import Panel
 from .selection import regime, score
-from .signals import features
+from .signals import budgets, features
 
 
 def read_members(folder, cal):
@@ -216,4 +216,5 @@ def build(index, stocks, members, hku=None, scan_on=None):
             pd.Timestamp("2015-12-30"): [("SZ000024", "SZ001979", 1.6008)],
             pd.Timestamp("2025-09-16"): [("SH601989", "SH600150", 0.1339)],
         },
+        budgets=budgets(idx).loc[days].to_dict("index"),
     )
