@@ -29,9 +29,11 @@ def monthly(states, paths):
     return rows
 
 
-def verify_legacy(table, original):
+def verify_legacy(table, original, baselines=None):
     metrics = ["return", *GOALS, "avg_exposure", "turnover", "avg_stocks"]
-    for name, old in [("attack", "800_E_10"), ("defense", "1800_F_30")]:
+    if baselines is None:
+        baselines = {"attack": "800_E_10", "defense": "1800_F_30"}
+    for name, old in baselines.items():
 
         def sample(frame, key):
             return frame.loc[frame.variant == key].set_index("window").sort_index()[metrics]
@@ -42,7 +44,7 @@ def verify_legacy(table, original):
             or not prior.index.equals(new.index)
             or not np.allclose(new, prior, atol=1e-9, rtol=0)
         ):
-            raise ValueError(f"v3.0 baseline mismatch: {name}")
+            raise ValueError(f"Legacy baseline mismatch: {name}")
 
 
 def history(key, daily, filled):
@@ -101,7 +103,7 @@ def prepare(folder, frame, reports, out):
     return states, route(states, plans)
 
 
-def compare(panel, states, orders, out, hku, legacy):
+def compare(panel, states, orders, out, hku, legacy, *, baselines=None):
     table = []
     stress = []
     fits = []
@@ -119,7 +121,7 @@ def compare(panel, states, orders, out, hku, legacy):
                 paths[key] = daily.nav
         print("simulated", key, flush=True)
     table = pd.DataFrame(table)
-    verify_legacy(table, legacy)
+    verify_legacy(table, legacy, baselines)
     fits = pd.DataFrame(fits)
     names = elect(fits)
     fits["selected"] = fits.variant == fits.year.map(names)

@@ -33,8 +33,8 @@ assert len(orders) == 16
 
 ### 任务 3：回测入口与起点复验
 
-- [ ] 创建 tests/test_v32.py，执行 `python -m pytest tests/test_v32.py -q`，确认缺少入口，覆盖原切换基线、现金开局、首月不交易和尾月截止。
-- [ ] 泛化 fishbowl/v31.py 基线校验，在 fishbowl/v32.py 落实双成本、冻结和滚动账户、起点敏感性与输入指纹。复跑目标测试及全套回归，通过后提交。
+- [x] 创建 tests/test_v32.py，执行 `python -m pytest tests/test_v32.py -q`，确认缺少入口，覆盖原切换基线、现金开局、首月不交易和尾月截止。
+- [x] 泛化 fishbowl/v31.py 基线校验，在 fishbowl/v32.py 落实双成本、冻结和滚动账户、起点敏感性与输入指纹。复跑目标测试及全套回归，通过后提交。
 
 ```python
 months = pd.period_range("2020-01", "2023-01", freq="M")
