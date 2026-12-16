@@ -50,3 +50,16 @@ def test_monthly_requires_consecutive_dates():
     dates = pd.to_datetime(["2020-01-31", "2020-03-31"])
     with pytest.raises(ValueError, match="month"):
         monthly(pd.Series([1, 0], index=dates), {"attack": pd.Series([1, 2], index=dates)})
+
+
+def test_start_sensitivity_cannot_backfill_later_years():
+    from fishbowl.v31 import starts
+
+    dates = pd.to_datetime(["2019-11-29", "2019-12-31", "2020-01-23", "2020-12-31", "2021-01-29"])
+    plans = {"A": dict.fromkeys(dates, "A"), "B": dict.fromkeys(dates, "B")}
+    cases = starts(plans, {2020: "A", 2021: "B"})
+    assert list(cases["walk"].values()) == ["A", "A", "B"]
+    assert list(cases["december"].values()) == ["A", "A", "A", "B"]
+    assert list(cases["carry"].values()) == ["A", "A", "A", "A", "B"]
+    assert list(cases["fixed_fresh"].values()) == ["A", "A", "A"]
+    assert not set(cases["walk"]) & set(dates[:2])

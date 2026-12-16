@@ -15,7 +15,7 @@ from .forward import GOALS
 from .models import ranked
 from .regime import baskets, route, votes
 from .universe import snapshots
-from .v3 import FOLDS, WINDOWS, digest, elect, measure, save, simulate, validate
+from .v3 import FOLDS, WINDOWS, digest, elect, measure, save, simulate, switching, validate
 
 
 def monthly(states, paths):
@@ -126,6 +126,39 @@ def compare(panel, states, orders, out, hku, legacy):
     return table, names
 
 
+def starts(orders, names):
+    """Post-hoc only: preserve the annual choices, vary the initial account."""
+    walk = switching(orders, names)
+    fixed = orders[names[2020]]
+    prior = {d: b for d, b in fixed.items() if d.year < 2020}
+    last = max(prior)
+    return dict(
+        walk=walk,
+        december={last: prior[last], **walk},
+        carry={**prior, **walk},
+        fixed_fresh={d: fixed[d] for d in walk},
+    )
+
+
+def sensitivity(panel, orders, names, out, hku):
+    rows = []
+    for mode, signals in starts(orders, names).items():
+        for double in (False, True):
+            start = (
+                "2017-01-01"
+                if mode == "carry"
+                else "2019-12-31"
+                if mode == "december"
+                else "2020-01-01"
+            )
+            d = simulate(
+                panel, signals, hku=hku, double=double, start=start, end="2025-12-31"
+            ).daily
+            for w in ["later", "validation", "test"]:
+                rows.append(dict(mode=mode, double=double, window=w, **measure(d, *WINDOWS[w])))
+    save(rows, out, "starts")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -149,6 +182,7 @@ def main(argv=None):
     states, orders = prepare(args.data, frame, reports, out)
     table, names = compare(panel, states, orders, out, hku, legacy)
     passed = validate(panel, orders, table, names, out, hku)
+    sensitivity(panel, orders, names, out, hku)
     packages = ["numpy", "pandas", "lightgbm", "duckdb"] + (["hikyuu"] if hku else [])
     files = {p: digest(args.data / p) for p in ["market.duckdb", "tri.json", "qlib_bin.tar.gz"]}
     files.update(
