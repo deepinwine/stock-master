@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .alternatives import alternatives
 from .capital import INDICES, read_indices
 from .data import build, from_csv, snapshot
 from .engine import allocation, run
@@ -20,7 +21,7 @@ from .forward import forward, grid22
 from .optimize import candidates, optimize
 from .performance import BLOCK, REPLICATES, SEED
 from .report import audit, save_result, study, variants
-from .selection import Config, select
+from .selection import MODES_ALT, Config, select
 
 
 def demo():
@@ -41,6 +42,7 @@ def demo():
                 low=np.minimum(c, prev) * 0.995,
                 volume=v,
                 amount=v * c,
+                turn=v / 1e6,
                 st=False,
                 trading=True,
                 industry=f"G{i % 6}",
@@ -103,11 +105,12 @@ def provenance(args, members, config):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
-        description="FishBowl research: backtest, daily ranking or fixed experiments"
+        description="Stock Master research: backtest, daily ranking or fixed experiments"
     )
-    choices = variants() | grid() | candidates() | grid22()
+    choices = variants() | grid() | candidates() | grid22() | alternatives()
     parser.add_argument(
-        "command", choices=["backtest", "scan", "study", "research", "optimize", "forward"]
+        "command",
+        choices=["backtest", "scan", "study", "research", "optimize", "forward", "compare"],
     )
     parser.add_argument("--source", choices=["demo", "snapshot", "csv"], required=True)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -130,14 +133,16 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.fallback and args.source != "snapshot":
         parser.error("--fallback requires --source snapshot")
-    if args.locked and args.command != "forward":
-        parser.error("--locked is only available for forward")
-    if args.command == "forward" and args.source == "demo":
-        parser.error("forward requires full calendar coverage")
-    if args.command in ("study", "research", "optimize", "forward") and (
+    if args.locked and args.command not in ("forward", "compare"):
+        parser.error("--locked is only available for forward or compare")
+    if args.command in ("forward", "compare") and args.source == "demo":
+        parser.error("forward and compare require full calendar coverage")
+    if args.command in ("study", "research", "optimize", "forward", "compare") and (
         args.config or args.variant != "full" or args.start or args.end
     ):
-        parser.error("study, research, optimize and forward use fixed variants and windows")
+        parser.error(
+            "study, research, optimize, forward and compare use fixed variants and windows"
+        )
     if args.date and args.command != "scan" or args.command == "scan" and (args.start or args.end):
         parser.error("Use --date with scan, --start and --end with backtest")
     cfg = choices[FOCUS if args.command == "research" else args.variant]
@@ -153,12 +158,15 @@ def main(argv=None):
     else:
         idx, stocks, members = demo()
     date = pd.Timestamp(args.date or idx.index[-1]) if args.command == "scan" else None
-    panel = build(idx, stocks, members, hku, scan_on=date)
+    alternative = args.command == "compare" or cfg.mode in MODES_ALT
+    panel = build(idx, stocks, members, hku, scan_on=date, alternative=alternative)
     out = args.out or Path("outputs") / args.source / args.command
     out.mkdir(parents=True, exist_ok=True)
     manifest = provenance(args, members, cfg)
     indices = None
-    if args.command == "forward" or (cfg.reserve != "cash" and args.command == "backtest"):
+    if args.command in ("forward", "compare") or (
+        cfg.reserve != "cash" and args.command == "backtest"
+    ):
         bonds = args.bonds or args.data
         indices = read_indices(bonds, idx.index)
         manifest["index_sha256"] = {
@@ -170,8 +178,8 @@ def main(argv=None):
         s.to_csv(out / "scan.csv", index_label="code")
         print(s[["date", "state", cfg.rank_field, "rank", "candidate"]].head(15))
         manifest["date"] = str(date.date())
-    elif args.command == "forward":
-        summary = forward(panel, indices, out, hku, locked=args.locked)
+    elif args.command in ("forward", "compare"):
+        summary = forward(panel, indices, out, hku, locked=args.locked, alternative=alternative)
         manifest.update(
             **summary,
             config=asdict(choices[summary["focus"]]),

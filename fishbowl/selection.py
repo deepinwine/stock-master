@@ -4,6 +4,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+MODES_ALT = ("defensive", "reversal", "sector", "high52")
+
 
 @dataclass(frozen=True)
 class Config:
@@ -27,6 +29,8 @@ class Config:
 
     @property
     def rank_field(self):
+        if self.mode in MODES_ALT:
+            return self.mode
         return {
             "efficient": "efficient",
             "ma": "slope",
@@ -36,7 +40,7 @@ class Config:
 
     @property
     def research(self):
-        return self.mode in ("legacy", "quality", "risk", "efficient")
+        return self.mode in ("legacy", "quality", "risk", "efficient", *MODES_ALT)
 
     @property
     def rebalance_band(self):
@@ -49,7 +53,9 @@ class Config:
             or self.cadence not in ("weekly", "biweekly", "monthly")
             or (
                 self.allocation != "legacy"
-                and (self.mode not in ("quality", "risk", "efficient") or not self.market)
+                and (
+                    self.mode not in ("quality", "risk", "efficient", *MODES_ALT) or not self.market
+                )
             )
             or (self.allocation == "legacy" and self.cadence != "weekly")
         ):
@@ -126,6 +132,19 @@ def select(a, held, cap, cfg, blocked=(), *, ages=None):
     if cap == 0 or a.empty:
         return {}
     order = a.sort_index().sort_values(cfg.rank_field, ascending=False, kind="stable")
+    if cfg.mode in MODES_ALT:
+        names = order.index[order[cfg.rank_field].notna() & ~order.index.isin(blocked)]
+        existing = [c for c in names if c in held][:cap]
+        # Only voluntarily replace the two weakest names outside the preferred set.
+        preferred = set(names[:cap])
+        drop = [c for c in existing if c not in preferred][-2:]
+        result = {c: "retain" for c in existing if c not in drop}
+        for c in names:
+            if len(result) == cap:
+                break
+            if c not in held:
+                result[c] = cfg.mode
+        return result
     ranked = order.loc[order.trend]
     cutoff = 40 if cfg.retention == "wide" else 15
     target = {}

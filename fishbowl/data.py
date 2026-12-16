@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .alternatives import inputs, ranks
 from .engine import Panel
 from .selection import regime, score
 from .signals import budgets, features
@@ -80,7 +81,7 @@ def snapshot(folder, fallback=False):
         )
         db.register("universe", mapping)
         bars = db.sql("""SELECT code, trade_date AS date, open, high, low, close, preclose,
-             volume, amount, tradestatus=1 AS trading, isST=1 AS st
+             volume, amount, turn, tradestatus=1 AS trading, isST=1 AS st
              FROM bars JOIN universe USING(security_id) ORDER BY code, trade_date""").df()
         sectors = db.sql("""SELECT code, snap_date AS date,industry
              FROM industry JOIN universe USING(security_id) ORDER BY code,snap_date""").df()
@@ -143,7 +144,7 @@ def _align(a, cal, code):
     return a
 
 
-def build(index, stocks, members, hku=None, scan_on=None):
+def build(index, stocks, members, hku=None, scan_on=None, *, alternative=False):
     cal = index.index
     if not cal.is_monotonic_increasing or not cal.is_unique or len(cal) == 0:
         raise ValueError("Invalid trading calendar")
@@ -179,6 +180,8 @@ def build(index, stocks, members, hku=None, scan_on=None):
         x["member"] = [code in membership[d] for d in days]
         x["industry"] = a.loc[days, "industry"]
         x["close"] = a.loc[days, "close"]
+        if alternative:
+            x = x.join(inputs(a, idx))
         weekly[code] = x
     if not tables:
         raise ValueError("No usable bars")
@@ -190,6 +193,8 @@ def build(index, stocks, members, hku=None, scan_on=None):
     active = raw.loc[raw.valid & raw.member]
     summary = active.above.groupby(level="date").agg(["size", "mean"])
     ranked = score(raw)
+    if alternative:
+        ranked = ranks(ranked)
     frames = {d: g.droplevel("date") for d, g in ranked.groupby(level="date")}
     limits = {}
     for d in days:

@@ -7,6 +7,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
+from .alternatives import alternatives
 from .engine import run
 from .optimize import underwater
 from .performance import bootstrap_sharpe, risk_metrics
@@ -167,7 +168,7 @@ def _annual(nav, bench, indices, yearly):
     return pd.DataFrame(rows)
 
 
-def forward(panel, indices, folder, hku=None, *, locked=None):
+def forward(panel, indices, folder, hku=None, *, locked=None, alternative=False):
     cal = panel.benchmark.index
     if (
         cal[0] > pd.Timestamp("2010-01-04")
@@ -176,7 +177,7 @@ def forward(panel, indices, folder, hku=None, *, locked=None):
     ):
         raise ValueError("Insufficient coverage for fixed forward windows")
     folder.mkdir(parents=True, exist_ok=True)
-    grid = grid22()
+    grid = alternatives() if alternative else grid22()
     focus, names = _selection(panel, indices, folder, grid, locked)
     cfg = grid[focus]
     yearly = {y: grid[name] for y, name in names.items()}
@@ -191,7 +192,7 @@ def forward(panel, indices, folder, hku=None, *, locked=None):
         walk = label == "walk"
         selected = yearly[2019] if walk else cfg
         for key, rule, path in (
-            ("v21", grid[BASE], None),
+            ("v21", grid22()[BASE], None),
             ("v22", selected, yearly if walk else None),
             (
                 "no_bonds",

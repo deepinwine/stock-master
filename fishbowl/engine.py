@@ -8,7 +8,7 @@ import pandas as pd
 
 from .capital import Reserve, brake
 from .ledger import Ledger
-from .selection import select
+from .selection import MODES_ALT, select
 
 
 @dataclass
@@ -274,7 +274,8 @@ def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None
                 p.mark = quote("close", c)
                 p.peak = max(p.peak, p.mark)
                 if cfg.risk:
-                    why = risk_exit(p, quote("breakdown", c), quote("atr", c))
+                    broken = cfg.mode not in MODES_ALT and quote("breakdown", c)
+                    why = risk_exit(p, broken, quote("atr", c))
                     if why:
                         exits.setdefault(c, (day, why, None))
             holdings.append((day, c, p.qty, p.mark, p.qty * p.mark))
