@@ -29,7 +29,7 @@ def test_research_demo_and_scan(tmp_path):
     main(["research", "--source", "demo", "--out", str(tmp_path)])
     results = pd.read_csv(tmp_path / "comparison.csv")
     full = results[results.window == "all"].set_index("variant")
-    assert len(full) == 18
+    assert len(full) == 19
     assert {
         "v1",
         "H00300",
@@ -43,6 +43,9 @@ def test_research_demo_and_scan(tmp_path):
     )
     effects = pd.read_csv(tmp_path / "effects.csv").query("window=='all'")
     pair = effects[effects.after == "quality_wide_on"].query("effect=='timing'").iloc[0]
+    direct = effects.query("effect=='protect_vs_wide' and after=='quality_protect_on'").iloc[0]
+    assert direct.before == "quality_wide_on"
+    assert direct.valid_draws == 2000
     assert pair.delta_sharpe == pytest.approx(
         full.at["quality_wide_on", "sharpe"] - full.at["quality_wide_off", "sharpe"], abs=1e-7
     )
@@ -77,3 +80,14 @@ def test_research_demo_and_scan(tmp_path):
     assert a.at["strategy", "sortino"] == pytest.approx(full.at["quality_wide_on", "sortino"])
     with pytest.raises(SystemExit):
         main(["research", "--source", "demo", "--variant", "quality_wide_on"])
+
+
+def test_no_cost_index_is_a_control():
+    from test_engine import sample
+
+    from fishbowl.experiment import _indices
+
+    p, d, _ = sample(1)
+    rows = _indices(p, p.benchmark)
+    assert rows["gross_timed_index"][0].iloc[-1] == 1
+    assert rows["timed_index"][0].iloc[-1] < 1

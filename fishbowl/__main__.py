@@ -152,6 +152,13 @@ def main(argv=None):
         manifest.update(
             focus=FOCUS,
             alternate=ALTERNATE,
+            research_rules={
+                "rank_field": cfg.rank_field,
+                "absolute_score_thresholds": False,
+                "effective_band": cfg.rebalance_band,
+                "risk_free": 0,
+                "annual_days": 252,
+            },
             bootstrap=dict(block=BLOCK, replicates=REPLICATES, seed=SEED),
         )
         print(

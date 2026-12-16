@@ -29,12 +29,14 @@ def comparisons():
     for policy, t in product(POLICIES, TIMING):
         yield "ranking", f"quality_{policy}_{t}", f"legacy_{policy}_{t}"
     for mode, t in product(MODES, TIMING):
+        yield "protect_vs_wide", f"{mode}_protect_{t}", f"{mode}_wide_{t}"
         for policy in POLICIES[1:]:
             yield policy, f"{mode}_{policy}_{t}", f"{mode}_normal_{t}"
     for mode, policy in product(MODES, POLICIES):
         yield "timing", f"{mode}_{policy}_on", f"{mode}_{policy}_off"
     yield "entry_bridge", "legacy_normal_on", "v1"
     yield "index_timing", "timed_index", "matched_index"
+    yield "index_gross", "gross_timed_index", "matched_index"
     yield "index_vs_hold", "timed_index", "H00300"
     for name in (FOCUS, ALTERNATE):
         yield "vs_v1", name, "v1"
@@ -87,6 +89,7 @@ def _difference(rows, draws, keys):
 
 def _indices(panel, b):
     timed = index_timing(b, panel.limits, Config())
+    gross = index_timing(b, panel.limits, Config(commission=0, min_fee=0, stamp=0, slip=0))
     # Weight at each close earns the following day's return. This comparator
     # uses a retrospective mean only for attribution, never for a live order.
     avg = timed.exposure.iloc[:-1].mean()
@@ -94,6 +97,10 @@ def _indices(panel, b):
     return {
         "H00300": (b, {"avg_exposure": 1.0}),
         "timed_index": (timed.nav, {"avg_exposure": avg, "turnover": timed.turnover.mean() * 252}),
+        "gross_timed_index": (
+            gross.nav,
+            {"avg_exposure": avg, "turnover": gross.turnover.mean() * 252},
+        ),
         "matched_index": (matched, {"avg_exposure": avg}),
     }
 
