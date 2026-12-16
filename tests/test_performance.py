@@ -63,3 +63,14 @@ def test_timing_weights_drift_between_signals():
     x = index_timing(b, {d[0]: 4}, Config(commission=0, stamp=0, min_fee=0, slip=0))
     np.testing.assert_allclose(x.nav, [1, 1, 1.4, 1])
     assert x.exposure.iloc[2] == pytest.approx(0.8 / 1.4)
+
+
+def test_duckdb_precision_is_not_calendar_drift():
+    from fishbowl.performance import risk_metrics
+
+    d = pd.bdate_range("2020-01-01", periods=4)
+    nav = pd.Series([10, 11, 9, 10], index=d)
+    b = nav.set_axis(d.as_unit("us"))
+    assert np.isnan(risk_metrics(nav, b)["information"])
+    with pytest.raises(ValueError):
+        risk_metrics(nav, b.shift(1, freq="D"))

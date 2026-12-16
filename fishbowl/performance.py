@@ -13,7 +13,7 @@ SEED = 20261216
 def risk_metrics(nav, benchmark):
     """Return ratios at zero risk-free rate and zero minimum acceptable return."""
     if (
-        not nav.index.equals(benchmark.index)
+        not nav.index.as_unit("ns").equals(benchmark.index.as_unit("ns"))
         or not nav.index.is_unique
         or not nav.index.is_monotonic_increasing
     ):
