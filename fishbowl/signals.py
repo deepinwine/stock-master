@@ -13,6 +13,17 @@ def _average(series, n, hku):
     return pd.Series(values, index=series.index)
 
 
+def budgets(index):
+    """Close-only gross targets, never estimates of the portfolio's future volatility."""
+    slow = index.rolling(120).mean()
+    flags = (index > slow).astype(int) + (index.rolling(60).mean() > slow)
+    cap = (0.30 + 0.35 * flags).where(slow.notna())
+    vol = index.pct_change(fill_method=None).rolling(60).std() * np.sqrt(252)
+    return pd.DataFrame(
+        {f"vol{n}": np.minimum(cap, (n / 100) / vol.clip(lower=1e-14)) for n in (8, 12)}
+    )
+
+
 def features(bars, hku=None):
     """One row per exchange day, sorted. Halted days do not add a price observation."""
     if bars.index.has_duplicates or not bars.index.is_monotonic_increasing:
@@ -69,6 +80,7 @@ def features(bars, hku=None):
         [pullback, breakout, fading, trend, squeeze], ["S4", "S2", "S5", "S3", "S1"], default="S0"
     )
     ret = c.pct_change(fill_method=None)
+    sd60 = ret.rolling(60).std()
     vol10 = v.rolling(10).sum()
     dd = np.full(len(c), np.nan)
     if len(c) >= 20:
@@ -87,6 +99,9 @@ def features(bars, hku=None):
             ret20=c.pct_change(20, fill_method=None),
             ret60=c.pct_change(60, fill_method=None),
             skip=c.shift(5) / c.shift(60) - 1,
+            relative=c.shift(20) / c.shift(119) - 1,
+            sharpe60=ret.rolling(60).mean() * np.sqrt(252) / sd60.where(sd60 > 1e-14),
+            down60=ret.clip(upper=0).pow(2).rolling(60).mean().pow(0.5),
             momentum=macd / atr,
             upvol=(v * (ret > 0)).rolling(10).sum() / vol10,
             obv=(v * np.sign(ret)).rolling(10).sum() / vol10,

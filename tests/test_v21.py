@@ -1,0 +1,47 @@
+import numpy as np
+import pandas as pd
+import pytest
+from test_signals import bars
+
+from fishbowl import signals
+from fishbowl.selection import score
+
+
+def test_trailing_risk_inputs_and_skipped_month():
+    a = bars()
+    a["close"] += np.sin(np.arange(len(a)))
+    a["preclose"] = a.close.shift().fillna(a.close.iloc[0])
+    r = a.close.pct_change(fill_method=None).tail(60)
+    f = signals.features(a)
+    assert f.iloc[-1].down60 == pytest.approx(np.sqrt(np.minimum(r, 0).pow(2).mean()))
+    assert f.iloc[-1].sharpe60 == pytest.approx(r.mean() / r.std() * np.sqrt(252))
+    assert f.iloc[-1].relative == pytest.approx(a.close.iloc[-21] / a.close.iloc[-120] - 1)
+    pd.testing.assert_frame_equal(signals.features(a.iloc[:-10]), f.iloc[:-10])
+
+
+def test_risk_score_uses_same_day_and_neutral_missing_sharpe():
+    a = bars()
+    x = signals.features(a).tail(1).assign(member=True)
+    g = pd.concat([x] * 3, ignore_index=True)
+    g.index = pd.MultiIndex.from_product([[a.index[-1]], ["A", "B", "C"]], names=["date", "code"])
+    g["sharpe60"] = [1, np.nan, 3]
+    g["relative"] = [3, 2, 1]
+    g["down60"] = [3, 2, 1]
+    np.testing.assert_allclose(score(g).risk_score, [20, 50, 80])
+
+
+def test_realized_budget_causal_and_capped():
+    idx = pd.Series(np.arange(150.0) + 100)
+    up = signals.budgets(idx)
+    assert up.vol8.iloc[-1] == 1
+    assert up.iloc[118].isna().all()
+    assert signals.budgets(idx * 0 + 1).vol12.iloc[-1] == pytest.approx(0.3)
+    idx.iloc[-1] *= 0.6
+    crash = signals.budgets(idx)
+    pd.testing.assert_frame_equal(up.iloc[:-1], crash.iloc[:-1])
+    vol = idx.pct_change().tail(60).std() * np.sqrt(252)
+    assert crash.vol8.iloc[-1] == pytest.approx(0.08 / vol)
+    assert crash.vol12.iloc[-1] == pytest.approx(0.12 / vol)
+    idx = pd.Series(np.arange(150.0) + 1000)
+    idx.iloc[-1] = 1085
+    assert signals.budgets(idx).vol12.iloc[-1] == pytest.approx(0.65)

@@ -89,6 +89,11 @@ def score(frame):
     a["score"] = 0.4 * a["T"] + 0.3 * a.M + 0.2 * a.V + 0.1 * a.R
     if "skip" in a:
         a["quality"] = (p.skip + 200 - p.downside - p.drawdown) / 3
+    if "sharpe60" in a:
+        risk = a[["sharpe60", "relative", "down60"]].groupby(level="date")
+        # Missing or constant-return series get the midpoint, not a top rank.
+        q = ((risk.rank() - 1) / (risk.transform("count") - 1).replace(0, np.nan)).fillna(0.5)
+        a["risk_score"] = 30 * q.sharpe60 + 20 * q.relative + 50 * (1 - q.down60)
     return a
 
 
