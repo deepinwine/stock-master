@@ -109,3 +109,12 @@ def test_invalid_policies():
     ]:
         with pytest.raises(ValueError):
             Config(**kw)
+
+
+def test_bailian_maps_on_first_tradable_day_of_new_shares():
+    from fishbowl.data import build
+
+    a = bars()
+    idx = pd.DataFrame({"index": a.close, "benchmark": a.close}, index=a.index)
+    p = build(idx, {"SH600631": a}, {d: {"SH600631"} for d in a.index})
+    assert p.exchanges.get(pd.Timestamp("2011-08-31")) == [("SH600631", "SH600827", 0.861)]

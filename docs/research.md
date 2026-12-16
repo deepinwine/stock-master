@@ -108,9 +108,12 @@ print(summarize(result))
 
 | 日期 | 原证券 → 新证券 | 每股换得新股 |
 | --- | --- | ---: |
+| 2011-08-31 | [SH600631 → SH600827](https://static.cninfo.com.cn/finalpage/2011-07-29/59741683.PDF)（[新增股份上市日](https://static.cninfo.com.cn/finalpage/2011-08-29/59888838.PDF)） | 0.861 |
+| 2013-09-18 | [SZ000527 → SZ000333](https://static.cninfo.com.cn/finalpage/2013-09-12/63073800.PDF) | 0.3447 |
 | 2015-01-26 | [SZ000562 → SZ000166](https://static.cninfo.com.cn/finalpage/2015-01-22/1200566718.PDF) | 2.049382716 |
 | 2015-06-03 | [SH600832 → SH600637](https://static.cninfo.com.cn/finalpage/2015-05-22/1201045132.PDF)（[后续披露](https://static.cninfo.com.cn/finalpage/2016-05-12/1202317584.PDF)） | 1 / 3.05 |
 | 2015-06-08 | [SH601299 → SH601766](https://static.cninfo.com.cn/finalpage/2015-08-29/1201519103.PDF) | 1.10 |
+| 2015-12-30 | [SZ000024 → SZ001979](https://static.cninfo.com.cn/finalpage/2015-12-29/1201871229.PDF) | 1.6008 |
 | 2025-09-16 | [SH601989 → SH600150](https://static.cninfo.com.cn/finalpage/2025-09-12/1224653312.PDF) | 0.1339 |
 
 ## 5. 首批验收用例

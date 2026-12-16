@@ -209,6 +209,7 @@ def build(index, stocks, members, hku=None, scan_on=None):
         limits,
         index.benchmark,
         {
+            pd.Timestamp("2011-08-31"): [("SH600631", "SH600827", 0.861)],
             pd.Timestamp("2013-09-18"): [("SZ000527", "SZ000333", 0.3447)],
             pd.Timestamp("2015-01-26"): [("SZ000562", "SZ000166", 2.049382716)],
             pd.Timestamp("2015-06-03"): [("SH600832", "SH600637", 1 / 3.05)],
