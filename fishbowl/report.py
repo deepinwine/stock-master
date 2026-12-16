@@ -110,6 +110,12 @@ def audit(result):
         raise ValueError("NAV, cash or position invariant violated")
     if not (result.orders.date > result.orders.signal).all():
         raise ValueError("An order used a future signal")
+    # Terminal suspensions and unhandled mergers can strand a slot indefinitely.
+    orders = result.orders
+    blocked = orders.loc[(orders.side == "sell") & (orders.status == "blocked")]
+    waits = blocked.groupby(["code", "signal"]).date.nunique()
+    if (waits >= 252).any():
+        raise ValueError(f"Review missing corporate action or prolonged halt: {waits.idxmax()}")
 
 
 def study(panel, folder, hku=None):

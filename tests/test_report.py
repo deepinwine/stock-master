@@ -33,3 +33,17 @@ def test_experiments_holdout():
     assert variants()["full"] == Config()
     assert not variants()["dual"].market
     assert periods()["test"] == ("2023-01-01", "2025-12-31")
+
+
+def test_long_blocked_exit_demands_corporate_action_review():
+    import pytest
+
+    from fishbowl.report import audit
+
+    p, _, _ = sample(1)
+    r = run(p, Config())
+    o = r.orders.iloc[[-1]].assign(status="blocked")
+    r.orders = pd.concat([o] * 252, ignore_index=True)
+    r.orders["date"] = pd.bdate_range(o.date.iloc[0], periods=252)
+    with pytest.raises(ValueError, match="corporate action"):
+        audit(r)

@@ -55,3 +55,11 @@ def test_signal_day_and_future_universe():
     assert f.index.tolist() == ["SH600000"]
     assert f.iloc[0].state == "S3"
     assert f.iloc[0].score == 47.0
+
+
+def test_research_mergers_use_final_ratios():
+    from fishbowl.data import build
+
+    exchanges = build(*populate()).exchanges
+    assert exchanges[pd.Timestamp("2013-09-18")] == [("SZ000527", "SZ000333", 0.3447)]
+    assert exchanges[pd.Timestamp("2015-12-30")] == [("SZ000024", "SZ001979", 1.6008)]
