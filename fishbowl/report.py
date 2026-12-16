@@ -49,7 +49,7 @@ def summarize(result):
     m = metrics(d.nav)
     return dict(
         m,
-        avg_exposure=(1 - d.cash / d.nav).mean(),
+        avg_exposure=(1 - (d.cash + d.get("reserve", 0)) / d.nav).mean(),
         turnover=(d.turnover / d.nav).sum() * 252 / len(d),
         fees=result.orders.fees.sum(),
         blocked=(result.orders.status != "filled").sum(),
@@ -103,7 +103,8 @@ def audit(result):
     d = result.daily
     mv = result.holdings.groupby("date").value.sum().reindex(d.index, fill_value=0).astype(float)
     if (
-        not np.allclose(d.nav, d.cash + mv, atol=0.01, rtol=0)
+        not np.allclose(d.nav, d.cash + mv + d.get("reserve", 0), atol=0.01, rtol=0)
+        or ("reserve" in d and (d.reserve.min() < 0 or not np.isfinite(d.reserve).all()))
         or d.cash.min() < 0
         or d.holdings.max() > 10
     ):

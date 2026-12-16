@@ -11,6 +11,15 @@ class Ledger:
     def date(self, day):
         return self.h.Datetime(int(day.strftime("%Y%m%d")))
 
+    def transfer(self, day, before, after):
+        """Mirror external reserve purchases/redemptions, not equity profits."""
+        amount = round(after - before, 2)
+        if amount:
+            adjust = self.tm.checkin if amount > 0 else self.tm.checkout
+            adjust(self.date(day), abs(amount))
+        if abs(self.tm.current_cash - after) >= 0.005:
+            raise RuntimeError(f"Reserve transfer mismatch {day}")
+
     def book(self, day, code, price, delta, fee, action=False, *, gross=None):
         date = self.date(day)
         if code not in self.stocks:

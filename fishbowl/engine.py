@@ -6,6 +6,7 @@ from functools import cached_property
 import numpy as np
 import pandas as pd
 
+from .capital import Reserve, brake
 from .ledger import Ledger
 from .selection import select
 
@@ -65,13 +66,15 @@ def allocation(panel, day, cfg):
         return (panel.limits[day] if cfg.market else 10), 0.1
     if cfg.allocation == "flat":
         return 10, 0.05
+    if cfg.allocation == "full10":
+        return 10, 0.1
     budget = panel.budgets.get(day, {}).get(cfg.allocation, np.nan)
     if not 0 < budget <= 1:
         raise ValueError(f"Invalid market budget on {day}")
     return 10, budget / 10
 
 
-def run(panel, cfg, start=None, end=None, hku=None):
+def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None, costs=1):
     cal = panel.benchmark.index
     dates = cal[(cal >= pd.Timestamp(start or cal[0])) & (cal <= pd.Timestamp(end or cal[-1]))]
     if dates.empty:
@@ -85,8 +88,28 @@ def run(panel, cfg, start=None, end=None, hku=None):
     exits = {}
     buys = {}
     decisions = schedule(panel.frames, cfg.cadence)
+    policies = [cfg] if yearly is None else [yearly[y] for y in dates.year.unique()]
+    if any(c.cadence != cfg.cadence or c.cash != cfg.cash for c in policies):
+        raise ValueError("Cannot change cadence or initial cash during a run")
+    assets = {c.reserve for c in policies} - {"cash"}
+    changes = {}
+    if assets:
+        if indices is None or not assets.issubset(indices.columns) or not indices.index.equals(cal):
+            raise ValueError("Missing or misaligned reserve index")
+        for name in assets:
+            x = indices[name]
+            if not np.isfinite(x).all() or (x <= 0).any():
+                raise ValueError("Invalid reserve index")
+            changes[name] = x.pct_change(fill_method=None).to_numpy()
+    reserve = Reserve()
+    history = []
+    peak = cfg.cash
+    previous = dates[0]
+    overlay = bool(assets or yearly or cfg.guard)
     for i in cal.get_indexer(dates):
         day = cal[i]
+        if yearly is not None:
+            cfg = yearly[day.year]
         turnover = 0.0
 
         def quote(field, code, i=i):
@@ -147,12 +170,12 @@ def run(panel, cfg, start=None, end=None, hku=None):
                 buys.pop(new, None)
             buys.pop(old, None)
 
-        wealth = cash + sum(p.qty * mark(c) for c, p in pos.items())
+        wealth = cash + reserve.value + sum(p.qty * mark(c) for c, p in pos.items())
 
         def record(code, signal, side, why, status, num=0, price=0.0, fee=0.0, day=day):
             orders.append((day, signal, code, side, why, status, num, price, fee))
 
-        def fill(code, signal, side, why, num, day=day):
+        def fill(code, signal, side, why, num, day=day, cfg=cfg):
             nonlocal cash, turnover
             sign = 1 if side == "buy" else -1
             price = round(mark(code) * (1 + sign * cfg.slip), 4)
@@ -256,6 +279,35 @@ def run(panel, cfg, start=None, end=None, hku=None):
                         exits.setdefault(c, (day, why, None))
             holdings.append((day, c, p.qty, p.mark, p.qty * p.mark))
         nav = cash + sum(p.qty * p.mark for p in pos.values())
+        if overlay:
+            before = cash
+            initial = reserve.value
+            change = changes[reserve.asset][i] if initial else 0.0
+            cash = reserve.settle(
+                cash,
+                nav + initial,
+                cfg.reserve,
+                change,
+                (day - previous).days,
+                day in decisions,
+                costs,
+            )
+            pnl = round(cash - before + reserve.value - initial, 2)
+            nav = nav - before + cash + reserve.value
+            if ledger:
+                ledger.transfer(day, before, cash)
+            previous = day
+            peak = max(peak, nav)
+            history.append(
+                (
+                    reserve.asset,
+                    reserve.value,
+                    pnl,
+                    reserve.turnover,
+                    reserve.fee + reserve.carry,
+                    brake(nav, peak) if cfg.guard else 1,
+                )
+            )
         paused = False
         if day in panel.frames:
             cap = panel.limits[day]
@@ -266,6 +318,8 @@ def run(panel, cfg, start=None, end=None, hku=None):
                     exits.setdefault(c, (day, "eligibility", None))
             else:
                 cap, weight = allocation(panel, day, cfg)
+                if cfg.guard:
+                    weight *= brake(nav, peak)
                 frame = panel.frames[day]
                 ages = {c: i + 1 - p.start for c, p in pos.items()}
                 target = select(frame, pos, cap, cfg, blocked=exits, ages=ages)
@@ -275,10 +329,19 @@ def run(panel, cfg, start=None, end=None, hku=None):
                     buys[c] = (day, kind, cap, frame.at[c, "atr"], quote("close", c), weight)
                 plans.append((day, cap, " ".join(target), 1 - weight * len(target)))
         daily.append((day, nav, cash, len(pos), turnover, paused, panel.benchmark.at[day]))
+    account = pd.DataFrame(
+        daily, columns="date nav cash holdings turnover paused benchmark".split()
+    ).set_index("date")
+    if overlay:
+        account = account.join(
+            pd.DataFrame(
+                history,
+                index=account.index,
+                columns="asset reserve bond_pnl bond_turnover bond_fees multiplier".split(),
+            )
+        )
     return Result(
-        pd.DataFrame(
-            daily, columns="date nav cash holdings turnover paused benchmark".split()
-        ).set_index("date"),
+        account,
         pd.DataFrame(
             orders, columns="date signal code side reason status quantity price fees".split()
         ),
