@@ -32,12 +32,17 @@ def fetch(start, end, folder):
                     codes = check(data, day)
                     path.write_text("\n".join(codes) + "\n")
                     break
-                except (ValueError, OSError, AttributeError, KeyError) as exc:
+                except ValueError as exc:
+                    if "stale or future" in str(exc):
+                        print(day, exc, flush=True)
+                        break
+                    time.sleep(1 + attempt)
+                except (OSError, AttributeError, KeyError) as exc:
                     print(day, exc, flush=True)
                     time.sleep(1 + attempt)
                     bs.login()
             else:
-                raise RuntimeError(f"Missing weekly snapshot: {day}")
+                print(f"Missing weekly snapshot: {day}", flush=True)
             if i % 50 == 0:
                 print(day, flush=True)
     finally:

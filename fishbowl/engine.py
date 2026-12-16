@@ -189,6 +189,10 @@ def run(panel, cfg, start=None, end=None, hku=None):
             if tradable(c):
                 p.mark = quote("close", c)
                 p.peak = max(p.peak, p.mark)
+                if cfg.risk:
+                    why = risk_exit(p, quote("breakdown", c), quote("atr", c))
+                    if why:
+                        exits.setdefault(c, (day, why, None))
             holdings.append((day, c, p.qty, p.mark, p.qty * p.mark))
         nav = cash + sum(p.qty * p.mark for p in pos.values())
         paused = False
@@ -217,3 +221,13 @@ def run(panel, cfg, start=None, end=None, hku=None):
         pd.DataFrame(holdings, columns="date code quantity close value".split()),
         pd.DataFrame(plans, columns="date cap targets target_cash".split()),
     )
+
+
+def risk_exit(p, broken, atr):
+    if p.mark < p.entry - 2 * p.atr:
+        return "stop"
+    if broken == 1:
+        return "breakdown"
+    if p.peak >= p.entry + 3 * p.atr and p.peak - p.mark >= 3 * atr:
+        return "trail"
+    return None
