@@ -1,6 +1,14 @@
-# Stock Master · 沪深 300 选股研究
+# Stock Master · A 股选股研究
 
-用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。每周检查，最多持有 10 只，收盘发出股票信号，下一交易日开盘模拟成交。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
+用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。v3 比较五个历史股票池，统一在月末选股，下一交易日开盘模拟成交。早期版本使用沪深 300，每周检查，最多持有 10 只。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
+
+## v3.0 研究分支
+
+[完整验证报告](docs/v3.md) · [160 组实验](docs/v3/grid.csv) · [年度选型](docs/v3/selection.csv) · [成本与基准](docs/v3/comparison.csv) · [同预算对照](docs/v3/controls.csv)
+
+**没有组合在 2017—2025 年同时达到扣费年化 20%、夏普 0.8、最大回撤不超过 15%。** 全期年化最高 10.08%。夏普最高的 1,800 只股票池防御预测组持有上限 30 只，年化 9.61%、夏普 0.804、回撤 17.66%。2023—2025 年有两组事后达标，但只用此前三年业绩逐年重选的账户在 2020—2025 年年化仅 3.39%，回撤 29.62%。
+
+![三年和九年的风险收益对照](docs/v3/frontier.svg)
 
 ## v2.2 研究分支
 
@@ -43,17 +51,17 @@
 建议使用 Python 3.12。以下命令在 macOS 或 Linux 终端执行。合成示例无需下载行情，输出不代表真实收益。
 
 ```bash
-git clone --branch codex/stock-master-v2-2 https://github.com/deepinwine/stock-master.git
+git clone --branch codex/stock-master-v3 https://github.com/deepinwine/stock-master.git
 cd stock-master
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e '.[hku,data,test]'
+python -m pip install -e '.[hku,data,test,research]'
 python -m pytest -q
 python -m fishbowl backtest --source demo --hku
 python -m fishbowl scan --source demo
 ```
 
-若平台没有合适的 Hikyuu 安装包，改装 `python -m pip install -e '.[data,test]'` 并去掉 `--hku`。此时使用 pandas 均线，跳过 Hikyuu 专项测试和模拟账户对账。
+若平台没有合适的 Hikyuu 安装包，改装 `python -m pip install -e '.[data,test,research]'` 并去掉 `--hku`。此时使用 pandas 均线，跳过 Hikyuu 专项测试和模拟账户对账。
 
 ## 真实数据与开发入口
 
@@ -65,6 +73,7 @@ python -m fishbowl backtest --source snapshot --start 2010-07-01 --hku --out out
 python -m fishbowl study --source snapshot --fallback --hku --out outputs/study
 ```
 
+- `python -m fishbowl.v3`：月末跨池选股、LightGBM 训练、固定配置与滚动前向验证。需额外提供 Hikyuu 权息快照，见[复现命令](docs/v3.md)。
 - `scan`：指定日期的截面排名。以空仓为起点标出新仓候选，排名第一不一定入选。非调仓日的扫描只作观察。
 - `backtest`：单次模拟，默认缺周暂停调仓。可用 `--variant` 选择版本、`--config` 指定 JSON 参数文件、`--out` 隔离结果。
 - `forward` / `compare`：v2.2 趋势组与独立选股组。需要两份额外指数，见[复现命令](docs/v2.2.md)；固定分段、滚动训练和压力检验共用[前向验证](fishbowl/forward.py)。

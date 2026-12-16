@@ -1,0 +1,40 @@
+{
+  "commit": "5e0e9f8900e76591e18cf8aa3e13d887c0e11f11",
+  "inputs": {
+    "market": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "H00300": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "intervals": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "focus": "500_D_40",
+  "rules": {
+    "2020": "500_D_40",
+    "2021": "500_F_20",
+    "2022": "800_G_30",
+    "2023": "500_E_30",
+    "2024": "500_E_20",
+    "2025": "300_D_10"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "later": false
+  },
+  "accepted": false
+}
