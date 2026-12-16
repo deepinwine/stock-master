@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+<title id="title">鱼盆策略与沪深 300 全收益指数的期末净值</title>
+<desc id="desc">以 2010 年 7 月 1 日为 1，逐年末取样，2026 年截至 9 月 24 日。鱼盆策略最终为 0.444，基准为 2.508。</desc>
+<rect width="960" height="420" fill="#fafbfd" rx="8"/>
+<g font-family="system-ui, sans-serif" fill="#27364a">
+<text x="32" y="36" font-size="21" font-weight="700">累计净值 · 年末取样</text>
+<text x="926" y="35" font-size="14" text-anchor="end">2010-07-01 = 1.00　｜　末期 2026-09-24</text>
+<g font-size="13" fill="#4b596e" text-anchor="end">
+<path d="M65 360.0 H847" stroke="#dfe6ee"/><text x="51" y="365">0.0</text>
+<path d="M65 307.5 H847" stroke="#dfe6ee"/><text x="51" y="312.5">0.5</text>
+<path d="M65 255.0 H847" stroke="#8597b2" stroke-dasharray="5 5"/><text x="51" y="260">1.0</text>
+<path d="M65 202.5 H847" stroke="#dfe6ee"/><text x="51" y="207.5">1.5</text>
+<path d="M65 150.0 H847" stroke="#dfe6ee"/><text x="51" y="155">2.0</text>
+<path d="M65 97.5 H847" stroke="#dfe6ee"/><text x="51" y="102.5">2.5</text>
+</g>
+<g text-anchor="middle" font-size="13" fill="#4b596e">
+<text x="65" y="386">起点</text>
+<text x="111" y="386">2010</text>
+<text x="157" y="386">2011</text>
+<text x="203" y="386">2012</text>
+<text x="249" y="386">2013</text>
+<text x="295" y="386">2014</text>
+<text x="341" y="386">2015</text>
+<text x="387" y="386">2016</text>
+<text x="433" y="386">2017</text>
+<text x="479" y="386">2018</text>
+<text x="525" y="386">2019</text>
+<text x="571" y="386">2020</text>
+<text x="617" y="386">2021</text>
+<text x="663" y="386">2022</text>
+<text x="709" y="386">2023</text>
+<text x="755" y="386">2024</text>
+<text x="801" y="386">2025</text>
+<text x="847" y="386">2026</text>
+</g>
+<polyline points="65,255.0 111,229.4 157,260.8 203,251.1 249,256.9 295,199.3 341,187.7 387,203.7 433,165.8 479,211.7 525,153.6 571,91.9 617,101.3 663,152.6 709,171.6 755,137.2 801,90.4 847,96.7" stroke="#126982" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="65" cy="255.0" r="4" fill="#126982" stroke="white"/>
+<circle cx="111" cy="229.4" r="4" fill="#126982" stroke="white"/>
+<circle cx="157" cy="260.8" r="4" fill="#126982" stroke="white"/>
+<circle cx="203" cy="251.1" r="4" fill="#126982" stroke="white"/>
+<circle cx="249" cy="256.9" r="4" fill="#126982" stroke="white"/>
+<circle cx="295" cy="199.3" r="4" fill="#126982" stroke="white"/>
+<circle cx="341" cy="187.7" r="4" fill="#126982" stroke="white"/>
+<circle cx="387" cy="203.7" r="4" fill="#126982" stroke="white"/>
+<circle cx="433" cy="165.8" r="4" fill="#126982" stroke="white"/>
+<circle cx="479" cy="211.7" r="4" fill="#126982" stroke="white"/>
+<circle cx="525" cy="153.6" r="4" fill="#126982" stroke="white"/>
+<circle cx="571" cy="91.9" r="4" fill="#126982" stroke="white"/>
+<circle cx="617" cy="101.3" r="4" fill="#126982" stroke="white"/>
+<circle cx="663" cy="152.6" r="4" fill="#126982" stroke="white"/>
+<circle cx="709" cy="171.6" r="4" fill="#126982" stroke="white"/>
+<circle cx="755" cy="137.2" r="4" fill="#126982" stroke="white"/>
+<circle cx="801" cy="90.4" r="4" fill="#126982" stroke="white"/>
+<circle cx="847" cy="96.7" r="4" fill="#126982" stroke="white"/>
+<g fill="#126982" font-weight="700"><text x="548" y="65" font-size="16">沪深 300 全收益</text><text x="866" y="102.7" font-size="18">2.508</text></g>
+<polyline points="65,255.0 111,246.0 157,257.5 203,269.2 249,282.9 295,274.7 341,282.5 387,298.5 433,287.3 479,304.2 525,299.2 571,300.2 617,308.7 663,314.5 709,319.5 755,323.1 801,317.7 847,313.4" stroke="#af4c1e" fill="none" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="65" cy="255.0" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="111" cy="246.0" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="157" cy="257.5" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="203" cy="269.2" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="249" cy="282.9" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="295" cy="274.7" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="341" cy="282.5" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="387" cy="298.5" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="433" cy="287.3" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="479" cy="304.2" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="525" cy="299.2" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="571" cy="300.2" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="617" cy="308.7" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="663" cy="314.5" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="709" cy="319.5" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="755" cy="323.1" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="801" cy="317.7" r="4" fill="#af4c1e" stroke="white"/>
+<circle cx="847" cy="313.4" r="4" fill="#af4c1e" stroke="white"/>
+<g fill="#af4c1e" font-weight="700"><text x="637" y="278" font-size="16">鱼盆策略</text><text x="866" y="319.4" font-size="18">0.444</text></g>
+</g>
+</svg>

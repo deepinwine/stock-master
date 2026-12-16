@@ -1,0 +1,31 @@
+{
+  "command": "backtest",
+  "source": "snapshot",
+  "git": "babef1942b2f024ba49c601ed89b44e4e8212032",
+  "python": "3.12.11",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "hikyuu": "3.0.3",
+  "fallback": false,
+  "membership_sha256": "2e087706826e6003de022252d52effb243c352f43ac2458a6cef04e9ca4567ca",
+  "sessions": 4064,
+  "first": "2010-01-04",
+  "last": "2026-09-24",
+  "symbols": 800,
+  "config": {
+    "mode": "dual",
+    "entry": 70,
+    "hold": 55,
+    "market": true,
+    "risk": true,
+    "industry_limit": 0,
+    "band": 0,
+    "cash": 1000000,
+    "slip": 0.0005,
+    "commission": 0.0003,
+    "min_fee": 5,
+    "stamp": 0.001
+  },
+  "start": "2010-07-01",
+  "end": "2026-09-24"
+}
