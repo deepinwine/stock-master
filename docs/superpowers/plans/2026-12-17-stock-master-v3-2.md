@@ -23,8 +23,8 @@ assert 30 * 3 // 2 == 45
 
 ### 任务 2：信号与网格
 
-- [ ] 创建 tests/test_breadth.py，执行 `python -m pytest tests/test_breadth.py -q`，确认缺少模块；校验 80% 覆盖、半数临界、波动率等号、无未来数据与路由。
-- [ ] 在 fishbowl/v31.py 提取指数读取，在 fishbowl/breadth.py 复用原选股排名，保留有资格的完整排名并生成四种配置 × 四种续持。重跑同一测试并提交。
+- [x] 创建 tests/test_breadth.py，执行 `python -m pytest tests/test_breadth.py -q`，确认缺少模块；校验 80% 覆盖、半数临界、波动率等号、无未来数据与路由。
+- [x] 在 fishbowl/v31.py 提取指数读取，在 fishbowl/breadth.py 复用原选股排名，保留有资格的完整排名并生成四种配置 × 四种续持。重跑同一测试并提交。
 
 ```python
 new_attack = (trend_votes + (breadth > 0.5) + calm) >= 3

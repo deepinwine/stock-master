@@ -59,7 +59,7 @@ def history(key, daily, filled):
     ]
 
 
-def prepare(folder, frame, reports, out):
+def index_prices(folder):
     import duckdb
 
     with duckdb.connect(
@@ -76,6 +76,11 @@ def prepare(folder, frame, reports, out):
             .close
         )
     price.index = price.index.as_unit("ns")
+    return price
+
+
+def prepare(folder, frame, reports, out):
+    price = index_prices(folder)
     dates = pd.DatetimeIndex(frame.loc[frame.date.dt.year >= 2017, "date"].unique()).sort_values()
     if len(dates) != 115:
         raise ValueError("Incomplete evaluation period")
