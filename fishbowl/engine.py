@@ -37,12 +37,35 @@ class Basket:
     limit: int
     budget: float
     guard: bool
+    candidates: tuple[str, ...] = ()
+    min_days: int = 0
+    buffer: bool = False
+    sleeve: str = ""
 
     def __post_init__(self):
         if not (0 < self.limit <= 40 and 0 < self.budget <= 1):
             raise ValueError("Invalid basket size or budget")
         if len(self.codes) > self.limit or len(set(self.codes)) != len(self.codes):
             raise ValueError("Oversized or duplicate basket")
+        if self.min_days < 0:
+            raise ValueError("Invalid minimum age")
+        if (self.buffer or self.min_days) and (
+            self.candidates[: self.limit] != tuple(self.codes)
+            or len(set(self.candidates)) != len(self.candidates)
+        ):
+            raise ValueError("Invalid candidate ranking")
+
+    def targets(self, ages, exits, switched):
+        """Prioritize eligible holdings, then keep execution in current rank order."""
+        top = [c for c in self.codes if c not in exits]
+        if switched or not (self.buffer or self.min_days):
+            return top
+        held = ages.keys() - exits
+        young = [c for c in self.candidates if c in held and ages[c] < self.min_days]
+        boundary = self.limit * 3 // 2 if self.buffer else 0
+        buffered = [c for c in self.candidates[:boundary] if c in held]
+        selected = set(list(dict.fromkeys(young + buffered + top))[: self.limit])
+        return [c for c in self.candidates if c in selected]
 
 
 @dataclass
@@ -110,6 +133,7 @@ def run(
     orders, closed, daily, holdings, plans = [], [], [], [], []
     exits = {}
     buys = {}
+    previous_sleeve = None
     decisions = schedule(panel.frames, cfg.cadence)
     policies = [cfg] if yearly is None else [yearly[y] for y in dates.year.unique()]
     if any(c.cadence != cfg.cadence or c.cash != cfg.cash for c in policies):
@@ -363,7 +387,9 @@ def run(
                 weight = rule.budget / rule.limit
                 if rule.guard:
                     weight *= brake(nav, peak)
-                names = [c for c in rule.codes if c not in exits]
+                ages = {c: i + 1 - p.start for c, p in pos.items()}
+                names = rule.targets(ages, exits, rule.sleeve != previous_sleeve)
+                previous_sleeve = rule.sleeve
                 for c in sorted(pos.keys() - set(names)):
                     exits.setdefault(c, (day, "rotation", None))
                 for c in names:

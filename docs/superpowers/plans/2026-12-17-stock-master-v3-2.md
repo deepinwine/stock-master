@@ -12,8 +12,8 @@
 
 ### 任务 1：撮合时读取真实持仓
 
-- [ ] 创建 tests/test_retention.py，执行 `python -m pytest tests/test_retention.py -q`，确认 Basket 不支持续持时失败。覆盖未成交、切换、卖出重试、资格消失和优先级。
-- [ ] 修改 fishbowl/engine.py，在每个账户中记录前次攻防方向，以真实建仓成交日计算年龄。只从当期排名中续持；同一测试通过后提交。
+- [x] 创建 tests/test_retention.py，执行 `python -m pytest tests/test_retention.py -q`，确认 Basket 不支持续持时失败。覆盖未成交、切换、卖出重试、资格消失和优先级。
+- [x] 修改 fishbowl/engine.py，在每个账户中记录前次攻防方向，以真实建仓成交日计算年龄。只从当期排名中续持；同一测试通过后提交。
 
 ```python
 ages = {c: i + 1 - p.start for c, p in pos.items()}
