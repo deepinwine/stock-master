@@ -86,6 +86,7 @@ def features(bars, hku=None):
             strength=strength,
             ret20=c.pct_change(20, fill_method=None),
             ret60=c.pct_change(60, fill_method=None),
+            skip=c.shift(5) / c.shift(60) - 1,
             momentum=macd / atr,
             upvol=(v * (ret > 0)).rolling(10).sum() / vol10,
             obv=(v * np.sign(ret)).rolling(10).sum() / vol10,

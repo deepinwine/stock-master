@@ -19,10 +19,27 @@ class Config:
     commission: float = 0.0003
     min_fee: float = 5
     stamp: float = 0.001
+    retention: str = "normal"
+
+    @property
+    def rank_field(self):
+        return {"ma": "slope", "quality": "quality"}.get(self.mode, "score")
+
+    @property
+    def research(self):
+        return self.mode in ("legacy", "quality")
+
+    @property
+    def rebalance_band(self):
+        return 0.02 if self.retention == "wide" else self.band
 
     def __post_init__(self):
-        if self.mode not in ("ma", "score", "dual", "breakout", "pullback"):
+        if not self.research and self.mode not in ("ma", "score", "dual", "breakout", "pullback"):
             raise ValueError("Unknown entry mode")
+        if self.retention not in ("normal", "wide", "protect") or (
+            self.retention != "normal" and not self.research
+        ):
+            raise ValueError("Invalid retention policy for entry mode")
         if (
             not 0 <= self.hold <= self.entry <= 100
             or not 0 <= self.band < 0.1
@@ -60,6 +77,8 @@ def score(frame):
         .dropna(subset=raw)
         .copy()
     )
+    if "skip" in a:
+        raw.append("skip")
     grouped = a[raw].groupby(level="date")
     n = a.groupby(level="date").slope.transform("size")
     p = (grouped.rank() - 1).div((n - 1).replace(0, np.nan), axis=0).fillna(0.5) * 100
@@ -68,16 +87,18 @@ def score(frame):
     a["V"] = 0.4 * p.upvol + 0.3 * p.obv + 30 * (a.breakout | a.pullback)
     a["R"] = 100 - 0.5 * p.downside - 0.3 * p.drawdown - 0.2 * p.volatility
     a["score"] = 0.4 * a["T"] + 0.3 * a.M + 0.2 * a.V + 0.1 * a.R
+    if "skip" in a:
+        a["quality"] = (p.skip + 200 - p.downside - p.drawdown) / 3
     return a
 
 
-def select(a, held, cap, cfg, blocked=()):
+def select(a, held, cap, cfg, blocked=(), *, ages=None):
     """Return an ordered mapping of target symbols to entry or retention reasons."""
     if cap == 0 or a.empty:
         return {}
-    field = "slope" if cfg.mode == "ma" else "score"
-    order = a.sort_index().sort_values(field, ascending=False, kind="stable")
-    ranked = order.loc[order.trend].head(15)
+    order = a.sort_index().sort_values(cfg.rank_field, ascending=False, kind="stable")
+    ranked = order.loc[order.trend]
+    cutoff = 40 if cfg.retention == "wide" else 15
     target = {}
     counts = {}
 
@@ -95,16 +116,25 @@ def select(a, held, cap, cfg, blocked=()):
             counts[sector] = counts.get(sector, 0) + 1
         target[code] = kind
 
-    for code in ranked.index:
-        if code in held and (cfg.mode == "ma" or a.at[code, "score"] >= cfg.hold):
+    for rank, code in enumerate(ranked.index, start=1):
+        if code not in held:
+            continue
+        if rank > cutoff:
+            if cfg.retention != "protect":
+                break
+            if ages is None or code not in ages:
+                raise ValueError("Missing position age")
+            if ages[code] >= 20:
+                continue
+        if cfg.research or cfg.mode == "ma" or a.at[code, "score"] >= cfg.hold:
             add(code, "retain")
-    if cfg.mode in ("ma", "score"):
+    if cfg.research or cfg.mode in ("ma", "score"):
         eligible = order.base
     elif cfg.mode == "dual":
         eligible = order.breakout | order.pullback
     else:
         eligible = order[cfg.mode]
-    if cfg.mode != "ma":
+    if not cfg.research and cfg.mode != "ma":
         eligible = eligible & (order.score >= cfg.entry)
     for code in order.index[eligible][:10]:
         if code not in held:

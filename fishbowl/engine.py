@@ -162,8 +162,8 @@ def run(panel, cfg, start=None, end=None, hku=None):
             if tradable(c):
                 existing = pos[c].qty if c in pos else 0
                 diff = wealth * 0.1 / mark(c) - existing
-                if existing and (abs(diff) * mark(c) / wealth <= cfg.band or diff < 0):
-                    if diff < 0 and abs(diff) * mark(c) / wealth > cfg.band:
+                if existing and (abs(diff) * mark(c) / wealth <= cfg.rebalance_band or diff < 0):
+                    if diff < 0 and abs(diff) * mark(c) / wealth > cfg.rebalance_band:
                         reductions[c] = (signal, "reduce", int(-diff / 100) * 100)
                     continue
                 desired[c] = int(diff / 100) * 100
@@ -235,7 +235,8 @@ def run(panel, cfg, start=None, end=None, hku=None):
             else:
                 cap = cap if cfg.market else 10
                 frame = panel.frames[day]
-                target = select(frame, pos, cap, cfg, blocked=exits)
+                ages = {c: i + 1 - p.start for c, p in pos.items()}
+                target = select(frame, pos, cap, cfg, blocked=exits, ages=ages)
                 for c in sorted(pos.keys() - target.keys()):
                     exits.setdefault(c, (day, "rotation", None))
                 for c, kind in target.items():
