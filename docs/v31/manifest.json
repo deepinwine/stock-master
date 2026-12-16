@@ -1,0 +1,43 @@
+{
+  "commit": "44e01cabf2705b30a1865554e5cbf819fc15e88a",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "baseline": "ca759e27c47a07a83448e30045e0e9b372b1180d2ab953af2a4beb0c75a0fcec"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "filings": 62081,
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "focus": "cash_plus",
+  "rules": {
+    "2020": "cash_plus",
+    "2021": "defense",
+    "2022": "defense_plus",
+    "2023": "switch",
+    "2024": "switch",
+    "2025": "switch"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "later": false
+  },
+  "accepted": false
+}
