@@ -43,9 +43,9 @@ assert len(months) == 37 and str(months[-1]+35) == "2025-12"
 
 ### 任务 4：交付
 
-- [ ] 在空目录运行下列命令，独立复算指标、资金和时序，核对三条原规则及 111 个起点账户。
-- [ ] 更新 docs/v3.2.md、docs/v32/、README.md、CHANGELOG.md，仅归档汇总；校验链接、文件内容和差异。
-- [ ] 提交并推送 codex/stock-master-v3-2，验证远端提交、报告哈希与主线。
+- [x] 在空目录运行下列命令，独立复算指标、资金和时序，核对三条原规则及 111 个起点账户。
+- [x] 更新 docs/v3.2.md、docs/v32/、README.md、CHANGELOG.md，仅归档汇总；校验链接、文件内容和差异。
+- [x] 提交并推送 codex/stock-master-v3-2，验证远端提交、报告哈希与主线。
 
 ```bash
 python -m fishbowl.v32 --data data --weights data/stock.db --out outputs/v32 --hku
