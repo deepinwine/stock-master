@@ -14,6 +14,8 @@ import pandas as pd
 
 from .data import build, from_csv, snapshot
 from .engine import run
+from .experiment import ALTERNATE, FOCUS, grid, research
+from .performance import BLOCK, REPLICATES, SEED
 from .report import audit, save_result, study, variants
 from .selection import Config, select
 
@@ -53,7 +55,7 @@ def scan(panel, date, cfg):
     if date not in panel.frames or panel.limits[date] is None:
         raise ValueError("Insufficient history, membership or market coverage")
     cap = panel.limits[date] if cfg.market else 10
-    frame = panel.frames[date].sort_values("score", ascending=False, kind="stable").copy()
+    frame = panel.frames[date].sort_values(cfg.rank_field, ascending=False, kind="stable").copy()
     picks = select(frame, [], cap, cfg)
     frame["candidate"] = frame.index.map(picks).fillna("")
     frame["rank"] = range(1, len(frame) + 1)
@@ -98,7 +100,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="FishBowl research: backtest, daily ranking or fixed experiments"
     )
-    parser.add_argument("command", choices=["backtest", "scan", "study"])
+    choices = variants() | grid()
+    parser.add_argument("command", choices=["backtest", "scan", "study", "research"])
     parser.add_argument("--source", choices=["demo", "snapshot", "csv"], required=True)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path)
@@ -111,18 +114,18 @@ def main(argv=None):
     parser.add_argument("--date", help="Scan session YYYY-MM-DD")
     parser.add_argument("--start")
     parser.add_argument("--end")
-    parser.add_argument("--variant", choices=variants(), default="full")
+    parser.add_argument("--variant", choices=choices, default="full")
     parser.add_argument("--config", type=Path, help="JSON overrides for a single run")
     args = parser.parse_args(argv)
     if args.fallback and args.source != "snapshot":
         parser.error("--fallback requires --source snapshot")
-    if args.command == "study" and (
+    if args.command in ("study", "research") and (
         args.config or args.variant != "full" or args.start or args.end
     ):
-        parser.error("study uses fixed variants and windows")
+        parser.error("study and research use fixed variants and windows")
     if args.date and args.command != "scan" or args.command == "scan" and (args.start or args.end):
         parser.error("Use --date with scan, --start and --end with backtest")
-    cfg = variants()[args.variant]
+    cfg = choices[FOCUS if args.command == "research" else args.variant]
     if args.config:
         cfg = Config(**(asdict(cfg) | json.loads(args.config.read_text())))
     hku = None
@@ -142,15 +145,27 @@ def main(argv=None):
     if args.command == "scan":
         s = scan(panel, date, cfg)
         s.to_csv(out / "scan.csv", index_label="code")
-        print(s[["date", "state", "score", "rank", "candidate"]].head(15))
+        print(s[["date", "state", cfg.rank_field, "rank", "candidate"]].head(15))
         manifest["date"] = str(date.date())
+    elif args.command == "research":
+        comparison = research(panel, out, hku)
+        manifest.update(
+            focus=FOCUS,
+            alternate=ALTERNATE,
+            bootstrap=dict(block=BLOCK, replicates=REPLICATES, seed=SEED),
+        )
+        print(
+            comparison.query("window=='all'")[
+                ["variant", "return", "cagr", "sharpe", "max_dd", "turnover", "avg_days"]
+            ].to_string(index=False)
+        )
     elif args.command == "study":
         comparison = study(panel, out, hku)
         print(comparison.query("variant in ['full','H00300']").to_string(index=False))
     else:
         r = run(panel, cfg, args.start, args.end, hku)
         audit(r)
-        save_result(r, out)
+        save_result(r, out, extended=cfg.research)
         manifest.update(start=str(r.daily.index[0].date()), end=str(r.daily.index[-1].date()))
         print((out / "metrics.csv").read_text())
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")

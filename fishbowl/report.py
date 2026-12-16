@@ -84,14 +84,19 @@ def attribution(closed):
     ).set_index("mode")
 
 
-def save_result(result, folder):
+def save_result(result, folder, *, extended=False):
     folder.mkdir(parents=True, exist_ok=True)
     for name in ("daily", "orders", "closed", "holdings", "plans"):
         getattr(result, name).to_csv(folder / f"{name}.csv", index=name == "daily")
     attribution(result.closed).to_csv(folder / "attribution.csv")
-    pd.DataFrame(
-        [summarize(result), metrics(result.daily.benchmark)], index=["strategy", "H00300"]
-    ).to_csv(folder / "metrics.csv")
+    stats = summarize(result)
+    benchmark = metrics(result.daily.benchmark)
+    if extended:
+        from .performance import risk_metrics
+
+        stats.update(risk_metrics(result.daily.nav, result.daily.benchmark))
+        benchmark = risk_metrics(result.daily.benchmark, result.daily.benchmark)
+    pd.DataFrame([stats, benchmark], index=["strategy", "H00300"]).to_csv(folder / "metrics.csv")
 
 
 def audit(result):
