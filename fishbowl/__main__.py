@@ -13,8 +13,9 @@ import numpy as np
 import pandas as pd
 
 from .data import build, from_csv, snapshot
-from .engine import run
+from .engine import allocation, run
 from .experiment import ALTERNATE, FOCUS, grid, research
+from .optimize import candidates, optimize
 from .performance import BLOCK, REPLICATES, SEED
 from .report import audit, save_result, study, variants
 from .selection import Config, select
@@ -54,13 +55,15 @@ def demo():
 def scan(panel, date, cfg):
     if date not in panel.frames or panel.limits[date] is None:
         raise ValueError("Insufficient history, membership or market coverage")
-    cap = panel.limits[date] if cfg.market else 10
+    cap, weight = allocation(panel, date, cfg)
     frame = panel.frames[date].sort_values(cfg.rank_field, ascending=False, kind="stable").copy()
     picks = select(frame, [], cap, cfg)
     frame["candidate"] = frame.index.map(picks).fillna("")
     frame["rank"] = range(1, len(frame) + 1)
     frame["date"] = date
     frame["cap"] = cap
+    if cfg.allocation != "legacy":
+        frame["target_weight"] = weight * frame.index.isin(picks)
     return frame
 
 
@@ -100,8 +103,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="FishBowl research: backtest, daily ranking or fixed experiments"
     )
-    choices = variants() | grid()
-    parser.add_argument("command", choices=["backtest", "scan", "study", "research"])
+    choices = variants() | grid() | candidates()
+    parser.add_argument("command", choices=["backtest", "scan", "study", "research", "optimize"])
     parser.add_argument("--source", choices=["demo", "snapshot", "csv"], required=True)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path)
@@ -119,10 +122,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.fallback and args.source != "snapshot":
         parser.error("--fallback requires --source snapshot")
-    if args.command in ("study", "research") and (
+    if args.command in ("study", "research", "optimize") and (
         args.config or args.variant != "full" or args.start or args.end
     ):
-        parser.error("study and research use fixed variants and windows")
+        parser.error("study, research and optimize use fixed variants and windows")
     if args.date and args.command != "scan" or args.command == "scan" and (args.start or args.end):
         parser.error("Use --date with scan, --start and --end with backtest")
     cfg = choices[FOCUS if args.command == "research" else args.variant]
@@ -147,6 +150,14 @@ def main(argv=None):
         s.to_csv(out / "scan.csv", index_label="code")
         print(s[["date", "state", cfg.rank_field, "rank", "candidate"]].head(15))
         manifest["date"] = str(date.date())
+    elif args.command == "optimize":
+        summary = optimize(panel, out, hku, synthetic=args.source == "demo")
+        manifest.update(
+            **summary,
+            config=asdict(choices[summary["focus"]]),
+            bootstrap=dict(block=BLOCK, replicates=REPLICATES, seed=SEED),
+        )
+        print(summary)
     elif args.command == "research":
         comparison = research(panel, out, hku)
         manifest.update(
