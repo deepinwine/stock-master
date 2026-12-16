@@ -1,0 +1,219 @@
+"""Daily event loop. Signals are immutable until the next open."""
+
+from dataclasses import dataclass
+from functools import cached_property
+
+import numpy as np
+import pandas as pd
+
+from .ledger import Ledger
+from .selection import select
+
+
+@dataclass
+class Panel:
+    bars: pd.DataFrame
+    frames: dict
+    limits: dict
+    benchmark: pd.Series
+
+    @cached_property
+    def quotes(self):
+        fields = "open close preclose trading can_buy can_sell atr breakdown".split()
+        return {
+            name: self.bars[name].unstack().reindex(self.benchmark.index).to_numpy()
+            for name in fields
+        }
+
+
+@dataclass
+class Position:
+    qty: int
+    mark: float
+    cost: float
+    proceeds: float
+    start: int
+    source: str
+    entry: float
+    atr: float
+    peak: float
+
+
+@dataclass
+class Result:
+    daily: pd.DataFrame
+    orders: pd.DataFrame
+    closed: pd.DataFrame
+    holdings: pd.DataFrame
+    plans: pd.DataFrame
+
+
+def run(panel, cfg, start=None, end=None, hku=None):
+    cal = panel.benchmark.index
+    dates = cal[(cal >= pd.Timestamp(start or cal[0])) & (cal <= pd.Timestamp(end or cal[-1]))]
+    if dates.empty:
+        raise ValueError("No sessions in requested range")
+    codes = {c: i for i, c in enumerate(panel.bars["open"].unstack().columns)}
+    q = panel.quotes
+    ledger = Ledger(hku, dates[0], cfg.cash) if hku else None
+    cash = cfg.cash
+    pos = {}
+    orders, closed, daily, holdings, plans = [], [], [], [], []
+    exits = {}
+    buys = {}
+    for i in cal.get_indexer(dates):
+        day = cal[i]
+        turnover = 0.0
+
+        def quote(field, code, i=i):
+            return q[field][i, codes[code]]
+
+        def tradable(code):
+            return quote("trading", code) == 1 and quote("open", code) > 0
+
+        # Treat the adjustment in reference price as reinvested distributions.
+        for code, p in pos.items():
+            ref = quote("preclose", code)
+            if not tradable(code) or not ref > 0 or abs(ref - p.mark) < 1e-6:
+                continue
+            ratio = ref / p.mark
+            shares = int(np.floor(p.qty / ratio + 1e-8))
+            residual = round(max(0.0, p.qty * p.mark - shares * ref), 2)
+            cash = round(cash + residual, 2)
+            if ledger:
+                ledger.book(day, code, ref, shares - p.qty, residual, action=True)
+                ledger.verify(day, code, shares, cash)
+            p.proceeds += residual
+            p.qty = shares
+            p.mark = ref
+            p.entry *= ratio
+            p.peak *= ratio
+            p.atr *= ratio
+
+        def mark(code):
+            return quote("open", code) if tradable(code) else pos[code].mark
+
+        wealth = cash + sum(p.qty * mark(c) for c, p in pos.items())
+
+        def record(code, signal, side, why, status, num=0, price=0.0, fee=0.0, day=day):
+            orders.append((day, signal, code, side, why, status, num, price, fee))
+
+        def fill(code, signal, side, why, num, day=day):
+            nonlocal cash, turnover
+            sign = 1 if side == "buy" else -1
+            price = round(mark(code) * (1 + sign * cfg.slip), 4)
+            while num > 0:
+                value = round(price * num, 2)
+                fee = round(
+                    max(cfg.min_fee, cfg.commission * value)
+                    + (cfg.stamp * value if sign < 0 else 0),
+                    2,
+                )
+                if sign < 0 or value + fee <= cash:
+                    break
+                num -= 100
+            if num <= 0:
+                record(code, signal, side, why, "cash_or_lot")
+                return 0, 0.0, 0.0
+            cash = round(cash - sign * value - fee, 2)
+            turnover += value
+            if ledger:
+                ledger.book(day, code, price, sign * num, fee)
+                ledger.verify(day, code, (pos[code].qty if code in pos else 0) + sign * num, cash)
+            record(code, signal, side, why, "filled", num, price, fee)
+            return num, price, value + sign * fee
+
+        # Retry full exits. Reductions and purchases expire after one opening.
+        reductions = {}
+        desired = {}
+        for c, (signal, *_) in buys.items():
+            if tradable(c):
+                existing = pos[c].qty if c in pos else 0
+                diff = wealth * 0.1 / mark(c) - existing
+                if existing and (abs(diff) * mark(c) / wealth <= cfg.band or diff < 0):
+                    if diff < 0 and abs(diff) * mark(c) / wealth > cfg.band:
+                        reductions[c] = (signal, "reduce", int(-diff / 100) * 100)
+                    continue
+                desired[c] = int(diff / 100) * 100
+        for c, (signal, why, num) in {**reductions, **exits}.items():
+            p = pos[c]
+            if num == 0:
+                continue
+            if not tradable(c) or quote("can_sell", c) != 1:
+                record(c, signal, "sell", why, "blocked")
+                continue
+            count, price, net = fill(c, signal, "sell", why, p.qty if num is None else num)
+            p.qty -= count
+            p.proceeds += net
+            if not p.qty:
+                closed.append(
+                    (
+                        c,
+                        cal[p.start],
+                        day,
+                        p.source,
+                        i - p.start,
+                        p.proceeds - p.cost,
+                        p.proceeds / p.cost - 1,
+                    )
+                )
+                del pos[c]
+                exits.pop(c, None)
+        for c, (signal, kind, limit, atr, reference) in buys.items():
+            if not tradable(c) or quote("can_buy", c) != 1:
+                record(c, signal, "buy", kind, "blocked")
+                continue
+            if c not in desired or (c in pos and not desired[c]):
+                continue
+            if c not in pos and len(pos) >= limit:
+                record(c, signal, "buy", kind, "slots")
+                continue
+            count, price, spent = fill(c, signal, "buy", kind, desired[c])
+            if count:
+                if c not in pos:
+                    pos[c] = Position(
+                        0,
+                        price,
+                        0,
+                        0,
+                        i,
+                        kind,
+                        price,
+                        atr * quote("preclose", c) / reference,
+                        price,
+                    )
+                pos[c].qty += count
+                pos[c].cost += spent
+        buys = {}
+        for c, p in pos.items():
+            if tradable(c):
+                p.mark = quote("close", c)
+                p.peak = max(p.peak, p.mark)
+            holdings.append((day, c, p.qty, p.mark, p.qty * p.mark))
+        nav = cash + sum(p.qty * p.mark for p in pos.values())
+        paused = False
+        if day in panel.frames:
+            cap = panel.limits[day]
+            if cap is None:
+                paused = True
+            else:
+                cap = cap if cfg.market else 10
+                frame = panel.frames[day]
+                target = select(frame, pos, cap, cfg, blocked=exits)
+                for c in sorted(pos.keys() - target.keys()):
+                    exits.setdefault(c, (day, "rotation", None))
+                for c, kind in target.items():
+                    buys[c] = (day, kind, cap, frame.at[c, "atr"], quote("close", c))
+                plans.append((day, cap, " ".join(target), 1 - 0.1 * len(target)))
+        daily.append((day, nav, cash, len(pos), turnover, paused, panel.benchmark.at[day]))
+    return Result(
+        pd.DataFrame(
+            daily, columns="date nav cash holdings turnover paused benchmark".split()
+        ).set_index("date"),
+        pd.DataFrame(
+            orders, columns="date signal code side reason status quantity price fees".split()
+        ),
+        pd.DataFrame(closed, columns="code entry exit mode days pnl return".split()),
+        pd.DataFrame(holdings, columns="date code quantity close value".split()),
+        pd.DataFrame(plans, columns="date cap targets target_cash".split()),
+    )
