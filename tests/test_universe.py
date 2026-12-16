@@ -67,3 +67,28 @@ def test_legacy_training_codes_use_continuous_history():
     d = pd.to_datetime(["2015-07-31"])
     t = pd.DataFrame(dict(code=["SH601313"], start=d, end=d))
     assert members(d, t, 1) == [{"SH601360"}]
+
+
+def test_chinext_rename_preserves_opening_limits():
+    from fishbowl.data import _align
+
+    days = pd.to_datetime(["2020-08-21", "2020-08-24", "2025-02-17", "2025-02-18", "2025-02-19"])
+    prices = [11, 11, 11, 8, 12]
+    bars = pd.DataFrame(
+        dict(
+            open=prices,
+            high=prices,
+            low=prices,
+            close=prices,
+            preclose=10,
+            volume=100,
+            amount=1000,
+            trading=True,
+            st=False,
+        ),
+        index=days,
+    )
+    for code in ["SZ300114", "SZ302132"]:
+        aligned = _align(bars, days, code)
+        assert aligned.can_buy.tolist() == [False, True, True, True, False]
+        assert aligned.can_sell.tolist() == [True, True, True, False, True]

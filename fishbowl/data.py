@@ -130,7 +130,7 @@ def _align(a, cal, code):
         raise ValueError(f"Invalid prices or volume for {code}")
     # Conservative open-price proxies unless the provider supplies directional flags.
     wide = code.startswith("SH688") | (
-        (cal >= pd.Timestamp("2020-08-24")) & code.startswith(("SZ300", "SZ301"))
+        (cal >= pd.Timestamp("2020-08-24")) & code.startswith("SZ30")
     )
     width = np.where(wide, 0.2, np.where(a.st, 0.05, 0.1))
     for field, side in (("can_buy", 1), ("can_sell", -1)):
