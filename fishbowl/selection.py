@@ -22,14 +22,21 @@ class Config:
     retention: str = "normal"
     allocation: str = "legacy"
     cadence: str = "weekly"
+    reserve: str = "cash"
+    guard: bool = False
 
     @property
     def rank_field(self):
-        return {"ma": "slope", "quality": "quality", "risk": "risk_score"}.get(self.mode, "score")
+        return {
+            "efficient": "efficient",
+            "ma": "slope",
+            "quality": "quality",
+            "risk": "risk_score",
+        }.get(self.mode, "score")
 
     @property
     def research(self):
-        return self.mode in ("legacy", "quality", "risk")
+        return self.mode in ("legacy", "quality", "risk", "efficient")
 
     @property
     def rebalance_band(self):
@@ -37,11 +44,12 @@ class Config:
 
     def __post_init__(self):
         if (
-            self.allocation not in ("legacy", "flat", "vol8", "vol12")
+            self.allocation not in ("legacy", "flat", "vol8", "vol12", "trend", "full10")
+            or self.reserve not in ("cash", "total", "short")
             or self.cadence not in ("weekly", "biweekly", "monthly")
             or (
                 self.allocation != "legacy"
-                and (self.mode not in ("quality", "risk") or not self.market)
+                and (self.mode not in ("quality", "risk", "efficient") or not self.market)
             )
             or (self.allocation == "legacy" and self.cadence != "weekly")
         ):
@@ -106,6 +114,10 @@ def score(frame):
         # Missing or constant-return series get the midpoint, not a top rank.
         q = ((risk.rank() - 1) / (risk.transform("count") - 1).replace(0, np.nan)).fillna(0.5)
         a["risk_score"] = 30 * q.sharpe60 + 20 * q.relative + 50 * (1 - q.down60)
+    if "efficiency" in a:
+        r = a[["efficiency", "relative", "distance"]].groupby(level="date")
+        q = ((r.rank() - 1) / (r.transform("count") - 1).replace(0, np.nan)).fillna(0.5)
+        a["efficient"] = (q.efficiency + q.relative + 1 - q.distance) * 100 / 3
     return a
 
 

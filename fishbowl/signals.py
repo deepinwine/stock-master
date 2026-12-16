@@ -26,7 +26,7 @@ def budgets(index):
     vol = index.pct_change(fill_method=None).rolling(60).std() * np.sqrt(252)
     return pd.DataFrame(
         {f"vol{n}": np.minimum(cap, (n / 100) / vol.clip(lower=1e-14)) for n in (8, 12)}
-    )
+    ).assign(trend=cap)
 
 
 def features(bars, hku=None):
@@ -104,6 +104,7 @@ def features(bars, hku=None):
             ret20=c.pct_change(20, fill_method=None),
             ret60=c.pct_change(60, fill_method=None),
             skip=c.shift(5) / c.shift(60) - 1,
+            efficiency=c.diff(60) / c.diff().abs().rolling(60).sum().replace(0, np.nan),
             relative=c.shift(20) / c.shift(119) - 1,
             sharpe60=ret.rolling(60).mean() * np.sqrt(252) / sd60.where(sd60 > 1e-14),
             down60=ret.clip(upper=0).pow(2).rolling(60).mean().pow(0.5),
