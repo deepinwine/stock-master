@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 458" width="940" height="458" role="img" aria-labelledby="title desc">
+<title id="title">全区间配对夏普差和 95% 区间</title>
+<desc id="desc">点为夏普差，线为配对重采样区间。20 日保护与放宽续持的差值区间跨过零，裸指数择时扣费后区间低于零。</desc>
+<rect width="940" height="458" fill="#f9fbfc" rx="8"/>
+<g font-family="system-ui,sans-serif" fill="#1b3448">
+<text x="26" y="36" font-size="21" font-weight="bold">改变一项规则，夏普变化多少？</text>
+<text x="915" y="35" font-size="14" text-anchor="end">配对重采样 95% 区间　｜　2010-07 至 2026-09</text>
+<path stroke="#d9e1e7" d="M312.8 66 V400"/><text x="312.8" y="420" font-size="13" text-anchor="middle">-0.75</text>
+<path stroke="#d9e1e7" d="M391.5 66 V400"/><text x="391.5" y="420" font-size="13" text-anchor="middle">-0.5</text>
+<path stroke="#d9e1e7" d="M470.3 66 V400"/><text x="470.3" y="420" font-size="13" text-anchor="middle">-0.25</text>
+<path stroke="#516278" d="M549.0 66 V400"/><text x="549.0" y="420" font-size="13" text-anchor="middle">0</text>
+<path stroke="#d9e1e7" d="M627.8 66 V400"/><text x="627.8" y="420" font-size="13" text-anchor="middle">0.25</text>
+<path stroke="#d9e1e7" d="M706.5 66 V400"/><text x="706.5" y="420" font-size="13" text-anchor="middle">0.5</text>
+<path stroke="#d9e1e7" d="M785.3 66 V400"/><text x="785.3" y="420" font-size="13" text-anchor="middle">0.75</text>
+<text x="25" y="92" font-size="15">新排序替换旧排序（不开择时）</text>
+<path d="M560.6 87 H753.1 M560.6 82 v10 M753.1 82 v10" fill="none" stroke="#006d73" stroke-width="2"/>
+<circle fill="#006d73" cx="655.9" cy="87" r="5"/>
+<text x="914" y="92" font-size="15" text-anchor="end" fill="#006d73">+0.339</text>
+<text x="25" y="134" font-size="15">新排序替换旧排序（开启择时）</text>
+<path d="M465.6 129 H683.4 M465.6 124 v10 M683.4 124 v10" fill="none" stroke="#006d73" stroke-width="2"/>
+<circle fill="#006d73" cx="574.6" cy="129" r="5"/>
+<text x="914" y="134" font-size="15" text-anchor="end" fill="#006d73">+0.081</text>
+<text x="25" y="176" font-size="15">放宽续持 − 常规续持</text>
+<path d="M529.3 171 H625.9 M529.3 166 v10 M625.9 166 v10" fill="none" stroke="#006d73" stroke-width="2"/>
+<circle fill="#006d73" cx="579.9" cy="171" r="5"/>
+<text x="914" y="176" font-size="15" text-anchor="end" fill="#006d73">+0.098</text>
+<text x="25" y="218" font-size="15">20 日保护 − 常规续持</text>
+<path d="M515.4 213 H651.9 M515.4 208 v10 M651.9 208 v10" fill="none" stroke="#006d73" stroke-width="2"/>
+<circle fill="#006d73" cx="587.4" cy="213" r="5"/>
+<text x="914" y="218" font-size="15" text-anchor="end" fill="#006d73">+0.122</text>
+<text x="25" y="260" font-size="15">20 日保护 − 放宽续持</text>
+<path d="M503.1 255 H607.5 M503.1 250 v10 M607.5 250 v10" fill="none" stroke="#006d73" stroke-width="2"/>
+<circle fill="#006d73" cx="556.5" cy="255" r="5"/>
+<text x="914" y="260" font-size="15" text-anchor="end" fill="#006d73">+0.024</text>
+<text x="25" y="302" font-size="15">开启市场择时 − 关闭择时</text>
+<path d="M394.9 297 H601.9 M394.9 292 v10 M601.9 292 v10" fill="none" stroke="#a53c1d" stroke-width="2"/>
+<circle fill="#a53c1d" cx="502.8" cy="297" r="5"/>
+<text x="914" y="302" font-size="15" text-anchor="end" fill="#a53c1d">-0.147</text>
+<text x="25" y="344" font-size="15">指数择时 − 等仓位静态（零成本）</text>
+<path d="M363.8 339 H566.6 M363.8 334 v10 M566.6 334 v10" fill="none" stroke="#a53c1d" stroke-width="2"/>
+<circle fill="#a53c1d" cx="466.3" cy="339" r="5"/>
+<text x="914" y="344" font-size="15" text-anchor="end" fill="#a53c1d">-0.263</text>
+<text x="25" y="386" font-size="15">指数择时 − 等仓位静态（扣费后）</text>
+<path d="M330.1 381 H535.4 M330.1 376 v10 M535.4 376 v10" fill="none" stroke="#a53c1d" stroke-width="2"/>
+<circle fill="#a53c1d" cx="433.5" cy="381" r="5"/>
+<text x="914" y="386" font-size="15" text-anchor="end" fill="#a53c1d">-0.367</text>
+<text x="549" y="445" font-size="14" text-anchor="middle" fill="#526780">← 夏普降低　　　0 = 无变化　　　夏普提高 →</text>
+</g>
+</svg>

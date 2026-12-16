@@ -1,0 +1,44 @@
+{
+  "command": "research",
+  "source": "snapshot",
+  "git": "a7ba35e76a4e1cbcd0d69a94aa8c61ea7be76fd3",
+  "python": "3.12.11",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "hikyuu": "3.0.3",
+  "fallback": true,
+  "membership_sha256": "bfbeee42323748333bfc6c12b6c4f7a4bd8c7cbb391e8509063de9d7c9320b43",
+  "sessions": 4064,
+  "first": "2010-01-04",
+  "last": "2026-09-24",
+  "symbols": 800,
+  "config": {
+    "mode": "quality",
+    "entry": 70,
+    "hold": 55,
+    "market": true,
+    "risk": true,
+    "industry_limit": 0,
+    "band": 0,
+    "cash": 1000000,
+    "slip": 0.0005,
+    "commission": 0.0003,
+    "min_fee": 5,
+    "stamp": 0.001,
+    "retention": "wide"
+  },
+  "focus": "quality_wide_on",
+  "alternate": "quality_protect_on",
+  "research_rules": {
+    "rank_field": "quality",
+    "absolute_score_thresholds": false,
+    "effective_band": 0.02,
+    "risk_free": 0,
+    "annual_days": 252
+  },
+  "bootstrap": {
+    "block": 20,
+    "replicates": 2000,
+    "seed": 20261216
+  }
+}
