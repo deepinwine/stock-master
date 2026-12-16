@@ -112,3 +112,17 @@ def test_hku_cash_ledger():
     p, d, c = sample(2)
     p.bars.loc[(slice(d[2], None), c[0]), ["preclose", "open", "close"]] = 5.0
     assert run(p, Config(), hku=h).daily.nav.iloc[-1] > 990000
+
+
+def test_conversion_replaces_stale_position_and_carries_exit():
+    from fishbowl.engine import run
+
+    h = pytest.importorskip("hikyuu")
+    p, d, c = sample(1)
+    p.bars.loc[(slice(d[2], None), c[0]), "trading"] = False
+    p.exchanges = {d[4]: [(c[0], c[1], 0.5)]}
+    r = run(p, Config(slip=0), hku=h)
+    assert r.orders.iloc[-1].code == c[1]
+    assert r.orders.iloc[-1].quantity == 5000
+    assert r.daily.holdings.iloc[-1] == 0
+    assert r.daily.nav.iloc[-1] == 949905

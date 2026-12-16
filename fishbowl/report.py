@@ -96,7 +96,7 @@ def save_result(result, folder):
 
 def audit(result):
     d = result.daily
-    mv = result.holdings.groupby("date").value.sum().reindex(d.index, fill_value=0)
+    mv = result.holdings.groupby("date").value.sum().reindex(d.index, fill_value=0).astype(float)
     if (
         not np.allclose(d.nav, d.cash + mv, atol=0.01, rtol=0)
         or d.cash.min() < 0

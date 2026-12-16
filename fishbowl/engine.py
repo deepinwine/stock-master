@@ -1,6 +1,6 @@
 """Daily event loop. Signals are immutable until the next open."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import cached_property
 
 import numpy as np
@@ -16,6 +16,7 @@ class Panel:
     frames: dict
     limits: dict
     benchmark: pd.Series
+    exchanges: dict = field(default_factory=dict)
 
     @cached_property
     def quotes(self):
@@ -92,6 +93,36 @@ def run(panel, cfg, start=None, end=None, hku=None):
 
         def mark(code):
             return quote("open", code) if tradable(code) else pos[code].mark
+
+        for old, new, ratio in panel.exchanges.get(day, ()):
+            if old not in pos:
+                continue
+            if new not in codes or not tradable(new):
+                raise ValueError(f"Missing conversion quote {day} {new}")
+            p = pos.pop(old)
+            shares = int(np.floor(p.qty * ratio + 1e-8))
+            if ledger:
+                ledger.book(day, old, p.mark, -p.qty, 0, action=True)
+                ledger.verify(day, old, 0, cash)
+                ledger.book(day, new, mark(new), shares, 0, action=True)
+                ledger.verify(day, new, shares + (pos[new].qty if new in pos else 0), cash)
+            if new in pos:
+                pos[new].qty += shares
+                pos[new].cost += p.cost
+                pos[new].proceeds += p.proceeds
+                pos[new].source = "merged"
+            else:
+                p.qty = shares
+                p.mark = mark(new)
+                p.entry /= ratio
+                p.atr /= ratio
+                p.peak /= ratio
+                pos[new] = p
+            if old in exits:
+                signal, _, _ = exits.pop(old)
+                exits.setdefault(new, (signal, "exchange_exit", None))
+                buys.pop(new, None)
+            buys.pop(old, None)
 
         wealth = cash + sum(p.qty * mark(c) for c, p in pos.items())
 

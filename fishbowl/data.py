@@ -203,4 +203,15 @@ def build(index, stocks, members, hku=None, scan_on=None):
             limits[d] = None
         else:
             limits[d] = regime(conditions.at[d], summary.at[d, "mean"])
-    return Panel(combine(tables), frames, limits, index.benchmark)
+    return Panel(
+        combine(tables),
+        frames,
+        limits,
+        index.benchmark,
+        {
+            pd.Timestamp("2015-01-26"): [("SZ000562", "SZ000166", 2.049382716)],
+            pd.Timestamp("2015-06-03"): [("SH600832", "SH600637", 1 / 3.05)],
+            pd.Timestamp("2015-06-08"): [("SH601299", "SH601766", 1.10)],
+            pd.Timestamp("2025-09-16"): [("SH601989", "SH600150", 0.1339)],
+        },
+    )
