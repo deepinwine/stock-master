@@ -63,3 +63,12 @@ def test_cannot_trade_reserve_without_index():
         run(p, cfg)
     with pytest.raises(ValueError, match="index"):
         run(p, cfg, indices=prices.iloc[1:])
+
+
+def test_initial_cash_is_denominator_even_when_first_date_not_rebalance():
+    p, d, c, prices, cfg = account()
+    p.frames.clear()
+    result = run(p, cfg, indices=prices)
+    assert result.daily.nav.iloc[0] == cfg.cash
+    assert result.daily.bond_fees.iloc[1] == 190
+    assert summarize(result)["return"] == pytest.approx(result.daily.nav.iloc[-1] / cfg.cash - 1)

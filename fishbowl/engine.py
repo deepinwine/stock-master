@@ -289,7 +289,8 @@ def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None
                 cfg.reserve,
                 change,
                 (day - previous).days,
-                day in decisions,
+                # Store the opening capital before charging any transaction.
+                day == dates[0] or day in decisions,
                 costs,
             )
             pnl = round(cash - before + reserve.value - initial, 2)
