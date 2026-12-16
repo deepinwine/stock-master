@@ -143,7 +143,8 @@ def run(panel, cfg, start=None, end=None, hku=None):
                 if sign < 0 or value + fee <= cash:
                     break
                 num -= 100
-            if num <= 0:
+            full_exit = sign < 0 and num == pos[code].qty
+            if num <= 0 or (code.startswith("SH688") and num < 200 and not full_exit):
                 record(code, signal, side, why, "cash_or_lot")
                 return 0, 0.0, 0.0
             cash = round(cash - sign * value - fee, 2)

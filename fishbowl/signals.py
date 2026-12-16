@@ -24,18 +24,19 @@ def features(bars, hku=None):
     # The previous close published on the ex-date is in today's share units.
     # Chain forward, then convert dimensional quantities back to raw units.
     factor = (a.close.shift() / a.preclose).fillna(1).cumprod()
-    c, h, low = a.close * factor, a.high * factor, a.low * factor
+    # Make exact touches deterministic across rolling-sum implementations.
+    c, h, low = ((a[field] * factor).round(8) for field in ("close", "high", "low"))
     v = a.volume
-    ma = _average(c, 20, hku)
-    slow = _average(c, 60, hku)
+    ma = _average(c, 20, hku).round(8)
+    slow = _average(c, 60, hku).round(8)
     rising = ma > ma.shift(5)
     above = c > ma
     three = above.rolling(3).sum() == 3
     breakdown = ((c < ma).rolling(3).sum() == 3) & (ma < ma.shift(5))
     strength = above.rolling(20).mean()
     tr = pd.concat([h - low, (h - c.shift()).abs(), (low - c.shift()).abs()], axis=1).max(axis=1)
-    atr = _average(tr, 14, hku).where(lambda x: x > 1e-10)
-    line = 0.7 * ma + 0.3 * slow
+    atr = _average(tr, 14, hku).round(8).where(lambda x: x > 0)
+    line = (0.7 * ma + 0.3 * slow).round(8)
     distance = (c - line) / atr
     slope = (ma - ma.shift(5)) / atr
     dif = c.ewm(span=12, adjust=False).mean() - c.ewm(span=26, adjust=False).mean()

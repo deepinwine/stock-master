@@ -73,3 +73,17 @@ def test_flat_and_trend():
     assert features(a).state.iloc[-1] == "S3"
     a.loc[:, ["open", "high", "low", "close", "preclose"]] = 10.0
     assert not features(a).ready.iloc[-1]
+
+
+def test_exact_ma_touch_is_not_above():
+    import pytest
+
+    from fishbowl.signals import features
+
+    h = pytest.importorskip("hikyuu")
+    a = bars(120)
+    a.loc[a.index[-20:], ["close", "open"]] = 2.51
+    a.loc[a.index[-20:], ["high", "low"]] = [2.52, 2.5]
+    a["preclose"] = a.close.shift().fillna(20)
+    for backend in (h, None):
+        assert not features(a, backend).above.iloc[-1]

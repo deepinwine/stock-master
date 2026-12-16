@@ -126,3 +126,15 @@ def test_conversion_replaces_stale_position_and_carries_exit():
     assert r.orders.iloc[-1].quantity == 5000
     assert r.daily.holdings.iloc[-1] == 0
     assert r.daily.nav.iloc[-1] == 949905
+
+
+def test_star_minimum_lot_and_small_full_exit():
+    from fishbowl.engine import run
+
+    p, d, c = sample(1)
+    code = "SH688123"
+    p.bars = p.bars.rename(index={c[0]: code}, level="code")
+    p.frames[d[0]] = p.frames[d[0]].rename(index={c[0]: code})
+    p.bars.loc[(slice(d[2], None), code), ["preclose", "open", "close"]] = 20
+    assert run(p, Config(cash=10_000)).daily.holdings.max() == 0
+    assert list(run(p, Config(cash=20_000)).orders.quantity) == [200, 100]
