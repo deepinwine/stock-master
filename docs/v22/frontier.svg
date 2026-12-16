@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="978" height="560" viewBox="0 0 978 560" role="img" aria-labelledby="title desc">
+<title id="title">72 组全期历史回测</title><desc id="desc">回撤不超过 15%、夏普至少 0.8 的三组，年化最高为 7.31%，未达目标。</desc>
+<rect width="978" height="560" rx="10" fill="#fafbf9"/>
+<g font-family="system-ui, sans-serif" fill="#19333c" font-size="16">
+<text x="30" y="39" font-weight="bold" font-size="22">扣费复合年化与最大回撤</text>
+<text x="30" y="68" fill="#53696f">2010-07-01 至 2026-09-24　·　每个点代表一组固定规则</text>
+<circle cx="559" cy="37" r="5.5" fill="#678297"/><text x="573" y="43">鱼盆 48</text>
+<circle cx="673" cy="37" r="5.5" fill="#b44929"/><text x="687" y="43">独立 24</text>
+<circle cx="791" cy="37" r="9" fill="none" stroke="#132d38" stroke-width="2"/><text x="808" y="43">夏普 ≥ 0.8</text>
+<rect x="87" y="97" width="812" height="390" fill="#fff"/>
+<rect x="87" y="97" width="143.25" height="30" fill="#cff1e3"/>
+<path d="M87.00 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="87.00" y="511">0%</text>
+<path d="M182.50 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="182.50" y="511">10%</text>
+<path d="M230.25 97V487" stroke="#07745f" stroke-dasharray="5 3"/>
+<text text-anchor="middle" x="230.25" y="511">15%</text>
+<path d="M278.00 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="278.00" y="511">20%</text>
+<path d="M373.50 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="373.50" y="511">30%</text>
+<path d="M469.00 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="469.00" y="511">40%</text>
+<path d="M564.50 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="564.50" y="511">50%</text>
+<path d="M660.00 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="660.00" y="511">60%</text>
+<path d="M755.50 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="755.50" y="511">70%</text>
+<path d="M851.00 97V487" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text text-anchor="middle" x="851.00" y="511">80%</text>
+<path d="M87 427.00H899" stroke="#9aaab1" stroke-dasharray="none"/>
+<text x="70" text-anchor="end" y="433">0%</text>
+<path d="M87 352.00H899" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text x="70" text-anchor="end" y="358">5%</text>
+<path d="M87 277.00H899" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text x="70" text-anchor="end" y="283">10%</text>
+<path d="M87 202.00H899" stroke="#d9e1e3" stroke-dasharray="none"/>
+<text x="70" text-anchor="end" y="208">15%</text>
+<path d="M87 127.00H899" stroke="#07745f" stroke-dasharray="5 3"/>
+<text x="70" text-anchor="end" y="133">20%</text>
+<text x="104" y="118" fill="#065b50" font-weight="bold">目标区 · 0 组</text>
+<text x="903" y="116" fill="#065b50">年化</text>
+<text x="492" y="543" text-anchor="middle">最大回撤（损失幅度）</text>
+<g transform="translate(863.94 466.56)"><title>efficient_full10_open_cash · 年化 -2.64% · 回撤 81.36% · 夏普 0.027</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(864.21 466.44)"><title>efficient_full10_open_short · 年化 -2.63% · 回撤 81.38% · 夏普 0.027</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(862.69 465.17)"><title>efficient_full10_open_total · 年化 -2.54% · 回撤 81.22% · 夏普 0.030</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(318.01 422.00)"><title>quality_trend_brake_cash · 年化 0.33% · 回撤 24.19% · 夏普 0.084</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(481.51 418.69)"><title>efficient_full10_brake_cash · 年化 0.55% · 回撤 41.31% · 夏普 0.108</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(339.03 418.14)"><title>quality_full10_brake_cash · 年化 0.59% · 回撤 26.39% · 夏普 0.116</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(326.17 409.14)"><title>quality_full10_brake_short · 年化 1.19% · 回撤 25.04% · 夏普 0.180</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(306.81 409.20)"><title>quality_trend_brake_short · 年化 1.19% · 回撤 23.02% · 夏普 0.187</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(639.76 400.60)"><title>efficient_trend_open_cash · 年化 1.76% · 回撤 57.88% · 夏普 0.192</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(519.97 399.86)"><title>reversal_full10_cash · 年化 1.81% · 回撤 45.34% · 夏普 0.195</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(352.74 406.77)"><title>efficient_trend_brake_cash · 年化 1.35% · 回撤 27.83% · 夏普 0.205</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(633.77 393.84)"><title>efficient_trend_open_short · 年化 2.21% · 回撤 57.25% · 夏普 0.213</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(313.92 406.53)"><title>reversal_vol12_cash · 年化 1.36% · 回撤 23.76% · 夏普 0.218</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(578.86 389.20)"><title>quality_full10_open_short · 年化 2.52% · 回撤 51.50% · 夏普 0.228</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(579.56 388.42)"><title>quality_full10_open_cash · 年化 2.57% · 回撤 51.58% · 夏普 0.230</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(575.82 388.41)"><title>quality_full10_open_total · 年化 2.57% · 回撤 51.19% · 夏普 0.230</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(616.36 387.20)"><title>efficient_trend_open_total · 年化 2.65% · 回撤 55.43% · 夏普 0.234</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(267.56 408.83)"><title>reversal_vol8_cash · 年化 1.21% · 回撤 18.91% · 夏普 0.241</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(311.70 395.06)"><title>quality_full10_brake_total · 年化 2.13% · 回撤 23.53% · 夏普 0.264</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(261.22 402.06)"><title>quality_vol12_brake_cash · 年化 1.66% · 回撤 18.24% · 夏普 0.277</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(537.69 375.02)"><title>quality_trend_open_cash · 年化 3.47% · 回撤 47.19% · 夏普 0.294</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(289.94 389.17)"><title>quality_trend_brake_total · 年化 2.52% · 回撤 21.25% · 夏普 0.302</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(285.49 392.62)"><title>reversal_full10_managed · 年化 2.29% · 回撤 20.78% · 夏普 0.311</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(536.44 370.84)"><title>quality_trend_open_short · 年化 3.74% · 回撤 47.06% · 夏普 0.311</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(529.65 382.39)"><title>efficient_vol8_open_cash · 年化 2.97% · 回撤 46.35% · 夏普 0.323</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(594.28 366.20)"><title>efficient_vol12_open_cash · 年化 4.05% · 回撤 53.12% · 夏普 0.340</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(528.12 362.40)"><title>quality_trend_open_total · 年化 4.31% · 回撤 46.19% · 夏普 0.344</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(276.83 398.42)"><title>efficient_vol8_brake_cash · 年化 1.91% · 回撤 19.88% · 夏普 0.345</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(562.79 352.27)"><title>sector_full10_cash · 年化 4.98% · 回撤 49.82% · 夏普 0.355</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(520.50 373.53)"><title>efficient_vol8_open_short · 年化 3.56% · 回撤 45.39% · 夏普 0.372</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(585.13 357.76)"><title>efficient_vol12_open_short · 年化 4.62% · 回撤 52.16% · 夏普 0.375</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(225.68 393.81)"><title>quality_vol8_brake_cash · 年化 2.21% · 回撤 14.52% · 夏普 0.387</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(681.07 330.15)"><title>high52_full10_cash · 年化 6.46% · 回撤 62.21% · 夏普 0.398</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(473.53 369.73)"><title>efficient_full10_brake_short · 年化 3.82% · 回撤 40.47% · 夏普 0.410</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(565.92 349.27)"><title>efficient_vol12_open_total · 年化 5.18% · 回撤 50.15% · 夏普 0.411</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(243.00 388.02)"><title>reversal_vol12_managed · 年化 2.60% · 回撤 16.33% · 夏普 0.425</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(494.87 359.99)"><title>efficient_vol8_open_total · 年化 4.47% · 回撤 42.71% · 夏普 0.451</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(238.81 376.24)"><title>quality_vol12_brake_short · 年化 3.38% · 回撤 15.90% · 夏普 0.452</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(319.81 362.67)"><title>efficient_trend_brake_total · 年化 4.29% · 回撤 24.38% · 夏普 0.460</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(343.36 365.71)"><title>efficient_trend_brake_short · 年化 4.09% · 回撤 26.84% · 夏普 0.464</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(448.54 355.41)"><title>efficient_full10_brake_total · 年化 4.77% · 回撤 37.86% · 夏普 0.484</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(269.57 380.12)"><title>efficient_vol8_brake_short · 年化 3.13% · 回撤 19.12% · 夏普 0.490</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(316.60 349.12)"><title>quality_vol12_open_cash · 年化 5.19% · 回撤 24.04% · 夏普 0.498</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(223.52 388.55)"><title>reversal_vol8_managed · 年化 2.56% · 回撤 14.30% · 夏普 0.506</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(309.25 371.18)"><title>efficient_vol12_brake_cash · 年化 3.72% · 回撤 23.27% · 夏普 0.517</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(265.02 363.91)"><title>quality_vol8_open_cash · 年化 4.21% · 回撤 18.64% · 夏普 0.534</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(316.78 342.52)"><title>quality_vol12_open_short · 年化 5.63% · 回撤 24.06% · 夏普 0.534</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(243.57 373.03)"><title>sector_vol8_cash · 年化 3.60% · 回撤 16.39% · 夏普 0.535</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(237.52 367.56)"><title>sector_vol12_managed · 年化 3.96% · 回撤 15.76% · 夏普 0.554</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(222.81 370.58)"><title>quality_vol8_brake_short · 年化 3.76% · 回撤 14.22% · 夏普 0.559</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(226.80 350.44)"><title>quality_vol12_brake_total · 年化 5.10% · 回撤 14.64% · 夏普 0.579</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(330.19 329.20)"><title>high52_full10_managed · 年化 6.52% · 回撤 25.46% · 夏普 0.581</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(282.91 347.62)"><title>sector_vol12_cash · 年化 5.29% · 回撤 20.51% · 夏普 0.583</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(263.64 356.48)"><title>quality_vol8_open_short · 年化 4.70% · 回撤 18.50% · 夏普 0.589</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(300.79 359.06)"><title>efficient_vol12_brake_short · 年化 4.53% · 回撤 22.39% · 夏普 0.593</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(292.55 328.87)"><title>quality_vol12_open_total · 年化 6.54% · 回撤 21.52% · 夏普 0.608</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(274.60 342.41)"><title>efficient_vol12_brake_total · 年化 5.64% · 回撤 19.64% · 夏普 0.619</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(341.98 309.38)"><title>defensive_full10_cash · 年化 7.84% · 回撤 26.70% · 夏普 0.620</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(373.21 345.39)"><title>high52_vol8_cash · 年化 5.44% · 回撤 29.97% · 夏普 0.623</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(210.26 358.84)"><title>defensive_vol12_cash · 年化 4.54% · 回撤 12.91% · 夏普 0.653</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(260.37 334.18)"><title>defensive_full10_managed · 年化 6.19% · 回撤 18.15% · 夏普 0.674</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(181.16 374.44)"><title>defensive_vol8_cash · 年化 3.50% · 回撤 9.86% · 夏普 0.676</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(252.29 342.84)"><title>efficient_vol8_brake_total · 年化 5.61% · 回撤 17.31% · 夏普 0.689</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(238.32 342.36)"><title>quality_vol8_open_total · 年化 5.64% · 回撤 15.85% · 夏普 0.696</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(308.72 322.90)"><title>sector_full10_managed · 年化 6.94% · 回撤 23.22% · 夏普 0.700</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(420.18 301.05)"><title>high52_vol12_cash · 年化 8.40% · 回撤 34.89% · 夏普 0.701</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(202.79 346.29)"><title>quality_vol8_brake_total · 年化 5.38% · 回撤 12.12% · 夏普 0.722</title><circle r="5.5" fill="#678297" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(194.12 357.81)"><title>sector_vol8_managed · 年化 4.61% · 回撤 11.22% · 夏普 0.732</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/></g>
+<g transform="translate(201.60 346.46)"><title>defensive_vol12_managed · 年化 5.37% · 回撤 12.00% · 夏普 0.802</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/><circle r="8" stroke="#132d38" fill="none" stroke-width="1.8"/></g>
+<g transform="translate(242.25 298.38)"><title>high52_vol12_managed · 年化 8.57% · 回撤 16.26% · 夏普 0.821</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/><circle r="8" stroke="#132d38" fill="none" stroke-width="1.8"/></g>
+<g transform="translate(225.93 317.38)"><title>high52_vol8_managed · 年化 7.31% · 回撤 14.55% · 夏普 0.896</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/><circle r="8" stroke="#132d38" fill="none" stroke-width="1.8"/></g>
+<g transform="translate(160.98 353.00)"><title>defensive_vol8_managed · 年化 4.93% · 回撤 7.75% · 夏普 0.942</title><circle r="5.5" fill="#b44929" opacity=".84" stroke="#fff" stroke-width=".75"/><circle r="8" stroke="#132d38" fill="none" stroke-width="1.8"/></g>
+<path d="M225 306L225 251H318" stroke="#17394b" fill="none"/>
+<text x="329" y="246" font-weight="bold">7.31% · 接近 52 周高点</text>
+<text x="329" y="270" fill="#53696f">兼顾夏普与回撤后，事后年化最高</text>
+</g></svg>

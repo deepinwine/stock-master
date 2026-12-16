@@ -1,0 +1,66 @@
+{
+  "command": "forward",
+  "source": "snapshot",
+  "git": "f7aeae0dff8cc78ee7e503b29e1eaf6424b42e2f",
+  "python": "3.12.11",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "hikyuu": null,
+  "fallback": true,
+  "membership_sha256": "bfbeee42323748333bfc6c12b6c4f7a4bd8c7cbb391e8509063de9d7c9320b43",
+  "sessions": 4064,
+  "first": "2010-01-04",
+  "last": "2026-09-24",
+  "symbols": 800,
+  "config": {
+    "mode": "quality",
+    "entry": 70,
+    "hold": 55,
+    "market": true,
+    "risk": true,
+    "industry_limit": 0,
+    "band": 0,
+    "cash": 1000000,
+    "slip": 0.0005,
+    "commission": 0.0003,
+    "min_fee": 5,
+    "stamp": 0.001,
+    "retention": "wide",
+    "allocation": "vol8",
+    "cadence": "biweekly",
+    "reserve": "total",
+    "guard": true
+  },
+  "index_sha256": {
+    "H11015": "74cadd92b0f4ed0816207f9c452ad88e4873f011e618cd7ed0cd8be79f0bd495",
+    "H11001": "d5ef6808ba740917f6a8985657505abce586ae693beabff150737a6a1111fb2a"
+  },
+  "focus": "quality_vol8_brake_total",
+  "annual_rules": {
+    "2019": "quality_vol12_brake_total",
+    "2020": "quality_vol8_open_total",
+    "2021": "efficient_vol12_brake_total",
+    "2022": "efficient_vol12_brake_total",
+    "2023": "quality_vol8_brake_total",
+    "2024": "quality_vol8_brake_total",
+    "2025": "quality_vol8_open_total"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "walk": false
+  },
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "accepted": false,
+  "locked": false,
+  "bootstrap": {
+    "block": 20,
+    "replicates": 2000,
+    "seed": 20261216
+  }
+}

@@ -1,6 +1,14 @@
-# FishBowl · 鱼盆趋势轮动
+# Stock Master · 沪深 300 选股研究
 
-用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 研究沪深 300 个股趋势。每周检查，最多持有 10 只，收盘发出信号，次日开盘模拟成交。默认 v1 和 v2 单股目标为净值的 10%，v2.1 可按市场风险缩放单股权重。
+用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。每周检查，最多持有 10 只，收盘发出股票信号，下一交易日开盘模拟成交。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
+
+## v2.2 研究分支
+
+[完整验证报告](docs/v2.2.md) · [48 组趋势策略](docs/v22/fishbowl/envelope.csv) · [24 组独立选股](docs/v22/independent/envelope.csv) · [逐年滚动结果](docs/v22/independent/v22-annual.csv)
+
+**未达到三项目标。** 2010-07-01 至 2026-09-24，在扣费夏普 ≥ 0.8、最大回撤 ≤ 15% 的 3 组中，年化最高为 7.31%，低于 20%。这是事后统计。开发期选出的非鱼盆防御组合全期年化 5.37%、夏普 0.802、回撤 12.00%；每年用前五年重选规则的组合在 2019—2025 年回撤 19.31%。均不作为实盘推荐。
+
+![72 组扣费复合年化与最大回撤](docs/v22/frontier.svg)
 
 ## v2.1 研究分支
 
@@ -35,8 +43,8 @@
 建议使用 Python 3.12。以下命令在 macOS 或 Linux 终端执行。合成示例无需下载行情，输出不代表真实收益。
 
 ```bash
-git clone --branch codex/fishbowl-v2-1 https://github.com/deepinwine/fishbowl-hikyuu.git
-cd fishbowl-hikyuu
+git clone --branch codex/stock-master-v2-2 https://github.com/deepinwine/stock-master.git
+cd stock-master
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[hku,data,test]'
@@ -59,6 +67,7 @@ python -m fishbowl study --source snapshot --fallback --hku --out outputs/study
 
 - `scan`：指定日期的截面排名。以空仓为起点标出新仓候选，排名第一不一定入选。非调仓日的扫描只作观察。
 - `backtest`：单次模拟，默认缺周暂停调仓。可用 `--variant` 选择版本、`--config` 指定 JSON 参数文件、`--out` 隔离结果。
+- `forward` / `compare`：v2.2 趋势组与独立选股组。需要两份额外指数，见[复现命令](docs/v2.2.md)；固定分段、滚动训练和压力检验共用[前向验证](fishbowl/forward.py)。
 - `optimize`：v2.1 开发期回撤约束选型、冻结复验、逐项对照和双倍成本压力测试。
 - `research`：v2 固定交叉实验、纯指数择时、成本压力、配对夏普差及交互分析。
 - `study`：按固定区间和参数跑对照实验。报告主表显式启用 `--fallback`，用第二来源补齐缺失名单。
