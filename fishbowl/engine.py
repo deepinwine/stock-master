@@ -20,6 +20,7 @@ class Panel:
     exchanges: dict = field(default_factory=dict)
     budgets: dict = field(default_factory=dict)
     symbols: list = field(default_factory=list)
+    writeoffs: dict = field(default_factory=dict)
 
     @cached_property
     def quotes(self):
@@ -28,6 +29,20 @@ class Panel:
             name: self.bars[name].unstack().reindex(self.benchmark.index).to_numpy()
             for name in fields
         }
+
+
+@dataclass
+class Basket:
+    codes: list
+    limit: int
+    budget: float
+    guard: bool
+
+    def __post_init__(self):
+        if not (0 < self.limit <= 40 and 0 < self.budget <= 1):
+            raise ValueError("Invalid basket size or budget")
+        if len(self.codes) > self.limit or len(set(self.codes)) != len(self.codes):
+            raise ValueError("Oversized or duplicate basket")
 
 
 @dataclass
@@ -75,7 +90,13 @@ def allocation(panel, day, cfg):
     return 10, budget / 10
 
 
-def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None, costs=1):
+def run(
+    panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None, costs=1, baskets=None
+):
+    if baskets is not None and (yearly or cfg.reserve != "cash" or cfg.risk):
+        raise ValueError(
+            "Monthly baskets require unlevered standalone cash mode without daily exits"
+        )
     cal = panel.benchmark.index
     dates = cal[(cal >= pd.Timestamp(start or cal[0])) & (cal <= pd.Timestamp(end or cal[-1]))]
     if dates.empty:
@@ -171,6 +192,28 @@ def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None
                 exits.setdefault(new, (signal, "exchange_exit", None))
                 buys.pop(new, None)
             buys.pop(old, None)
+
+        # A confirmed delisting without an exchange is a non-cash writeoff.
+        for c in panel.writeoffs.get(day, ()):
+            buys.pop(c, None)
+            exits.pop(c, None)
+            if c not in pos:
+                continue
+            p = pos.pop(c)
+            if ledger:
+                ledger.book(day, c, p.mark, -p.qty, 0, action=True)
+                ledger.verify(day, c, 0, cash)
+            closed.append(
+                (
+                    c,
+                    cal[p.start],
+                    day,
+                    "writeoff",
+                    i - p.start,
+                    p.proceeds - p.cost,
+                    p.proceeds / p.cost - 1,
+                )
+            )
 
         wealth = cash + reserve.value + sum(p.qty * mark(c) for c, p in pos.items())
 
@@ -313,7 +356,20 @@ def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None
                 )
             )
         paused = False
-        if day in panel.frames:
+        if baskets is not None:
+            peak = max(peak, nav)
+            if day in baskets:
+                rule = baskets[day]
+                weight = rule.budget / rule.limit
+                if rule.guard:
+                    weight *= brake(nav, peak)
+                names = [c for c in rule.codes if c not in exits]
+                for c in sorted(pos.keys() - set(names)):
+                    exits.setdefault(c, (day, "rotation", None))
+                for c in names:
+                    buys[c] = (day, "monthly", rule.limit, 0, quote("close", c), weight)
+                plans.append((day, rule.limit, " ".join(names), 1 - weight * len(names)))
+        elif day in panel.frames:
             cap = panel.limits[day]
             if cap is None:
                 paused = True

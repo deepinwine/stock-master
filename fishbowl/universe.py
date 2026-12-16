@@ -145,7 +145,7 @@ def snapshots(folder, weights):
         dates = cal[:-1][cal[:-1].to_period("M") != cal[1:].to_period("M")]
         dates = dates[(dates >= START) & (dates <= END)]
         pool = universe(folder / "qlib_bin.tar.gz", dates)
-        codes = sorted(set(pool.code) | {"SH600150"})
+        codes = sorted(set(pool.code) | {"SH600150", "SH601598"})
         db.register(
             "requested",
             pd.DataFrame(
@@ -211,8 +211,15 @@ def snapshots(folder, weights):
         {},
         {},
         benchmark,
-        {pd.Timestamp("2025-09-16"): [("SH601989", "SH600150", 0.1339)]},
+        {
+            pd.Timestamp("2019-01-18"): [("SH600270", "SH601598", 3.8225)],
+            pd.Timestamp("2025-09-16"): [("SH601989", "SH600150", 0.1339)],
+        },
         symbols=codes,
+        writeoffs={
+            pd.Timestamp("2024-08-12"): ["SZ000982"],
+            pd.Timestamp("2024-08-28"): ["SH600297"],
+        },
     )
     panel.quotes = quotes
     return frame, panel

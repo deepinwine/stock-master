@@ -99,14 +99,14 @@ def save_result(result, folder, *, extended=False):
     pd.DataFrame([stats, benchmark], index=["strategy", "H00300"]).to_csv(folder / "metrics.csv")
 
 
-def audit(result):
+def audit(result, *, limit=10, allow_resolved=False):
     d = result.daily
     mv = result.holdings.groupby("date").value.sum().reindex(d.index, fill_value=0).astype(float)
     if (
         not np.allclose(d.nav, d.cash + mv + d.get("reserve", 0), atol=0.01, rtol=0)
         or ("reserve" in d and (d.reserve.min() < 0 or not np.isfinite(d.reserve).all()))
         or d.cash.min() < 0
-        or d.holdings.max() > 10
+        or d.holdings.max() > limit
     ):
         raise ValueError("NAV, cash or position invariant violated")
     if not (result.orders.date > result.orders.signal).all():
@@ -115,6 +115,11 @@ def audit(result):
     orders = result.orders
     blocked = orders.loc[(orders.side == "sell") & (orders.status == "blocked")]
     waits = blocked.groupby(["code", "signal"]).date.nunique()
+    if allow_resolved and (waits >= 252).any():
+        keys = ["code", "signal"]
+        filled = orders[(orders.side == "sell") & (orders.status == "filled")]
+        done = filled.groupby(keys).date.max().reindex(waits.index)
+        waits = waits[~(done > blocked.groupby(keys).date.max())]
     if (waits >= 252).any():
         raise ValueError(f"Review missing corporate action or prolonged halt: {waits.idxmax()}")
 
