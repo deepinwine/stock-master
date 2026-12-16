@@ -1,0 +1,49 @@
+{
+  "command": "optimize",
+  "source": "snapshot",
+  "git": "7ca6f9ea28480d1ea9126a8396d61028ec83a408",
+  "python": "3.12.11",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "hikyuu": null,
+  "fallback": true,
+  "membership_sha256": "bfbeee42323748333bfc6c12b6c4f7a4bd8c7cbb391e8509063de9d7c9320b43",
+  "sessions": 4064,
+  "first": "2010-01-04",
+  "last": "2026-09-24",
+  "symbols": 800,
+  "config": {
+    "mode": "quality",
+    "entry": 70,
+    "hold": 55,
+    "market": true,
+    "risk": true,
+    "industry_limit": 0,
+    "band": 0,
+    "cash": 1000000,
+    "slip": 0.0005,
+    "commission": 0.0003,
+    "min_fee": 5,
+    "stamp": 0.001,
+    "retention": "wide",
+    "allocation": "vol8",
+    "cadence": "biweekly"
+  },
+  "focus": "quality_wide_biweekly_vol8",
+  "primary": "quality_protect_on",
+  "drawdown_limit": 0.25,
+  "development_pass": true,
+  "gates": {
+    "validation": true,
+    "test": true,
+    "all": true
+  },
+  "accepted": true,
+  "eligible": 21,
+  "trials": 36,
+  "bootstrap": {
+    "block": 20,
+    "replicates": 2000,
+    "seed": 20261216
+  }
+}
