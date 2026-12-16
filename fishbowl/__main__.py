@@ -12,9 +12,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .capital import INDICES, read_indices
 from .data import build, from_csv, snapshot
 from .engine import allocation, run
 from .experiment import ALTERNATE, FOCUS, grid, research
+from .forward import forward, grid22
 from .optimize import candidates, optimize
 from .performance import BLOCK, REPLICATES, SEED
 from .report import audit, save_result, study, variants
@@ -103,11 +105,17 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="FishBowl research: backtest, daily ranking or fixed experiments"
     )
-    choices = variants() | grid() | candidates()
-    parser.add_argument("command", choices=["backtest", "scan", "study", "research", "optimize"])
+    choices = variants() | grid() | candidates() | grid22()
+    parser.add_argument(
+        "command", choices=["backtest", "scan", "study", "research", "optimize", "forward"]
+    )
     parser.add_argument("--source", choices=["demo", "snapshot", "csv"], required=True)
     parser.add_argument("--data", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path)
+    parser.add_argument(
+        "--bonds", type=Path, help="Directory containing H11001.json and H11015.json"
+    )
+    parser.add_argument("--locked", type=Path, help="Reuse a forward manifest without fitting")
     parser.add_argument(
         "--fallback", action="store_true", help="Supplement absent weekly snapshots from Qlib"
     )
@@ -122,10 +130,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.fallback and args.source != "snapshot":
         parser.error("--fallback requires --source snapshot")
-    if args.command in ("study", "research", "optimize") and (
+    if args.locked and args.command != "forward":
+        parser.error("--locked is only available for forward")
+    if args.command == "forward" and args.source == "demo":
+        parser.error("forward requires full calendar coverage")
+    if args.command in ("study", "research", "optimize", "forward") and (
         args.config or args.variant != "full" or args.start or args.end
     ):
-        parser.error("study, research and optimize use fixed variants and windows")
+        parser.error("study, research, optimize and forward use fixed variants and windows")
     if args.date and args.command != "scan" or args.command == "scan" and (args.start or args.end):
         parser.error("Use --date with scan, --start and --end with backtest")
     cfg = choices[FOCUS if args.command == "research" else args.variant]
@@ -145,11 +157,27 @@ def main(argv=None):
     out = args.out or Path("outputs") / args.source / args.command
     out.mkdir(parents=True, exist_ok=True)
     manifest = provenance(args, members, cfg)
+    indices = None
+    if args.command == "forward" or (cfg.reserve != "cash" and args.command == "backtest"):
+        bonds = args.bonds or args.data
+        indices = read_indices(bonds, idx.index)
+        manifest["index_sha256"] = {
+            k: hashlib.sha256((bonds / f"{k}.json").read_bytes()).hexdigest()
+            for k in INDICES.values()
+        }
     if args.command == "scan":
         s = scan(panel, date, cfg)
         s.to_csv(out / "scan.csv", index_label="code")
         print(s[["date", "state", cfg.rank_field, "rank", "candidate"]].head(15))
         manifest["date"] = str(date.date())
+    elif args.command == "forward":
+        summary = forward(panel, indices, out, hku, locked=args.locked)
+        manifest.update(
+            **summary,
+            config=asdict(choices[summary["focus"]]),
+            bootstrap=dict(block=BLOCK, replicates=REPLICATES, seed=SEED),
+        )
+        print(summary)
     elif args.command == "optimize":
         summary = optimize(panel, out, hku, synthetic=args.source == "demo")
         manifest.update(
@@ -181,7 +209,7 @@ def main(argv=None):
         comparison = study(panel, out, hku)
         print(comparison.query("variant in ['full','H00300']").to_string(index=False))
     else:
-        r = run(panel, cfg, args.start, args.end, hku)
+        r = run(panel, cfg, args.start, args.end, hku, indices=indices)
         audit(r)
         save_result(r, out, extended=cfg.research)
         manifest.update(start=str(r.daily.index[0].date()), end=str(r.daily.index[-1].date()))
