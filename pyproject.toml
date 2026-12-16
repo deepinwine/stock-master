@@ -9,6 +9,7 @@ requires-python = ">=3.11"
 dependencies = ["numpy>=2,<3", "pandas>=2.3,<3"]
 
 [project.optional-dependencies]
+research = ["lightgbm>=4.6,<5"]
 hku = ["hikyuu>=3.0.3,<4"]
 data = ["duckdb>=1.4,<3", "baostock>=0.9.4"]
 test = ["pytest>=8", "ruff"]
