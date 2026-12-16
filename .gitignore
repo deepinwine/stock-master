@@ -1,0 +1,39 @@
+# 本地配置和凭据
+.env
+.env.*
+!.env.example
+hikyuu.ini
+*.local.*
+*.pem
+*.key
+secrets/
+credentials/
+
+# 行情和回测产物
+/data/
+/outputs/
+/results/
+/logs/
+*.h5
+*.hdf5
+*.sqlite*
+*.db
+*.parquet
+*.log
+
+# Python、编辑器及系统缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.idea/
+.vscode/
