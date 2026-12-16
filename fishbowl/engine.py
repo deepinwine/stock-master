@@ -19,6 +19,7 @@ class Panel:
     benchmark: pd.Series
     exchanges: dict = field(default_factory=dict)
     budgets: dict = field(default_factory=dict)
+    symbols: list = field(default_factory=list)
 
     @cached_property
     def quotes(self):
@@ -79,7 +80,8 @@ def run(panel, cfg, start=None, end=None, hku=None, *, indices=None, yearly=None
     dates = cal[(cal >= pd.Timestamp(start or cal[0])) & (cal <= pd.Timestamp(end or cal[-1]))]
     if dates.empty:
         raise ValueError("No sessions in requested range")
-    codes = {c: i for i, c in enumerate(panel.bars["open"].unstack().columns)}
+    symbols = panel.symbols or list(panel.bars["open"].unstack().columns)
+    codes = {c: i for i, c in enumerate(symbols)}
     q = panel.quotes
     ledger = Ledger(hku, dates[0], cfg.cash) if hku else None
     cash = cfg.cash
