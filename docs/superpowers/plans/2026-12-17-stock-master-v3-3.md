@@ -25,8 +25,8 @@ score = 0.7 * stock + 0.3 * sector
 
 ### 任务 2：组合与逐月归因
 
-- [ ] 创建 tests/test_v33.py，执行 `python -m pytest tests/test_v33.py -q`，确认缺失模块，覆盖切换、缺月、同分顺序与下月成交归属。
-- [ ] 创建 fishbowl/v33.py；在 fishbowl/v31.py 的 compare 中为标准成本增加可选统计入口。只看上月末信号后的交易与敞口。重跑测试并提交。
+- [x] 创建 tests/test_v33.py，执行 `python -m pytest tests/test_v33.py -q`，确认缺失模块，覆盖切换、缺月、同分顺序与下月成交归属。
+- [x] 创建 fishbowl/v33.py；在 fishbowl/v31.py 的 compare 中为标准成本增加可选统计入口。只看上月末信号后的交易与敞口。重跑测试并提交。
 
 ```python
 assert len(orders) == 10

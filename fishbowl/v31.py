@@ -103,7 +103,8 @@ def prepare(folder, frame, reports, out):
     return states, route(states, plans)
 
 
-def compare(panel, states, orders, out, hku, legacy, *, baselines=None):
+def compare(panel, states, orders, out, hku, legacy, *, baselines=None, attribution=None):
+    details = []
     table = []
     stress = []
     fits = []
@@ -119,6 +120,8 @@ def compare(panel, states, orders, out, hku, legacy, *, baselines=None):
                 fills = result.orders.loc[result.orders.status == "filled", "date"]
                 fits.extend(history(key, daily, fills))
                 paths[key] = daily.nav
+                if attribution is not None:
+                    details.append(attribution(key, states, daily))
         print("simulated", key, flush=True)
     table = pd.DataFrame(table)
     verify_legacy(table, legacy, baselines)
@@ -129,6 +132,8 @@ def compare(panel, states, orders, out, hku, legacy, *, baselines=None):
     save(table, out, "grid")
     save(stress, out, "stress")
     save(monthly(states, paths), out, "months")
+    if details:
+        save(pd.concat(details, ignore_index=True), out, "attribution")
     pd.DataFrame(paths).to_csv(out / "paths.csv", index_label="date")
     return table, names
 
