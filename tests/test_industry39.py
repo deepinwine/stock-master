@@ -130,6 +130,21 @@ def test_perfect_offset_has_no_variance_or_contribution():
     assert vol == 0 and np.isnan(rc).all()
 
 
+def test_inverse_volatility_offset_ignores_roundoff_but_not_tiny_returns():
+    from fishbowl.industry39 import _inverse, _risk
+
+    x = np.arange(60) / 2048
+    sample = np.column_stack((x, -3 * x))
+    inv, returns = _inverse(Basket(["A", "B"], 10, 1, False), sample)
+    vol, rc = _risk(returns, np.array(inv.weights))
+    assert vol == 0 and np.isnan(rc).all()
+
+    tiny = x * 1e-19
+    vol, rc = _risk(tiny[:, None], np.array([0.1]))
+    assert vol == pytest.approx(tiny.std(ddof=1) * 0.1 * np.sqrt(252), rel=1e-12, abs=0)
+    assert rc[0] == pytest.approx(1.0)
+
+
 @pytest.mark.parametrize("problem", ["short", "missing", "duplicate", "nonfinite", "unsorted"])
 def test_invalid_risk_window_refused(problem, tmp_path):
     from fishbowl.industry39 import build

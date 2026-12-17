@@ -49,9 +49,11 @@ def _inverse(equal, returns):
 
 def _risk(returns, weights):
     """按组合方差的份额计算有符号贡献，样本协方差和方差的分母相消。"""
-    # 先逐项相乘再求和，避免融合乘加给完全对冲的两列引入虚假波动。
-    portfolio = (returns * weights).sum(axis=1)
-    if np.ptp(portfolio) == 0:
+    weighted = returns * weights
+    portfolio = weighted.sum(axis=1)
+    # 对冲前的绝对收益规模决定权重舍入及逐项求和的误差，不设绝对波动下限。
+    scale = np.abs(weighted).sum(axis=1).max()
+    if np.ptp(portfolio) <= np.finfo(float).eps * (len(weights) + 2) * scale:
         return 0.0, np.full(len(weights), np.nan)
     centered = portfolio - portfolio.mean()
     covariance = (returns - returns.mean(axis=0)).T @ centered
