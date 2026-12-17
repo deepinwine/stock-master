@@ -37,8 +37,8 @@ turnover = (part.turnover / part.nav).sum()
 
 ### 任务 3：新增观察与运行入口
 
-- [ ] 创建 tests/test_observation.py，执行 `python -m pytest tests/test_observation.py -q` 确认缺失实现；核验首日建仓、数据缺口、月末估值、禁止新增信号与年化。
-- [ ] 创建 fishbowl/observation.py，单独加载 7 月末信号所需股票及 8 月行情；补齐 fishbowl/v33.py 入口，复用基线校验、四项验收、双成本、接续旧仓及多起点。复跑测试与全量回归，提交后检查覆盖。
+- [x] 创建 tests/test_observation.py，执行 `python -m pytest tests/test_observation.py -q` 确认缺失实现；核验首日建仓、数据缺口、月末估值、禁止新增信号与年化。
+- [x] 创建 fishbowl/observation.py，单独加载 7 月末信号所需股票及 8 月行情；补齐 fishbowl/v33.py 入口，复用基线校验、四项验收、双成本、接续旧仓及多起点。复跑测试与全量回归，提交后检查覆盖。
 
 ```python
 r = simulate(panel, {signal: basket}, hku=hku, start=signal, end="2026-08-31")

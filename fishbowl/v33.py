@@ -1,17 +1,25 @@
 """Stock Master v3.3: industry rotation and attack attribution."""
 
+import argparse
+import json
+import subprocess
 from dataclasses import replace
+from importlib.metadata import version
+from pathlib import Path
 
 import pandas as pd
 
 from .breadth import HOLD, ranking
 from .engine import Basket
+from .forward import GOALS
 from .models import ranked
+from .observation import observe
 from .regime import votes
-from .rotation import METHODS, diagnostics, ordered, scores
-from .universe import END
-from .v3 import save
-from .v31 import index_prices
+from .rotation import METHODS, MIN_NAMES, STOCK_WEIGHT, diagnostics, ordered, scores
+from .universe import END, snapshots
+from .v3 import digest, save, validate
+from .v31 import compare, index_prices, sensitivity
+from .v32 import ORIGINS, origins
 
 BASELINES = {name: name for name in ("attack", "switch", "defense", "defense_both")}
 
@@ -99,3 +107,61 @@ def prepare(folder, frame, out):
     )
     save(diagnostics(ranks, attack, states, pd.Timestamp(END)), out, "diagnostics")
     return states, orders
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path("outputs/v33"))
+    parser.add_argument("--baseline", type=Path, default=Path("docs/v32/grid.csv"))
+    parser.add_argument("--hku", action="store_true")
+    args = parser.parse_args(argv)
+    out = args.out
+    out.mkdir(exist_ok=True, parents=True)
+    if any(out.iterdir()):
+        parser.error("Use a fresh output directory")
+    hku = None
+    if args.hku:
+        import hikyuu as hku
+    legacy = pd.read_csv(args.baseline)
+    frame, panel = snapshots(args.data, args.weights)
+    states, orders = prepare(args.data, frame, out)
+    table, names = compare(
+        panel, states, orders, out, hku, legacy, baselines=BASELINES, attribution=attribution
+    )
+    passed = validate(panel, orders, table, names, out, hku)
+    sensitivity(panel, orders, names, out, hku)
+    origins(panel, orders, names, out, hku)
+    august = observe(args.data, orders, out, hku)
+    packages = ["numpy", "pandas", "lightgbm", "duckdb"] + (["hikyuu"] if hku else [])
+    files = {p: digest(args.data / p) for p in ["market.duckdb", "tri.json", "qlib_bin.tar.gz"]}
+    files.update(weights=digest(args.weights), baseline=digest(args.baseline))
+    rev = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=Path(__file__).parent, capture_output=True, text=True
+    ).stdout.strip()
+    meta = dict(
+        commit=rev,
+        inputs=files,
+        versions={p: version(p) for p in packages},
+        minimum_sessions=HOLD,
+        min_industry_size=MIN_NAMES,
+        stock_weight=STOCK_WEIGHT,
+        august=august,
+        policies=len(orders),
+        starts_per_policy=len(ORIGINS),
+        rows=len(frame),
+        symbols=frame.code.nunique(),
+        sessions=len(panel.benchmark),
+        goals=GOALS,
+        focus=names[2020],
+        rules=names,
+        gates=passed,
+        accepted=all(passed.values()),
+    )
+    (out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(meta)
+
+
+if __name__ == "__main__":
+    main()
