@@ -1,0 +1,39 @@
+import pandas as pd
+import pytest
+
+
+def test_four_gates_per_fixed_policy_not_best_windows():
+    from fishbowl.v37 import gates
+
+    grid = pd.DataFrame(
+        [
+            dict(variant=k, window=w, meets=(k == "a" or w != "test"))
+            for k in ["a", "b"]
+            for w in ["validation", "test", "all"]
+        ]
+    )
+    main = pd.DataFrame({"variant": ["a", "b"], "meets": [True, True]})
+    result = gates(grid, main)
+    assert result["a"]["accepted"] and not result["b"]["accepted"]
+    with pytest.raises(ValueError):
+        gates(grid.iloc[1:], main)
+
+
+def test_no_legacy_mismatch_tolerated():
+    from fishbowl.v37 import verify_cash
+
+    base = pd.read_csv("docs/v36/comparison.csv")
+    verify_cash(base, base)
+    x = base.copy()
+    x.loc[x.variant == "switch", "max_dd"] -= 0.01
+    with pytest.raises(ValueError, match="baseline"):
+        verify_cash(x, base)
+
+
+def test_existing_output_refused(tmp_path):
+    from fishbowl.v37 import main
+
+    (tmp_path / "already").mkdir()
+    with pytest.raises(SystemExit) as ex:
+        main(["--weights", "absent", "--out", str(tmp_path)])
+    assert ex.value.code == 2

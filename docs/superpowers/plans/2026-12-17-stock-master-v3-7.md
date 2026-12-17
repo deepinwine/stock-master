@@ -34,8 +34,8 @@ assert advance("mix", True, False, True) == "attack"
 
 ### 任务 3：归因与账户
 
-- [ ] 创建 tests/test_opportunities.py 和 tests/test_v37.py；运行 `python -m pytest tests/test_opportunities.py tests/test_v37.py -q` 确认缺接口。检验分叉前一致、跳过、延后、未完成和四项判定。
-- [ ] 新建 fishbowl/opportunities.py，从原账户复核下月和首次退出两种窗口。新建 fishbowl/v37.py，复用 v36.prepare、counterfactual.replay、v32.fresh，逐起点重算状态，输出主账户、事件、净值和清单。测试全绿后提交 `feat(回测): 对齐共同机会与实际调仓损益`，请求独立审查。
+- [x] 创建 tests/test_opportunities.py 和 tests/test_v37.py；运行 `python -m pytest tests/test_opportunities.py tests/test_v37.py -q` 确认缺接口。检验分叉前一致、跳过、延后、未完成和四项判定。
+- [x] 新建 fishbowl/opportunities.py，从原账户复核下月和首次退出两种窗口。新建 fishbowl/v37.py，复用 v36.prepare、counterfactual.replay、v32.fresh，逐起点重算状态，输出主账户、事件、净值和清单。测试全绿后提交 `feat(回测): 对齐共同机会与实际调仓损益`，请求独立审查。
 
 ```python
 from fishbowl.v32 import ORIGINS
