@@ -165,7 +165,7 @@ def digest(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def validate(panel, orders, table, names, out, hku):
+def validate(panel, orders, table, names, out, hku, *, save_summary=save):
     focus = names[2020]
     selected = orders[focus]
     rolling = switching(orders, names)
@@ -203,8 +203,8 @@ def validate(panel, orders, table, names, out, hku):
         bench = window(panel.benchmark, a, b)
         values = risk_metrics(bench, bench)
         comparisons.append(dict(scenario="H00300", window=name, **values, meets=meets(values)))
-    save(yearly, out, "annual")
-    save(comparisons, out, "comparison")
+    save_summary(yearly, out, "annual")
+    save_summary(comparisons, out, "comparison")
     return gates(pd.DataFrame(comparisons))
 
 

@@ -103,7 +103,9 @@ def prepare(folder, frame, reports, out):
     return states, route(states, plans)
 
 
-def compare(panel, states, orders, out, hku, legacy, *, baselines=None, attribution=None):
+def compare(
+    panel, states, orders, out, hku, legacy, *, baselines=None, attribution=None, save_summary=save
+):
     details = []
     table = []
     stress = []
@@ -129,8 +131,8 @@ def compare(panel, states, orders, out, hku, legacy, *, baselines=None, attribut
     names = elect(fits)
     fits["selected"] = fits.variant == fits.year.map(names)
     save(fits, out, "selection")
-    save(table, out, "grid")
-    save(stress, out, "stress")
+    save_summary(table, out, "grid")
+    save_summary(stress, out, "stress")
     save(monthly(states, paths), out, "months")
     if details:
         save(pd.concat(details, ignore_index=True), out, "attribution")

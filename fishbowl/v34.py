@@ -103,6 +103,16 @@ def prepare(folder, frame, history, out):
     return states, orders
 
 
+def save_summary(rows, out, name):
+    """Never extrapolate the partial observation year in published tables."""
+    summary = pd.DataFrame(rows).copy()
+    partial = summary.window.eq("observation") if "window" in summary else summary.year.eq(2026)
+    annual = ["cagr", "sharpe", "calmar", "volatility", "sortino", "information", "turnover"]
+    summary.loc[partial, summary.columns.intersection(annual)] = np.nan
+    summary["meets"] = summary.meets.astype("boolean").mask(partial)
+    save(summary, out, name)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -122,9 +132,17 @@ def main(argv=None):
     frame, panel, history = snapshots(args.data, args.weights, with_returns=True)
     states, orders = prepare(args.data, frame, history, out)
     table, names = compare(
-        panel, states, orders, out, hku, legacy, baselines=BASELINES, attribution=attribution
+        panel,
+        states,
+        orders,
+        out,
+        hku,
+        legacy,
+        baselines=BASELINES,
+        attribution=attribution,
+        save_summary=save_summary,
     )
-    passed = validate(panel, orders, table, names, out, hku)
+    passed = validate(panel, orders, table, names, out, hku, save_summary=save_summary)
     sensitivity(panel, orders, names, out, hku)
     origins(panel, orders, names, out, hku)
     august = observe(args.data, orders, out, hku)
