@@ -1,0 +1,229 @@
+{
+  "commit": "a8162641188e4c36da1812e990a220d900e4b626",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "annual_raw": "41531a3ad01e568840c8274cf597c09c35b04f27663cb884d42d7bbf16e13d8a",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc",
+    "quarters": "0088f7949ef7eeaa036921f574712bd77aa485887067feda4d9305e6d52257da"
+  },
+  "archive": {
+    "grid.csv": "3805f5540bda21506bf1b83b106a188ea231462e8a55dc33beda11124ff4a89d",
+    "stress.csv": "5ab0608df19d468c71997b95308204c72474a4f1ca48fc6a2ed210d7988793f4",
+    "selection.csv": "c3e9cbdf8620f1fbd222fdbebbc3c6a9fb56f010fa793b07ca4c9eae17c47186",
+    "comparison.csv": "6f27fbfe9891209d05e9bcea4cae5897c2a54535b6bdebf204219ddfb0733ae0",
+    "starts.csv": "c029c7820088df4b338cd1d31ca299326a9a89f9a29ca6d1d97e86f5ca384967"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "groups": 12,
+  "policies": 120,
+  "starts_per_group": 37,
+  "origins": 444,
+  "quarterly_rows": 236700,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "rules": {
+    "800_base": {
+      "2020": "cash_plus",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "switch",
+      "2024": "switch",
+      "2025": "switch"
+    },
+    "800_profit": {
+      "2020": "cash",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "defense_plus",
+      "2024": "switch",
+      "2025": "switch"
+    },
+    "800_cashflow": {
+      "2020": "cash_plus",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "defense_plus",
+      "2024": "defense_plus",
+      "2025": "defense"
+    },
+    "800_momentum": {
+      "2020": "cash_plus",
+      "2021": "cash",
+      "2022": "half",
+      "2023": "switch",
+      "2024": "defense_plus",
+      "2025": "defense"
+    },
+    "800_mix": {
+      "2020": "cash",
+      "2021": "half",
+      "2022": "half",
+      "2023": "defense_plus",
+      "2024": "defense_plus",
+      "2025": "defense"
+    },
+    "800_capped": {
+      "2020": "cash",
+      "2021": "half",
+      "2022": "half",
+      "2023": "half",
+      "2024": "switch_plus",
+      "2025": "switch"
+    },
+    "1800_base": {
+      "2020": "cash_plus",
+      "2021": "cash",
+      "2022": "switch",
+      "2023": "switch",
+      "2024": "switch",
+      "2025": "switch"
+    },
+    "1800_profit": {
+      "2020": "defense",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "switch",
+      "2024": "switch_plus",
+      "2025": "attack"
+    },
+    "1800_cashflow": {
+      "2020": "cash_plus",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "defense_plus",
+      "2024": "defense_plus",
+      "2025": "switch"
+    },
+    "1800_momentum": {
+      "2020": "cash_plus",
+      "2021": "defense",
+      "2022": "defense_plus",
+      "2023": "defense_plus",
+      "2024": "defense_plus",
+      "2025": "defense"
+    },
+    "1800_mix": {
+      "2020": "cash_plus",
+      "2021": "defense",
+      "2022": "switch",
+      "2023": "switch",
+      "2024": "defense_plus",
+      "2025": "defense"
+    },
+    "1800_capped": {
+      "2020": "half_plus",
+      "2021": "defense",
+      "2022": "switch",
+      "2023": "switch",
+      "2024": "defense_plus",
+      "2025": "defense"
+    }
+  },
+  "checks": {
+    "1800_base": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "1800_capped": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "1800_cashflow": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "1800_mix": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "1800_momentum": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "1800_profit": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_base": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_capped": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_cashflow": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_mix": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_momentum": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    },
+    "800_profit": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "later": false,
+      "accepted": false
+    }
+  },
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "blind_test": "not_run",
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "months": 115
+}

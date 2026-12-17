@@ -1,0 +1,13 @@
+group,window,return,cagr,max_dd,sharpe,calmar,volatility,sortino,information,rolling_positive,rolling_windows,meets,sessions,avg_exposure,turnover,max_stocks,avg_stocks,variant
+800_base,observation,0.0946998500,,-0.0885699698,,,,,,,0,,139,0.7027590571,,10,7.0503597122,cash_plus
+800_profit,observation,0.0457992400,,-0.1117708071,,,,,,,0,,139,0.7019428542,,10,7.0503597122,cash
+800_cashflow,observation,0.0407687700,,-0.1211794472,,,,,,,0,,139,0.7026574372,,10,7.0503597122,cash_plus
+800_momentum,observation,0.0556221000,,-0.1192203604,,,,,,,0,,139,0.6849040911,,10,6.8992805755,cash_plus
+800_mix,observation,0.0161654300,,-0.1360291191,,,,,,,0,,139,0.7021622583,,10,7.0503597122,cash
+800_capped,observation,0.0281456500,,-0.1258731384,,,,,,,0,,139,0.7016968771,,10,7.0503597122,cash
+1800_base,observation,0.0879031500,,-0.0951086757,,,,,,,0,,139,0.6997803029,,10,7.0503597122,cash_plus
+1800_profit,observation,0.0709470300,,-0.0893117399,,,,,,,0,,139,0.7113872119,,30,25.6834532374,defense
+1800_cashflow,observation,0.0864719400,,-0.0939534266,,,,,,,0,,139,0.7024358702,,10,7.0503597122,cash_plus
+1800_momentum,observation,0.0121251200,,-0.1446404384,,,,,,,0,,139,0.7003922202,,10,7.0503597122,cash_plus
+1800_mix,observation,0.1587102800,,-0.0947465192,,,,,,,0,,139,0.7017649502,,10,7.0503597122,cash_plus
+1800_capped,observation,0.1388479900,,-0.1047586137,,,,,,,0,,139,0.7605218674,,30,11.5827338129,half_plus

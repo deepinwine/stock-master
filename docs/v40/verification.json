@@ -1,0 +1,35 @@
+{
+  "code": "a8162641188e4c36da1812e990a220d900e4b626",
+  "git_trees": {
+    "fishbowl": "796ce4799c8f38f4175c0a879597d38088bc05b2",
+    "tests": "09d52f52a7102708f3c0203d072a4c1ba578cdef"
+  },
+  "historical_replays": 2,
+  "identical_files": 425,
+  "legacy_replay_tables": {
+    "v31": 9,
+    "v32": 10
+  },
+  "exact_v31_daily_accounts": 4,
+  "metric_tolerance": 1e-9,
+  "checks": {
+    "grid_nonpartial": 600,
+    "stress_nonpartial": 600,
+    "elections": 72,
+    "selection": 720,
+    "comparison": 504,
+    "annual": 960,
+    "observation": 12,
+    "august": 12,
+    "origins": 444,
+    "relative": 1712,
+    "locked": 12,
+    "cash_accounts": 24,
+    "cash_fills": 68098,
+    "monthly_diagnostics": 2760
+  },
+  "accepted": [],
+  "rolling_passes": 12,
+  "tests_passed": 303,
+  "blind_months": 0
+}
