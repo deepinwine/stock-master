@@ -40,8 +40,8 @@ assert min(1, 0.12 / vol) == 1
 
 ### 任务 3：策略矩阵与验收入口
 
-- [ ] 新建 tests/test_v34.py，执行 `python -m pytest tests/test_v34.py -q`，确认缺失 v34；用强弱两个月验证 7 种组合、原规则、波动与回撤分档以及缺月拒绝。
-- [ ] 创建 fishbowl/v34.py，按月构建三档风险预算。复用 v31.compare、v3.validate、v31.sensitivity、v32.origins、observation.observe。复跑测试及全量回归，预期均通过，提交后执行 v3.4 命令。
+- [x] 新建 tests/test_v34.py，执行 `python -m pytest tests/test_v34.py -q`，确认缺失 v34；用强弱两个月验证 7 种组合、原规则、波动与回撤分档以及缺月拒绝。
+- [x] 创建 fishbowl/v34.py，按月构建三档风险预算。复用 v31.compare、v3.validate、v31.sensitivity、v32.origins、observation.observe。复跑测试及全量回归，预期均通过，提交后执行 v3.4 命令。
 
 ```python
 assert len(orders) == 21
