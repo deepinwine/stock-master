@@ -37,8 +37,8 @@ assert (r < 0).mean() == .5
 
 ### 任务 3：组合、复验和入口
 
-- [ ] 创建 tests/test_v35.py，执行 `python -m pytest tests/test_v35.py -q` 确认缺 v35，核对风险缩放、弱市防御、缺月、四条基线与观察期空值。
-- [ ] 新建 fishbowl/v35.py。复用 v34.save_summary，更新 fishbowl/v31.py 的基线比较，只对已屏蔽年化的观察期排除年化列；保留收益、仓位、回撤核验。复跑测试、全量回归并提交。
+- [x] 创建 tests/test_v35.py，执行 `python -m pytest tests/test_v35.py -q` 确认缺 v35，核对风险缩放、弱市防御、缺月、四条基线与观察期空值。
+- [x] 新建 fishbowl/v35.py。复用 v34.save_summary，更新 fishbowl/v31.py 的基线比较，只对已屏蔽年化的观察期排除年化列；保留收益、仓位、回撤核验。复跑测试、全量回归并提交。
 
 ```python
 assert len(orders) == 12

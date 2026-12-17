@@ -39,6 +39,15 @@ def verify_legacy(table, original, baselines=None):
             return frame.loc[frame.variant == key].set_index("window").sort_index()[metrics]
 
         new, prior = sample(table, name), sample(original, old)
+        # From v3.4 onward the partial year is not annualized in public summaries.
+        annual = ["turnover", "cagr", "sharpe"]
+        if (
+            prior.index.is_unique
+            and "observation" in prior.index
+            and prior.loc["observation", annual].isna().all()
+        ):
+            new.loc[new.index == "observation", annual] = 0.0
+            prior.loc["observation", annual] = 0.0
         if (
             list(new.index) != sorted(WINDOWS)
             or not prior.index.equals(new.index)
