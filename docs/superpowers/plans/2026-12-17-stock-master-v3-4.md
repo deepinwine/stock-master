@@ -52,8 +52,8 @@ assert orders["mix_vol_guard"][weak].guard
 
 ### 任务 4：复算、报告与推送
 
-- [ ] 独立核对 21 组标准与双倍成本、三条旧基线、训练日期、四条门槛、接续旧仓、111 个起点及 2026 年观察。逐年重选按历史三年，复核归档路径与指标一致。
-- [ ] 编写 docs/v3.4.md，归档 docs/v34/，更新 README.md、CHANGELOG.md。核对测试、格式、链接和发布范围，提交并仅推送 codex/stock-master-v3-4，确认远端提交与本地一致。
+- [x] 独立核对 21 组标准与双倍成本、三条旧基线、训练日期、四条门槛、接续旧仓、111 个起点及 2026 年观察。逐年重选按历史三年，复核归档路径与指标一致。
+- [x] 编写 docs/v3.4.md，归档 docs/v34/，更新 README.md、CHANGELOG.md。核对测试、格式、链接和发布范围，提交并仅推送 codex/stock-master-v3-4，确认远端提交与本地一致。
 
 ```bash
 python -m fishbowl.v31 --data data --weights data/stock.db --reports data/annual --out outputs/v31-replay --hku

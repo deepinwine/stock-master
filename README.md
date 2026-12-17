@@ -2,6 +2,12 @@
 
 用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。v3 比较五个历史股票池，统一在月末选股，下一交易日开盘模拟成交。早期版本使用沪深 300，每周检查，最多持有 10 只。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
 
+## v3.4 研究分支
+
+[完整验证报告](docs/v3.4.md) · [21 组回测](docs/v34/grid.csv) · [前十选股诊断](docs/v34/diagnostics.csv) · [仓位信号](docs/v34/signals.csv) · [三年起点](docs/v34/origins.csv)
+
+**未通过验收。** 2020—2025 年逐年重选账户从现金起步，扣费年化 12.76%、夏普 1.099、最大回撤 11.44%，年化未达 20%。接续旧仓后年化 7.96%、夏普 0.783、最大回撤 12.31%。2023—2025 年有 6 组固定规则达标，但 2020—2022 年验证期和 2017—2025 年全期均无一达标。保留默认策略。
+
 ## v3.3 研究分支
 
 [完整验证报告](docs/v3.3.md) · [十组策略](docs/v33/grid.csv) · [行业排名诊断](docs/v33/diagnostics.csv) · [月度归因](docs/v33/attribution.csv) · [三年起点](docs/v33/origins.csv)

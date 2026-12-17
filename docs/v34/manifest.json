@@ -1,0 +1,53 @@
+{
+  "commit": "d697a6d01e79bbe5080d1555f1968440f489ff61",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "baseline": "3805f5540bda21506bf1b83b106a188ea231462e8a55dc33beda11124ff4a89d"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "volatility_window": 60,
+  "volatility_target": 0.12,
+  "objectives": [
+    "regression",
+    "binary"
+  ],
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "policies": 21,
+  "starts_per_policy": 37,
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "focus": "defense_vol_guard",
+  "rules": {
+    "2020": "defense_vol_guard",
+    "2021": "defense_vol_guard",
+    "2022": "defense_vol",
+    "2023": "defense_vol",
+    "2024": "switch_vol",
+    "2025": "switch"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "later": false
+  },
+  "accepted": false
+}
