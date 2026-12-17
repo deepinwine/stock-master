@@ -1,0 +1,127 @@
+{
+  "as_of": "2026-12-17",
+  "new_sessions": 0,
+  "forward_months": 0,
+  "admitted_to_forward_account": false,
+  "old_inventory": "../v39/inventory.json",
+  "old_replays": {
+    "v31_matching_csv": 9,
+    "identical_audit38": true,
+    "identical_coverage_days": true,
+    "incremental_files": 85,
+    "verified_v38_files": 130,
+    "verified_v38_annual_pages": 130,
+    "verified_v39_files": 31
+  },
+  "sector_columns": [
+    "members",
+    "absent_quotes",
+    "missing_old",
+    "missing_new",
+    "changes_when_both_known"
+  ],
+  "sector_days": {
+    "original300": [
+      16500,
+      9,
+      0,
+      9,
+      14
+    ],
+    "original500": [
+      27500,
+      9,
+      0,
+      9,
+      28
+    ],
+    "original1000": [
+      55000,
+      0,
+      0,
+      0,
+      70
+    ],
+    "scenario300": [
+      16500,
+      0,
+      0,
+      0,
+      14
+    ],
+    "scenario500": [
+      27500,
+      0,
+      0,
+      0,
+      28
+    ],
+    "scenario1000": [
+      55000,
+      0,
+      0,
+      0,
+      84
+    ]
+  },
+  "quarters": {
+    "source": "https://datacenter-web.eastmoney.com/api/data/v1/get",
+    "report": "RPT_LICO_FN_CPD",
+    "page_size": 500,
+    "rows": 236700,
+    "pages": 500,
+    "periods": 51,
+    "min_saved_utc": "2026-12-17T15:21:16.519816246+00:00",
+    "max_saved_utc": "2026-12-17T15:22:10.224102200+00:00",
+    "annual_matches": 62081,
+    "annual_mismatches": {
+      "NOTICE_DATE": 0,
+      "UPDATE_DATE": 0,
+      "PARENT_NETPROFIT": 0,
+      "MGJYXJJE": 0,
+      "BPS": 0,
+      "SJLTZ": 0
+    },
+    "sha256": "0088f7949ef7eeaa036921f574712bd77aa485887067feda4d9305e6d52257da",
+    "later": 202245,
+    "median_lag": 364,
+    "age_over365": 211499,
+    "latest": "2026-12-15",
+    "missing": {
+      "SECUCODE": 0,
+      "REPORTDATE": 0,
+      "NOTICE_DATE": 0,
+      "UPDATE_DATE": 0,
+      "PARENT_NETPROFIT": 13,
+      "MGJYXJJE": 9009,
+      "BPS": 8997,
+      "SJLTZ": 12255,
+      "lag": 0,
+      "avail": 0,
+      "age": 0
+    },
+    "market": {
+      "SZ": 128004,
+      "SH": 97014,
+      "BJ": 11682
+    }
+  },
+  "analyst": {
+    "url": "https://reportapi.eastmoney.com/report/list",
+    "qType": 0,
+    "pageNo": 1,
+    "pageSize": 50,
+    "range": "November 1-30 of each calendar year from 2016 through 2026",
+    "sample_size": 500,
+    "usable_in_model": false,
+    "reason": "unverified target years, vintage history and incomplete data"
+  },
+  "blockers": [
+    "capital_mismatch",
+    "late_notices",
+    "swap_valuation",
+    "fractional_share_settlement",
+    "full_official_daily_members",
+    "filing_vintages"
+  ]
+}
