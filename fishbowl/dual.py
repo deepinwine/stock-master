@@ -1,6 +1,7 @@
 """Annual predictions of open-to-open returns and unconditional loss magnitudes."""
 
 import numpy as np
+import pandas as pd
 
 from .filings import align
 from .models import FEATURES, predictions, scores
@@ -49,3 +50,41 @@ def forecast(frame, reports):
         x["loss" + suffix] = loss
         x["dual" + suffix] = ret - loss
     return x.loc[x.date.dt.year >= 2017], logs, coverage
+
+
+def errors(x, cutoff):
+    """Out-of-sample MAE on the entire eligible cross-section, not just winners."""
+    known = (x.realized > x.date) & (x.realized <= cutoff) & np.isfinite(x.target)
+    rows = []
+    for day, g in x.groupby("date"):
+        actual = g.loc[known.loc[g.index]]
+        for name in ("ret", "loss", "ret_fin", "loss_fin"):
+            target = actual.target if name.startswith("ret") else (-actual.target).clip(lower=0)
+            rows.append(
+                dict(
+                    date=day,
+                    model=name,
+                    labels=len(actual),
+                    latest=actual.realized.max(),
+                    mae=(actual[name] - target).abs().mean(),
+                )
+            )
+    return pd.DataFrame(rows)
+
+
+def periods(diagnostics):
+    """Pair bands within each signal month; bucket by exit, not formation."""
+    d = diagnostics.loc[diagnostics.band.isin(["ten", "tail"])]
+    paired = d.pivot(index=["model", "date", "latest"], columns="band", values="gross")
+    paired = paired.dropna(subset=["ten", "tail"]).reset_index()
+    paired = paired.loc[paired.latest.dt.year.between(2017, 2025)].copy()
+    paired["start"] = 2017 + 3 * ((paired.latest.dt.year - 2017) // 3)
+    paired["spread"] = paired.ten - paired["tail"]
+    paired["win"] = paired.spread > 0
+    return paired.groupby(["model", "start"], as_index=False).agg(
+        months=("date", "size"),
+        wins=("win", "sum"),
+        ten=("ten", "mean"),
+        tail=("tail", "mean"),
+        spread=("spread", "mean"),
+    )

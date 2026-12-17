@@ -25,8 +25,8 @@ assert (r - loss).tolist() == [-.16, .03, 0.]
 
 ### 任务 2：分组和误差
 
-- [ ] 创建 tests/test_downside.py，执行 `python -m pytest tests/test_downside.py -q` 确认缺接口。前十有两项缺失时只用八项，检查不同兑现年、全缺失、平均损失与负收益频率。
-- [ ] 修改 fishbowl/conviction.py 的 diagnostics 保留旧默认值，新增 fishbowl/dual.py 的误差与分期统计。只在同一已兑现月份配对；复跑上述测试和 tests/test_conviction.py，提交。
+- [x] 创建 tests/test_downside.py，执行 `python -m pytest tests/test_downside.py -q` 确认缺接口。前十有两项缺失时只用八项，检查不同兑现年、全缺失、平均损失与负收益频率。
+- [x] 修改 fishbowl/conviction.py 的 diagnostics 保留旧默认值，新增 fishbowl/dual.py 的误差与分期统计。只在同一已兑现月份配对；复跑上述测试和 tests/test_conviction.py，提交。
 
 ```python
 import pandas as pd
