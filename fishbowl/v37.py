@@ -74,11 +74,15 @@ def historical(panel, state, sides, out, hku, archive):
     return standard
 
 
+def signal_table(routes, live):
+    return pd.DataFrame(routes).join(live.add_prefix("signal_"))
+
+
 def compare(panel, state, sides, out, hku, archive):
     live = state[state.index.year.isin(FOLDS)]
     routes = paths(live)
     orders = orders_for(sides, routes)
-    pd.DataFrame(routes).join(live).to_csv(out / "signals.csv", index_label="signal")
+    signal_table(routes, live).to_csv(out / "signals.csv", index_label="signal")
     totals, yearly, events, paired, exits = [], [], [], [], []
     for double in (False, True):
         for suffix in ("", "_vol"):

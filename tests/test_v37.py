@@ -37,3 +37,17 @@ def test_existing_output_refused(tmp_path):
     with pytest.raises(SystemExit) as ex:
         main(["--weights", "absent", "--out", str(tmp_path)])
     assert ex.value.code == 2
+
+
+def test_signal_audit_keeps_both_indicators_and_stages():
+    from fishbowl.asymmetric import paths
+    from fishbowl.v37 import signal_table
+
+    state = pd.DataFrame(
+        dict(base=[True], trend=[False], breadth=[0.6], valid=[1800]),
+        index=pd.to_datetime(["2020-01-23"]),
+    )
+    table = signal_table(paths(state), state)
+    assert table.columns.is_unique and table.shape == (1, 16)
+    assert table.trend.item() == "defense" and table.breadth.item() == "attack"
+    assert table.signal_breadth.item() == 0.6 and not table.signal_trend.item()
