@@ -40,8 +40,8 @@ assert not meets(dict(cagr=.1999999, sharpe=.8, max_dd=-.15))
 
 ### 任务 3：审计与回测入口
 
-- [ ] 新建 tests/test_coverage36.py，运行 `python -m pytest tests/test_coverage36.py -q` 确认缺少审计模块。检查末条事件不能证明覆盖期、旧样本不满足冻结后条件。
-- [ ] 创建 fishbowl/coverage36.py，读取 DuckDB、权息库、历史成分、指数、年报，生成日期和指纹；在 fishbowl/v36.py 接入命令行、基准、清单和 2026 年独立观察。输出目录非空时拒绝覆盖。
+- [x] 新建 tests/test_coverage36.py，运行 `python -m pytest tests/test_coverage36.py -q` 确认缺少审计模块。检查末条事件不能证明覆盖期、旧样本不满足冻结后条件。
+- [x] 创建 fishbowl/coverage36.py，读取 DuckDB、权息库、历史成分、指数、年报，生成日期和指纹；在 fishbowl/v36.py 接入命令行、基准、清单和 2026 年独立观察。输出目录非空时拒绝覆盖。
 
 ```python
 from pathlib import Path
@@ -49,7 +49,7 @@ from fishbowl.v3 import digest
 assert len(digest(Path("docs/v34/grid.csv"))) == 64
 ```
 
-- [ ] 复跑上述测试及 `python -m pytest -q`，全绿后提交 `feat(验证): 审计输入并接入 v3.6 回测`，检查规格和实现。
+- [x] 复跑上述测试及 `python -m pytest -q`，全绿后提交 `feat(验证): 审计输入并接入 v3.6 回测`，检查规格和实现。
 
 ### 任务 4：复验与报告
 

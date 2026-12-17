@@ -1,14 +1,23 @@
 """Stock Master v3.6: fixed, annual and market-state selection under two risk budgets."""
 
+import argparse
+import json
+import subprocess
+from importlib.metadata import version
+from pathlib import Path
+
 import pandas as pd
 
 from .allocation import scaled, volatility
 from .breadth import ranking
 from .counterfactual import aggregate, replay
-from .forward import choose
+from .coverage36 import inventory
+from .forward import GOALS, choose
 from .models import ranked
+from .observation import observe
 from .regime import votes
-from .v3 import FOLDS, WINDOWS, measure, plan, save, simulate
+from .universe import snapshots
+from .v3 import FOLDS, WINDOWS, digest, measure, plan, save, simulate
 from .v31 import history, index_prices, verify_legacy
 from .v32 import ORIGINS, fresh
 from .v34 import save_summary
@@ -197,3 +206,67 @@ def origins(panel, orders, out, hku):
         print("cash starts", key, len(ORIGINS), flush=True)
     save(rows, out, "origins")
     pd.concat(paths).to_csv(out / "origin_paths.csv", index_label="date")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--reports", type=Path, default=Path("data/annual"))
+    parser.add_argument("--increment", type=Path, help="Audit-only H00300 extension")
+    parser.add_argument("--out", type=Path, default=Path("outputs/v36"))
+    parser.add_argument("--archive", type=Path, default=Path("docs/v34"))
+    parser.add_argument("--hku", action="store_true")
+    args = parser.parse_args(argv)
+    out = args.out
+    out.mkdir(exist_ok=True, parents=True)
+    if any(out.iterdir()):
+        parser.error("Use a fresh output directory")
+    hku = None
+    if args.hku:
+        import hikyuu as hku
+    audit = inventory(args.data, args.weights, args.reports, args.increment)
+    (out / "coverage.json").write_text(json.dumps(audit, indent=2) + "\n")
+    frame, panel, returns = snapshots(args.data, args.weights, with_returns=True)
+    state, sides = prepare(args.data, frame, returns, out)
+    grid, choices = calibrate(panel, state, sides, out, hku, args.archive)
+    results, orders = compare(panel, state, sides, choices, out, hku)
+    checks = verdict(grid, results, choices)
+    print("historical gates", checks, flush=True)
+    observations = orders_for(sides, routes(state[state.index.year == 2026], choices))
+    rows = []
+    for key, order in observations.items():
+        d = simulate(panel, order, hku=hku, start="2026-01-01").daily
+        rows.append(dict(variant=key, window="observation", **measure(d, 2026, 2026)))
+    save_summary(rows, out, "observation")
+    august = observe(args.data, observations, out, hku)
+    origins(panel, orders, out, hku)
+    packages = ["numpy", "pandas", "lightgbm", "duckdb"] + (["hikyuu"] if hku else [])
+    rev = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=Path(__file__).parent,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    meta = dict(
+        commit=rev,
+        versions={k: version(k) for k in packages},
+        policies=len(orders),
+        starts_per_policy=len(ORIGINS),
+        august=august,
+        rows=len(frame),
+        symbols=frame.code.nunique(),
+        sessions=len(panel.benchmark),
+        rules={tier: choices[s] for s, tier in TIERS.items()},
+        goals=GOALS,
+        historical=checks,
+        blind_test=audit["blind_test"],
+        archive={k: digest(args.archive / k) for k in ("grid.csv", "stress.csv")},
+    )
+    (out / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print("done", out, flush=True)
+
+
+if __name__ == "__main__":
+    main()
