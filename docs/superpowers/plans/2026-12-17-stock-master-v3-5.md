@@ -48,8 +48,8 @@ assert orders["attack_vol"][strong].budget <= 1
 
 ### 任务 4：回测、报告和发布
 
-- [ ] 运行以下回测与检查，独立复算四窗口、双倍费用、年度重选和 111 个起点，核对年报覆盖、三段收益差、v3.1 对照与 v3.4 基线，确认两次运行输出一致。
-- [ ] 编写 docs/v3.5.md，归档 docs/v35/，更新 README.md、CHANGELOG.md。检查链接、授权范围和汇总表后提交，推送研究分支，验证远端提交。
+- [x] 运行以下回测与检查，独立复算四窗口、双倍费用、年度重选和 111 个起点，核对年报覆盖、三段收益差、v3.1 对照与 v3.4 基线，确认两次运行输出一致。
+- [x] 编写 docs/v3.5.md，归档 docs/v35/，更新 README.md、CHANGELOG.md。检查链接、授权范围和汇总表后提交，推送研究分支，验证远端提交。
 
 ```bash
 python -m fishbowl.v35 --data data --weights data/stock.db --reports data/annual --out outputs/v35 --hku

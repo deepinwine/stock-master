@@ -1,0 +1,63 @@
+{
+  "commit": "f19f06511e191a1e6bc0e86d4a889638ece64947",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "baseline": "19b007d6b650ce931f4a3d1e344d0954508cc05a975128c99cd1ab802837e5f1"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "volatility_window": 60,
+  "volatility_target": 0.12,
+  "objectives": [
+    "rank",
+    "return",
+    "loss"
+  ],
+  "filings": 62081,
+  "methods": [
+    "E",
+    "ret",
+    "dual",
+    "ret_fin",
+    "dual_fin"
+  ],
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "policies": 12,
+  "starts_per_policy": 37,
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "focus": "defense_vol",
+  "rules": {
+    "2020": "defense_vol",
+    "2021": "defense_vol",
+    "2022": "attack_vol_ret",
+    "2023": "defense_vol",
+    "2024": "switch",
+    "2025": "switch"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "later": false
+  },
+  "accepted": false
+}
