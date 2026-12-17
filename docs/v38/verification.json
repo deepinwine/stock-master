@@ -1,0 +1,38 @@
+{
+  "code": "bdff695ae2b7259c0752d2feb32528f602576155",
+  "git_trees": {
+    "fishbowl": "8c39235d624b86695c5aec41f4bbdebd3565d7d5",
+    "tests": "f2d11623da20f76d1180e1c6edbe1408c5769f7b"
+  },
+  "historical_replays": 2,
+  "identical_files": 163,
+  "legacy_identical_csv": {
+    "v31": 9,
+    "v32": 10,
+    "v36": 13
+  },
+  "exact_v36_daily_cash_accounts": 4,
+  "metric_tolerance": 1e-9,
+  "checks": {
+    "standard_windows": 120,
+    "double_cost_windows": 120,
+    "cash": 48,
+    "annual": 144,
+    "observation": 24,
+    "august": 24,
+    "origins": 888,
+    "relative": 700,
+    "fits_before_year": 50,
+    "ranking_pool_months": 460,
+    "models_per_pool": 3,
+    "unique_realization_per_month": true
+  },
+  "selection_improved": [
+    "300_four_attack",
+    "300_blend_attack"
+  ],
+  "accepted": [],
+  "rolling_passes": 13,
+  "tests_passed": 246,
+  "blind_months": 0
+}

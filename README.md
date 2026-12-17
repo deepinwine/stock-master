@@ -2,6 +2,14 @@
 
 用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。v3 比较五个历史股票池，统一在月末选股，下一交易日开盘模拟成交。早期版本使用沪深 300，每周检查，最多持有 10 只。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
 
+## v3.8 研究分支
+
+[验证报告](docs/v3.8.md) · [24 组回测](docs/v38/comparison.csv) · [相对收益](docs/v38/relative.csv) · [前十选股诊断](docs/v38/diagnostic_periods.csv) · [数据核验](docs/v38/audit38.json)
+
+**0/24 通过四项验收。** 在预先指定的中证 800 主比较中，2020—2025 年从现金起步，等权融合的扣费年化低于原排序 E：纯进攻为 12.25% 对 12.58%，攻防切换为 13.39% 对 15.97%。
+
+纯进攻时，只有沪深 300 池的四因子等权和等权融合在验证期、测试期、全期和独立现金起点下的扣费年化都高于同池 E。两组均未达到绝对目标。规则冻结后的完整前瞻月份为 0，默认策略不变。
+
 ## v3.7 研究分支
 
 [验证报告](docs/v3.7.md) · [12 组回测](docs/v37/comparison.csv) · [共同机会](docs/v37/paired.csv) · [逐次切换](docs/v37/events.csv) · [前瞻增量核验](docs/v37/coverage_days.csv)

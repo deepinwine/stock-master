@@ -1,0 +1,113 @@
+{
+  "status": "audit_only",
+  "freeze": "2026-12-17",
+  "matched_v37_sha256": {
+    "inventory.json": "9e6578f96a32493a528218c0ff1473329df39e24df92a24c891de3303e02f922",
+    "supplement.json": "65d1d1c8629b6ea67ad21f3b215c04d938dab5fe75cad72fd568300b819ba10e",
+    "actions.json": "1e73780af7d07de91e52f15e353607e75ed21254f14261d56847e00edf1655ad",
+    "coverage_days.csv": "1e6663ad63e097a44c4bee2e9f7af90ba47e7a032fdd6d49f9e8fcf439e98fd3"
+  },
+  "historical_inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "annual_raw": "41531a3ad01e568840c8274cf597c09c35b04f27663cb884d42d7bbf16e13d8a",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc"
+  },
+  "extra_files": 85,
+  "sessions": 55,
+  "through": "2026-12-17",
+  "new_sessions": 0,
+  "overlap": {
+    "industry": {
+      "shared": 5555,
+      "unmatched": 0,
+      "changed": 0
+    },
+    "bars": {
+      "shared": 5222,
+      "unmatched": 0,
+      "changed": 0
+    }
+  },
+  "swap": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-10-27/1225627349.PDF",
+    "events": {
+      "2026-10-16": "suspended",
+      "2026-10-19": "delisted_pending",
+      "2026-10-23": "registered",
+      "2026-10-26": "certified",
+      "2026-10-29": "listed"
+    },
+    "ratios": {
+      "SH601059": "0.5210",
+      "SH601198": "0.4376"
+    },
+    "suspended_on_record_date": 2,
+    "missing_by_stage": {
+      "delisted_pending": 8,
+      "registered": 2,
+      "certified": 6,
+      "listed": 2
+    },
+    "missing_stock_days": 18,
+    "old_symbols_in_pool_20261030": 0
+  },
+  "capital": {
+    "raw": 6169,
+    "sh_sz": 3548,
+    "duplicate_rows": 0,
+    "invalid_values": 1,
+    "late_notice": 1662,
+    "future_notice": 1,
+    "overlap": 957,
+    "old_only": 849,
+    "shared": 641,
+    "within_tolerance": 613,
+    "new_comparable": 2589,
+    "through": "2026-12-17"
+  },
+  "bonus": {
+    "raw": 1974,
+    "sh_sz": 1901,
+    "duplicate_rows": 2,
+    "invalid_values": 14,
+    "late_notice": 0,
+    "future_notice": 0,
+    "overlap": 796,
+    "old_only": 3,
+    "shared": 793,
+    "within_tolerance": 793,
+    "new_comparable": 1089,
+    "through": "2026-12-17"
+  },
+  "action_details": {
+    "total_only": 1,
+    "listed_only": 23,
+    "both": 4,
+    "late_mismatches": 10,
+    "duplicate_groups": 1,
+    "sum_matches_local": 1
+  },
+  "blockers": [
+    "weights_uncertified",
+    "members_unverified",
+    "filing_vintages_unverified",
+    "csi1000",
+    "csi300",
+    "csi500",
+    "qlib_calendar",
+    "bars",
+    "calendar",
+    "price",
+    "industry",
+    "tri",
+    "swap_valuation",
+    "fractional_share_settlement",
+    "membership_effective_date",
+    "capital_mismatch",
+    "duplicate_bonus_keys",
+    "late_notices"
+  ]
+}

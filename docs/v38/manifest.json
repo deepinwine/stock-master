@@ -1,0 +1,268 @@
+{
+  "commit": "bdff695ae2b7259c0752d2feb32528f602576155",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "annual_raw": "41531a3ad01e568840c8274cf597c09c35b04f27663cb884d42d7bbf16e13d8a",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc"
+  },
+  "archive": {
+    "grid.csv": "d0c7ffa81ec94d564e5ff88acc7dcf58f3f757df46bf2ca30a37e69191560c2c",
+    "stress.csv": "37cd41f8d140e999cad44d9b57a46e95a0a2576a8638c024f166aef88349e69d",
+    "comparison.csv": "69bc796b0eea73d8bc0c67fd288586b4aa82b07301de602df3430d7badc6e7b8"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "policies": 24,
+  "starts_per_policy": 37,
+  "origins": 888,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "checks": {
+    "300_E_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "300_E_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "300_four_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "300_four_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "300_blend_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "300_blend_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_E_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_E_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_four_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_four_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_blend_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "500_blend_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_E_attack": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_E_switch": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_four_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_four_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_blend_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "800_blend_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_E_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_E_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_four_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_four_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_blend_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "1000_blend_switch": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    }
+  },
+  "improvement": {
+    "1000_blend_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "improved": false
+    },
+    "1000_four_attack": {
+      "validation": false,
+      "test": false,
+      "all": false,
+      "cash": false,
+      "improved": false
+    },
+    "300_blend_attack": {
+      "validation": true,
+      "test": true,
+      "all": true,
+      "cash": true,
+      "improved": true
+    },
+    "300_four_attack": {
+      "validation": true,
+      "test": true,
+      "all": true,
+      "cash": true,
+      "improved": true
+    },
+    "500_blend_attack": {
+      "validation": false,
+      "test": true,
+      "all": true,
+      "cash": true,
+      "improved": false
+    },
+    "500_four_attack": {
+      "validation": false,
+      "test": true,
+      "all": true,
+      "cash": false,
+      "improved": false
+    },
+    "800_blend_attack": {
+      "validation": true,
+      "test": false,
+      "all": true,
+      "cash": false,
+      "improved": false
+    },
+    "800_four_attack": {
+      "validation": true,
+      "test": false,
+      "all": true,
+      "cash": true,
+      "improved": false
+    }
+  },
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "blind_test": "not_run",
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "months": 115
+}
