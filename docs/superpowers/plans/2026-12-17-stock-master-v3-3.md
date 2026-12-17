@@ -48,8 +48,8 @@ total = r.daily.nav.iloc[-1] / r.daily.nav.iloc[0] - 1
 
 ### 任务 4：验证与推送
 
-- [ ] 执行以下命令，复算逐月归因、10 组双成本、4 条基线、年度选择、111 个起点、账户净值与新增观察。
-- [ ] 更新 docs/v3.3.md、docs/v33/、README.md 和 CHANGELOG.md。核对链接、归档哈希和公开范围，提交后仅推送 codex/stock-master-v3-3，核验远端与主线。
+- [x] 执行以下命令，复算逐月归因、10 组双成本、4 条基线、年度选择、111 个起点、账户净值与新增观察。
+- [x] 更新 docs/v3.3.md、docs/v33/、README.md 和 CHANGELOG.md。核对链接、归档哈希和公开范围，提交后仅推送 codex/stock-master-v3-3，核验远端与主线。
 
 ```bash
 python -m fishbowl.v33 --data data --weights data/stock.db --out outputs/v33 --hku

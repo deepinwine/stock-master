@@ -2,6 +2,14 @@
 
 用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。v3 比较五个历史股票池，统一在月末选股，下一交易日开盘模拟成交。早期版本使用沪深 300，每周检查，最多持有 10 只。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
 
+## v3.3 研究分支
+
+[完整验证报告](docs/v3.3.md) · [十组策略](docs/v33/grid.csv) · [行业排名诊断](docs/v33/diagnostics.csv) · [月度归因](docs/v33/attribution.csv) · [三年起点](docs/v33/origins.csv)
+
+**未通过验收。** 2020—2025 年逐年重选账户扣费年化 11.06%、夏普 0.838、最大回撤 22.02%，仅夏普过线。2017—2025 年，全池排名与行业动量按 70% / 30% 混合后，纯进攻年化从 4.80% 提至 9.85%，但攻防切换年化从 8.69% 降至 5.44%。重选账户 37 个三年现金起点均未同时满足三项目标。保留默认策略。
+
+![行业动量在强弱信号后的月均收益差](docs/v33/effect.svg)
+
 ## v3.2 研究分支
 
 [完整验证报告](docs/v3.2.md) · [16 组实验](docs/v32/grid.csv) · [双倍成本](docs/v32/stress.csv) · [37 个起点](docs/v32/origins.csv)
@@ -67,7 +75,7 @@
 建议使用 Python 3.12。以下命令在 macOS 或 Linux 终端执行。合成示例无需下载行情，输出不代表真实收益。
 
 ```bash
-git clone --branch codex/stock-master-v3-2 https://github.com/deepinwine/stock-master.git
+git clone --branch codex/stock-master-v3-3 https://github.com/deepinwine/stock-master.git
 cd stock-master
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -89,6 +97,7 @@ python -m fishbowl backtest --source snapshot --start 2010-07-01 --hku --out out
 python -m fishbowl study --source snapshot --fallback --hku --out outputs/study
 ```
 
+- `python -m fishbowl.v33`：行业内选股、行业动量、攻防贡献和 8 月独立起步观察，见 [运行命令](docs/v3.3.md)。
 - `python -m fishbowl.v32`：市场宽度、排名缓冲、40 日续持和独立起点复验，见[数据与运行命令](docs/v3.2.md)。
 - `python -m fishbowl.filings` 和 `python -m fishbowl.v31`：缓存年报、比较攻防切换和弱市仓位，见 [数据与复验步骤](docs/v3.1.md)。
 - `python -m fishbowl.v3`：月末跨池选股、LightGBM 训练、固定配置与滚动前向验证。需额外提供 Hikyuu 权息快照，见[复现命令](docs/v3.md)。

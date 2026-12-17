@@ -1,0 +1,50 @@
+{
+  "commit": "e2dadce3dcef3f0f77ff824bc552aaadf652a8e5",
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "baseline": "11a860ba4d702154d657e73ea83460ba689d237990ab8289f4fae8b4f496d3e2"
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "minimum_sessions": 40,
+  "min_industry_size": 5,
+  "stock_weight": 0.7,
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "policies": 10,
+  "starts_per_policy": 37,
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "focus": "switch_within",
+  "rules": {
+    "2020": "switch_within",
+    "2021": "switch_within",
+    "2022": "defense_both",
+    "2023": "defense_both",
+    "2024": "defense_both",
+    "2025": "switch"
+  },
+  "gates": {
+    "validation": false,
+    "test": false,
+    "all": false,
+    "later": false
+  },
+  "accepted": false
+}
