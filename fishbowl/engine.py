@@ -41,12 +41,21 @@ class Basket:
     min_days: int = 0
     buffer: bool = False
     sleeve: str = ""
+    weights: tuple[float, ...] | None = None
 
     def __post_init__(self):
         if not (0 < self.limit <= 40 and 0 < self.budget <= 1):
             raise ValueError("Invalid basket size or budget")
         if len(self.codes) > self.limit or len(set(self.codes)) != len(self.codes):
             raise ValueError("Oversized or duplicate basket")
+        if self.weights is not None and (
+            len(self.weights) != len(self.codes)
+            or any(not np.isfinite(w) or w <= 0 for w in self.weights)
+            or sum(self.weights) > self.budget + 1e-12
+            or self.buffer
+            or self.min_days
+        ):
+            raise ValueError("Invalid basket weights or retention policy")
         if self.min_days < 0:
             raise ValueError("Invalid minimum age")
         if (self.buffer or self.min_days) and (
@@ -54,6 +63,11 @@ class Basket:
             or len(set(self.candidates)) != len(self.candidates)
         ):
             raise ValueError("Invalid candidate ranking")
+
+    def allocations(self):
+        if self.weights is None:
+            return dict.fromkeys(self.codes, self.budget / self.limit)
+        return dict(zip(self.codes, self.weights, strict=True))
 
     def targets(self, ages, exits, switched):
         """Prioritize eligible holdings, then keep execution in current rank order."""
@@ -384,17 +398,23 @@ def run(
             peak = max(peak, nav)
             if day in baskets:
                 rule = baskets[day]
-                weight = rule.budget / rule.limit
-                if rule.guard:
-                    weight *= brake(nav, peak)
+                multiplier = brake(nav, peak) if rule.guard else 1
                 ages = {c: i + 1 - p.start for c, p in pos.items()}
                 names = rule.targets(ages, exits, rule.sleeve != previous_sleeve)
                 previous_sleeve = rule.sleeve
                 for c in sorted(pos.keys() - set(names)):
                     exits.setdefault(c, (day, "rotation", None))
+                # Retention may substitute a name only for equal-weight baskets.
+                weights = (
+                    dict.fromkeys(names, rule.budget / rule.limit)
+                    if rule.weights is None
+                    else rule.allocations()
+                )
                 for c in names:
+                    weight = weights[c] * multiplier
                     buys[c] = (day, "monthly", rule.limit, 0, quote("close", c), weight)
-                plans.append((day, rule.limit, " ".join(names), 1 - weight * len(names)))
+                invested = sum(weights[c] for c in names) * multiplier
+                plans.append((day, rule.limit, " ".join(names), max(0, 1 - invested)))
         elif day in panel.frames:
             cap = panel.limits[day]
             if cap is None:

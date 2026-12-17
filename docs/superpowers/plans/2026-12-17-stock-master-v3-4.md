@@ -24,8 +24,8 @@ assert labels.loc[order.index[:2]].tolist() == [1, 0]  # 当月五只股票
 
 ### 任务 2：单账户与风险控制
 
-- [ ] 新建 tests/test_allocation.py，运行 `python -m pytest tests/test_allocation.py -q`，确认不支持权重、组合与风险历史。覆盖同名持仓、缺位、非法权重、预热、停牌、未来价格扰动和回撤系数。
-- [ ] 修改 fishbowl/engine.py 的 Basket 和月末订单权重，创建 fishbowl/allocation.py 合并权重，使用截至决策日的 60 日个股收益矩阵。对比手算结果，重复上述命令，全部通过后提交。
+- [x] 新建 tests/test_allocation.py，运行 `python -m pytest tests/test_allocation.py -q`，确认不支持权重、组合与风险历史。覆盖同名持仓、缺位、非法权重、预热、停牌、未来价格扰动和回撤系数。
+- [x] 修改 fishbowl/engine.py 的 Basket 和月末订单权重，创建 fishbowl/allocation.py 合并权重，使用截至决策日的 60 日个股收益矩阵。对比手算结果，重复上述命令，全部通过后提交。
 
 ```python
 from math import isclose

@@ -118,7 +118,14 @@ def stock_weights(path):
     return events.set_index("date")
 
 
-def snapshots(folder, weights):
+def daily_returns(bars):
+    valid = bars.loc[bars.trading, ["close", "preclose"]].to_numpy(float)
+    if not np.isfinite(valid).all() or (valid <= 0).any():
+        raise ValueError("Invalid history for volatility")
+    return (bars.close / bars.preclose - 1).where(bars.trading, 0.0)
+
+
+def snapshots(folder, weights, *, with_returns=False):
     import duckdb
 
     with duckdb.connect(
@@ -169,6 +176,9 @@ def snapshots(folder, weights):
         groups = dict(tuple(events.groupby("code")))
         returns = idx.pct_change(fill_method=None)
         sessions = cal[(cal >= "2017-01-01") & (cal <= END)]
+        if with_returns:
+            risk_dates = cal[(cal >= "2016-01-01") & (cal <= END)]
+            history = np.full((len(risk_dates), len(codes)), np.nan)
         fields = "open close preclose trading can_buy can_sell".split()
         quotes = {
             f: np.zeros((len(sessions), len(codes)), dtype=bool if i > 2 else float)
@@ -192,6 +202,8 @@ def snapshots(folder, weights):
                 factors[code] = x
                 part = a.loc[sessions]
                 j = codes.index(code)
+                if with_returns:
+                    history[:, j] = daily_returns(a.loc[risk_dates])
                 for f in fields:
                     quotes[f][:, j] = part[f].values
             print("loaded", len(factors), "/", len(codes), flush=True)
@@ -222,4 +234,6 @@ def snapshots(folder, weights):
         },
     )
     panel.quotes = quotes
+    if with_returns:
+        return frame, panel, pd.DataFrame(history, index=risk_dates, columns=codes)
     return frame, panel
