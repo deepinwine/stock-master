@@ -1,0 +1,9 @@
+variant,window,return,cagr,max_dd,sharpe,calmar,volatility,sortino,information,rolling_positive,rolling_windows,meets,sessions,avg_exposure,turnover,max_stocks,avg_stocks
+attack,observation,0.0830010700,,-0.1268204323,,,,,,,0,,139,0.8532948385,,10,8.5611510791
+defense,observation,0.0709470300,,-0.0893117399,,,,,,,0,,139,0.7113872119,,30,25.6834532374
+switch,observation,0.0863689500,,-0.1217823480,,,,,,,0,,139,0.8246258533,,30,11.5827338129
+annual,observation,0.0830010700,,-0.1268204323,,,,,,,0,,139,0.8532948385,,10,8.5611510791
+attack_vol,observation,0.0817150500,,-0.1216985006,,,,,,,0,,139,0.8171932239,,10,8.5611510791
+defense_vol,observation,0.0709470300,,-0.0893117399,,,,,,,0,,139,0.7113872119,,30,25.6834532374
+switch_vol,observation,0.0830590700,,-0.1187501044,,,,,,,0,,139,0.8078092035,,30,11.5827338129
+annual_vol,observation,0.0817150500,,-0.1216985006,,,,,,,0,,139,0.8171932239,,10,8.5611510791

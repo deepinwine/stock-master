@@ -1,0 +1,71 @@
+{
+  "commit": "05c3e2fb801404623d44c5f1e13b74ceb3d4c56d",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "policies": 8,
+  "starts_per_policy": 37,
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "rules": {
+    "raw": {
+      "2020": "defense",
+      "2021": "defense",
+      "2022": "defense",
+      "2023": "defense",
+      "2024": "defense",
+      "2025": "defense",
+      "2026": "attack"
+    },
+    "vol": {
+      "2020": "defense_vol",
+      "2021": "defense_vol",
+      "2022": "defense_vol",
+      "2023": "defense_vol",
+      "2024": "defense_vol",
+      "2025": "defense_vol",
+      "2026": "attack_vol"
+    }
+  },
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "historical": {
+    "raw": {
+      "fixed": "defense",
+      "gates": {
+        "validation": false,
+        "test": false,
+        "all": false,
+        "later": false
+      },
+      "accepted": false
+    },
+    "vol": {
+      "fixed": "defense_vol",
+      "gates": {
+        "validation": false,
+        "test": false,
+        "all": false,
+        "later": false
+      },
+      "accepted": false
+    }
+  },
+  "blind_test": "not_run",
+  "archive": {
+    "grid.csv": "19b007d6b650ce931f4a3d1e344d0954508cc05a975128c99cd1ab802837e5f1",
+    "stress.csv": "505b57c096b7a3fb7ef15b860407f6311f1a1e87df7a2e1ebe341d951fbdc6b0"
+  }
+}

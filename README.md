@@ -2,6 +2,12 @@
 
 用 Python 和 [Hikyuu](https://github.com/fasiondog/hikyuu) 比较多种选股、仓位和退出规则。v3 比较五个历史股票池，统一在月末选股，下一交易日开盘模拟成交。早期版本使用沪深 300，每周检查，最多持有 10 只。项目原名 FishBowl，保留历史策略、Python 模块名和默认 v1 参数，方便复验旧结果。
 
+## v3.6 研究分支
+
+[完整验证报告](docs/v3.6.md) · [八组对照](docs/v36/comparison.csv) · [逐次损益](docs/v36/events.csv) · [切换方向汇总](docs/v36/directions.csv) · [数据缺口](docs/v36/coverage.json)
+
+**两档均未通过验收。** 2020—2025 年同起点下，原仓位市场切换年化 15.97%、夏普 1.126、最大回撤 12.46%。转防御后有 7/8 次优于继续进攻，转进攻仅 4/8 次优于继续防御。两档年度二选一连续六年都选防御。保留 v3.1 收益基准和 v3.2 风控基准，冻结后的前瞻验证尚未开始。
+
 ## v3.5 研究分支
 
 [完整验证报告](docs/v3.5.md) · [12 组回测](docs/v35/grid.csv) · [前十分期诊断](docs/v35/periods.csv) · [年报覆盖](docs/v35/coverage.csv) · [年度选型](docs/v35/selection.csv)

@@ -53,7 +53,7 @@ assert len(digest(Path("docs/v34/grid.csv"))) == 64
 
 ### 任务 4：复验与报告
 
-- [ ] 按仓库数据布局运行下列命令，对照旧版基准和双倍费用，独立重算主账户指标、逐月损益、296 个起点和两档验收。
+- [x] 按仓库数据布局运行下列命令，对照旧版基准和双倍费用，独立重算主账户指标、逐月损益、296 个起点和两档验收。
 
 ```bash
 python -m fishbowl.v36 --data data --weights data/stock.db --reports data/annual --out outputs/v36 --hku
@@ -61,5 +61,5 @@ python -m pytest -q
 ruff check fishbowl tests
 ```
 
-- [ ] 新建 docs/v3.6.md 和 docs/v36/ 下汇总表、清单，更新 README.md、CHANGELOG.md。记录完整结果和前瞻缺口。检查链接、隐私与 `git diff --cached --check`，提交 `docs(验证): 发布 v3.6 切换损益与回测报告`。
-- [ ] 推送 `git push -u origin codex/stock-master-v3-6`，核对远端提交，不改主线。
+- [x] 新建 docs/v3.6.md 和 docs/v36/ 下汇总表、清单，更新 README.md、CHANGELOG.md。记录完整结果和前瞻缺口。检查链接、隐私与 `git diff --cached --check`，提交 `docs(验证): 发布 v3.6 切换损益与回测报告`。
+- [x] 推送 `git push -u origin codex/stock-master-v3-6`，核对远端提交，不改主线。
