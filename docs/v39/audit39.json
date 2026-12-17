@@ -1,0 +1,268 @@
+{
+  "as_of": "2026-12-17",
+  "status": "quarantined",
+  "used_in_backtest": false,
+  "new_sessions": 0,
+  "prospective_months": 0,
+  "baseline": "../v38/audit38.json",
+  "refresh": "../v38/refresh.json",
+  "prior_replication": {
+    "same_original_audit": true,
+    "same_coverage_days": true,
+    "matching_v38_files": 130,
+    "matching_v38_annual_pages": 130,
+    "matching_v38_pool_snapshots": 110
+  },
+  "scenario": {
+    "sessions": 55,
+    "different_days": 14,
+    "pool_sizes": [
+      300,
+      500,
+      1000
+    ],
+    "substituted_stock_days": [
+      9,
+      23,
+      23
+    ],
+    "quote_checks": 99000,
+    "original_missing": 18,
+    "scenario_missing": 0,
+    "official_history_verified": false
+  },
+  "industry": {
+    "source": "BaoStock query_stock_industry(date=YYYY-MM-DD)",
+    "input": "industry-YYYY-MM-DD.csv",
+    "extra_snapshots": 16,
+    "pool": "BaoStock CSI300 by session",
+    "checks": 16500,
+    "missing": 0,
+    "changed": 14
+  },
+  "capital": {
+    "matched": 641,
+    "tolerance_shares": 10000,
+    "within_tolerance": 613,
+    "discrepancies_by_event_day_pool": {
+      "300": {
+        "events": 4,
+        "symbols": 4,
+        "late": 2,
+        "total_mismatch": 2,
+        "listed_mismatch": 3
+      },
+      "500": {
+        "events": 5,
+        "symbols": 5,
+        "late": 1,
+        "total_mismatch": 0,
+        "listed_mismatch": 5
+      },
+      "1000": {
+        "events": 3,
+        "symbols": 3,
+        "late": 2,
+        "total_mismatch": 1,
+        "listed_mismatch": 3
+      },
+      "outside": {
+        "events": 16,
+        "symbols": 15,
+        "late": 5,
+        "total_mismatch": 2,
+        "listed_mismatch": 16
+      }
+    },
+    "csi300_remaining_on_july31": 2
+  },
+  "annual": {
+    "all": 62081,
+    "later": 54702,
+    "same_date": 7379,
+    "csi300_candidate_months": 30600,
+    "eligible": 29790,
+    "later_update": 28392,
+    "same_date_update": 1398,
+    "missing": 810,
+    "summary_pairs": 4,
+    "matching_roe": 4,
+    "matching_profit_at_precision": 3,
+    "sensitivity_months": 5,
+    "changed_scores": 0
+  },
+  "sources": {
+    "swap-sse.pdf": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-27/601995_20261027_MMIX.pdf",
+    "listing-sse.pdf": "https://big5.sse.com.cn/site/cht/www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-27/601995_20261027_ME1Z.pdf",
+    "change-oct12.html": "https://www.eeo.com.cn/2026/1009/1057896.shtml",
+    "change-oct19.html": "https://www.stcn.com/article/detail/4178394.html",
+    "etf-oct19.html": "https://finance.sina.com.cn/money/fund/aiassistant/etfssqd/2026-10-19/doc-inivtchv7605635.shtml",
+    "tcl.pdf": "https://static.cninfo.com.cn/finalpage/2026-07-08/1225413628.PDF",
+    "weichai.pdf": "https://static.cninfo.com.cn/finalpage/2026-07-15/1225423631.PDF",
+    "haida.pdf": "https://static.cninfo.com.cn/finalpage/2026-07-25/1225441305.PDF",
+    "midea.pdf": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-07-16/e5a33c8f-4433-4aaa-aec9-4a8f9e394c09.PDF",
+    "annual-tcl.pdf": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225045622.PDF",
+    "annual-midea.pdf": "https://static.cninfo.com.cn/finalpage/2026-03-31/1225058109.PDF",
+    "annual-weichai.pdf": "https://static.cninfo.com.cn/finalpage/2026-03-27/1225037558.PDF",
+    "annual-haida.pdf": "https://static.cninfo.com.cn/finalpage/2026-04-28/1225203634.PDF",
+    "etf300.html": "https://finance.sina.com.cn/money/fund/aiassistant/etfssqd/2026-10-19/doc-inivtchv7603172.shtml",
+    "etf500.html": "https://finance.sina.com.cn/money/fund/aiassistant/etfssqd/2026-10-19/doc-inivtchv7606985.shtml"
+  },
+  "files": {
+    "annual-haida.pdf": {
+      "bytes": 211451,
+      "sha256": "3bdb49eb2b93e1bdbdbff522d7eb37af9cf4ae0d5e883c87268c7099ece1fc75",
+      "saved_utc": "2026-12-17T14:40:19.022086884+00:00"
+    },
+    "annual-midea.pdf": {
+      "bytes": 293678,
+      "sha256": "ead2a179260377a5545989f8d02c001ca09e2b42e4027df8fb5e9ac8539f1a6b",
+      "saved_utc": "2026-12-17T14:40:19.047501355+00:00"
+    },
+    "annual-tcl.pdf": {
+      "bytes": 355029,
+      "sha256": "acfe299b645e9c0cdde5d716180ae7a8040d313cf8997da27e3fb78662d79b09",
+      "saved_utc": "2026-12-17T14:40:19.042952061+00:00"
+    },
+    "annual-weichai.pdf": {
+      "bytes": 598349,
+      "sha256": "3905dcc64cc810fba7d68741963f47cf662d20c7b64493a1026b306544ca3950",
+      "saved_utc": "2026-12-17T14:40:19.057367735+00:00"
+    },
+    "change-oct12.html": {
+      "bytes": 41646,
+      "sha256": "8695d0b893b68170d11f0310e1d92f3aac160dd88c743202413024ce7f597fe6",
+      "saved_utc": "2026-12-17T14:38:11.414047315+00:00"
+    },
+    "change-oct19.html": {
+      "bytes": 47926,
+      "sha256": "0cffe68a9ddee85e065b39cff4a0cec17801aeb01447cdf32ac38fe8d6babe95",
+      "saved_utc": "2026-12-17T14:38:11.531018928+00:00"
+    },
+    "etf-oct19.html": {
+      "bytes": 109917,
+      "sha256": "fd73c86c956356d94d15ccc75a3ee26ed9224ec59d9f2a416f857fb10518d581",
+      "saved_utc": "2026-12-17T14:38:11.155566342+00:00"
+    },
+    "etf300.html": {
+      "bytes": 110010,
+      "sha256": "752015d92d7c1c2cc71d8b4017fcfd843dd20fc194049336873fe6b02673171f",
+      "saved_utc": "2026-12-17T14:41:22.570026129+00:00"
+    },
+    "etf500.html": {
+      "bytes": 109127,
+      "sha256": "48dc1e79e144d865fd32742d22ce87b9043b7816a3e1d188beacb828df8b75ea",
+      "saved_utc": "2026-12-17T14:41:22.472569997+00:00"
+    },
+    "haida.pdf": {
+      "bytes": 170020,
+      "sha256": "e6d33c775671c4b6dc13616f11d39cf7ac017d82c4a6fea2d873477a55c3e8cd",
+      "saved_utc": "2026-12-17T14:38:56.586534229+00:00"
+    },
+    "industry-2026-09-24.csv": {
+      "bytes": 469611,
+      "sha256": "2a6c6dd2177e888a7f25cf47ea8b5534a0cc9fc8a9e2492fa075f1a1385cb10b",
+      "saved_utc": "2026-12-17T14:42:32.980424519+00:00"
+    },
+    "industry-2026-09-28.csv": {
+      "bytes": 469693,
+      "sha256": "b64dd15eaf492c5f7ad635eb59ac8fe787aca5ae75b3378ebbe73adf282b3e5d",
+      "saved_utc": "2026-12-17T14:42:54.970196306+00:00"
+    },
+    "industry-2026-09-29.csv": {
+      "bytes": 469693,
+      "sha256": "b64dd15eaf492c5f7ad635eb59ac8fe787aca5ae75b3378ebbe73adf282b3e5d",
+      "saved_utc": "2026-12-17T14:43:16.996201569+00:00"
+    },
+    "industry-2026-10-08.csv": {
+      "bytes": 469900,
+      "sha256": "e6fadabf576ba36a01111b4381ee22f1144d1f31dedc5d74961d38b0bf75fddf",
+      "saved_utc": "2026-12-17T14:45:37.865840289+00:00"
+    },
+    "industry-2026-10-12.csv": {
+      "bytes": 469975,
+      "sha256": "b6b560468b1660e7662dcfe479f67985dbb425f4d87a1f00bbd802506fde8a90",
+      "saved_utc": "2026-12-17T14:44:03.672080476+00:00"
+    },
+    "industry-2026-10-19.csv": {
+      "bytes": 470119,
+      "sha256": "4c23b9cb17131796efa5b1e68f129504b24976fb0e822d866fa5e6ac1a141bcd",
+      "saved_utc": "2026-12-17T14:44:28.857059551+00:00"
+    },
+    "industry-2026-10-26.csv": {
+      "bytes": 470183,
+      "sha256": "cbf5c5f8f8761eeec44d2e38d41e58f0b9051f1ea29948f3234b8240641d481c",
+      "saved_utc": "2026-12-17T14:46:03.402927746+00:00"
+    },
+    "industry-2026-10-30.csv": {
+      "bytes": 470183,
+      "sha256": "cbf5c5f8f8761eeec44d2e38d41e58f0b9051f1ea29948f3234b8240641d481c",
+      "saved_utc": "2026-12-17T14:44:50.575558412+00:00"
+    },
+    "industry-2026-11-02.csv": {
+      "bytes": 470150,
+      "sha256": "7a85dc9e851cd890d7d7cded7bf917132150eaf7d3db9e9deca3a08f3aaf6988",
+      "saved_utc": "2026-12-17T14:46:24.048768661+00:00"
+    },
+    "industry-2026-11-09.csv": {
+      "bytes": 470235,
+      "sha256": "e7380d87bdb71e377b9d5045e1ddc2ce90879b1a28259e8a487dca8e6064d88e",
+      "saved_utc": "2026-12-17T14:46:42.739260900+00:00"
+    },
+    "industry-2026-11-16.csv": {
+      "bytes": 470260,
+      "sha256": "750d9234505995008bca69d6cf364df308b65a73d2310ecb9eae1d7fab4a6cf1",
+      "saved_utc": "2026-12-17T14:47:07.321523010+00:00"
+    },
+    "industry-2026-11-23.csv": {
+      "bytes": 470264,
+      "sha256": "0f87d98a79c45708fa277368ba32175c0f6f9416bbc33dee73266fa20aaa8c54",
+      "saved_utc": "2026-12-17T14:47:32.018584636+00:00"
+    },
+    "industry-2026-11-30.csv": {
+      "bytes": 470258,
+      "sha256": "d117bf4517b5ca4481df9993c32d33e6b47fb5e8c65c951f882467fb2f361fb7",
+      "saved_utc": "2026-12-17T14:47:51.498004890+00:00"
+    },
+    "industry-2026-12-07.csv": {
+      "bytes": 470315,
+      "sha256": "7513b48c6a0ce5d36c6d6b6e8c6ba773febd5968c4820b6ab4ed9753a42816aa",
+      "saved_utc": "2026-12-17T14:48:18.512346661+00:00"
+    },
+    "industry-2026-12-14.csv": {
+      "bytes": 470308,
+      "sha256": "58ed478ba1e7d0e54a811591e458b80549d8ae3f19585bbe82bac99bd6afb77f",
+      "saved_utc": "2026-12-17T14:48:38.482116241+00:00"
+    },
+    "industry-2026-12-17.csv": {
+      "bytes": 470308,
+      "sha256": "58ed478ba1e7d0e54a811591e458b80549d8ae3f19585bbe82bac99bd6afb77f",
+      "saved_utc": "2026-12-17T14:45:20.997650784+00:00"
+    },
+    "listing-sse.pdf": {
+      "bytes": 397518,
+      "sha256": "78a88f3f0fee3e1ca3cc261161c4293340b3bdd0e45c06f860522f0fb4f1e274",
+      "saved_utc": "2026-12-17T14:38:11.020450731+00:00"
+    },
+    "midea.pdf": {
+      "bytes": 205735,
+      "sha256": "a63ad742c8ca414d24622c3028ed67e19ac8917217d769e7ee5cb1c7affb1b72",
+      "saved_utc": "2026-12-17T14:38:56.581998268+00:00"
+    },
+    "swap-sse.pdf": {
+      "bytes": 504183,
+      "sha256": "bd077a75ddc47e462b925f5b041bd0ba9f45587a9c070d57d39c9b58a8cf7b3d",
+      "saved_utc": "2026-12-17T14:38:11.020596190+00:00"
+    },
+    "tcl.pdf": {
+      "bytes": 139243,
+      "sha256": "c641b7a9957f840b72d3f65271d7c9e71468dcdebb807ee10bf0b2dee06ffdef",
+      "saved_utc": "2026-12-17T14:38:56.547002919+00:00"
+    },
+    "weichai.pdf": {
+      "bytes": 164847,
+      "sha256": "2a13d966fe7f12e47567defd047436762aee4cce95e292fb06ef6be05850e601",
+      "saved_utc": "2026-12-17T14:38:56.573043431+00:00"
+    }
+  }
+}
