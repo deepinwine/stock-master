@@ -22,8 +22,8 @@ assert "weights_uncertified" in gaps({"last_weight": "2026-12-31"}, "2026-12-31"
 
 ### 任务 2：入场状态
 
-- [ ] 新建 tests/test_asymmetric.py，运行 `python -m pytest tests/test_asymmetric.py -q` 确认缺少状态模块。测试 5 日窗口、宽度严格过半、撤销、首月从防御开始。
-- [ ] 新建 fishbowl/asymmetric.py。只在防御时检查附加条件；先合并目标再控波动。复跑测试通过，提交 `feat(策略): 实现非对称入场与分批加仓`。
+- [x] 新建 tests/test_asymmetric.py，运行 `python -m pytest tests/test_asymmetric.py -q` 确认缺少状态模块。测试 5 日窗口、宽度严格过半、撤销、首月从防御开始。
+- [x] 新建 fishbowl/asymmetric.py。只在防御时检查附加条件；先合并目标再控波动。复跑测试通过，提交 `feat(策略): 实现非对称入场与分批加仓`。
 
 ```python
 from fishbowl.asymmetric import advance
