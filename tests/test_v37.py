@@ -51,3 +51,11 @@ def test_signal_audit_keeps_both_indicators_and_stages():
     assert table.columns.is_unique and table.shape == (1, 16)
     assert table.trend.item() == "defense" and table.breadth.item() == "attack"
     assert table.signal_breadth.item() == 0.6 and not table.signal_trend.item()
+
+
+def test_august_cash_resets_staging():
+    from fishbowl.v37 import august_paths
+
+    days = pd.to_datetime(["2026-06-30", "2026-07-31"])
+    state = pd.DataFrame(dict(base=True, trend=True, breadth=0.7), index=days)
+    assert august_paths(state)["switch_step"] == {days[-1]: "mix"}

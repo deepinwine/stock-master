@@ -39,6 +39,8 @@ def common(panel, sides, ref, routes, original, *, hku=None, double=False):
     )
     cfg = stress(Config()) if double else Config()
     days = sorted(ref)
+    if not pd.DatetimeIndex(days).isin(original.daily.index).all():
+        raise ValueError("Incomplete opportunity window")
     original_plan = {d: sides[ref[d]][d] for d in days}
     rows = []
     cache = {}
@@ -48,7 +50,8 @@ def common(panel, sides, ref, routes, original, *, hku=None, double=False):
             stop = event["end"] or event["month"]
             info = dict(variant=name, double=double, **event)
             if stop is None:
-                rows.append(dict(**info, window="month", complete=False))
+                for window in ("month", "episode"):
+                    rows.append(dict(**info, window=window, complete=False))
                 continue
             span = [d for d in days if s <= d < stop]
 

@@ -57,6 +57,13 @@ def test_common_prefix_and_skipped_opportunity():
             assert r["candidate_return"] == r["defense_return"]
         else:
             assert r["gain_pnl"] == 0
+    truncated = {dates[0]: "defense", dates[1]: "attack"}
+    pending = common(panel, sides, truncated, {"switch": truncated}, result)
+    assert [(r["window"], r["complete"]) for r in pending] == [("month", False), ("episode", False)]
+    missing = dict(ref)
+    missing[d[-1] + pd.Timedelta(days=1)] = missing.pop(d[-1])
+    with pytest.raises(ValueError, match="window"):
+        common(panel, sides, missing, {"switch": missing}, result)
     result.daily.at[d[2], "cash"] += 1
     with pytest.raises(ValueError, match="prefix"):
         common(panel, sides, ref, {"trial": trial}, result)

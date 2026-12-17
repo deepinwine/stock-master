@@ -14,7 +14,7 @@ from .counterfactual import replay
 from .coverage36 import inventory
 from .forward import GOALS
 from .intake import inspect_extra
-from .observation import observe
+from .observation import SIGNAL, observe
 from .opportunities import common
 from .universe import snapshots
 from .v3 import FOLDS, WINDOWS, measure, save, simulate
@@ -172,6 +172,10 @@ def rolling(panel, state, sides, out, hku):
     pd.concat(traces).to_csv(out / "origin_paths.csv", index_label="date")
 
 
+def august_paths(state):
+    return paths(state.loc[[SIGNAL]])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=Path("data"))
@@ -215,7 +219,7 @@ def main(argv=None):
         d = simulate(panel, order, start="2026-01-01", hku=hku).daily
         partial.append(dict(variant=name, window="observation", **measure(d, 2026, 2026)))
     save_summary(partial, out, "observation")
-    august = observe(args.data, obs, out, hku)
+    august = observe(args.data, orders_for(sides, august_paths(state)), out, hku)
     rolling(panel, state, sides, out, hku)
     packages = ["numpy", "pandas", "lightgbm", "duckdb"] + (["hikyuu"] if hku else [])
     meta = dict(
