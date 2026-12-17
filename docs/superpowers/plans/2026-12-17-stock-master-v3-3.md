@@ -12,8 +12,8 @@
 
 ### 任务 1：排名和预测诊断
 
-- [ ] 创建 tests/test_rotation.py，核验不足 5 只及缺行业的回退、行业等权排序、平分、未来数据不变性和标签截止。执行 `python -m pytest tests/test_rotation.py -q` 确认缺实现时失败。
-- [ ] 创建 fishbowl/rotation.py，按月生成四列排名与覆盖；先定五分组再过滤未兑现标签，另算秩相关。复跑同一测试，通过后提交。
+- [x] 创建 tests/test_rotation.py，核验不足 5 只及缺行业的回退、行业等权排序、平分、未来数据不变性和标签截止。执行 `python -m pytest tests/test_rotation.py -q` 确认缺实现时失败。
+- [x] 创建 fishbowl/rotation.py，按月生成四列排名与覆盖；先定五分组再过滤未兑现标签，另算秩相关。复跑同一测试，通过后提交。
 
 ```python
 def percentile(x):
