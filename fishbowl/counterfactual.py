@@ -16,7 +16,7 @@ def _same_prefix(actual, stay, signal):
             raise ValueError("Orders or holdings prefix mismatch")
 
 
-def _metrics(panel, result, signal, end, cfg):
+def _metrics(openings, result, signal, end, cfg):
     d = result.daily.loc[signal:end]
     nav = d.nav
     initial = nav.iloc[0]
@@ -24,7 +24,7 @@ def _metrics(panel, result, signal, end, cfg):
     fills = orders[(orders.date > signal) & (orders.date <= end) & (orders.status == "filled")]
     stamp = slip = 0.0
     for f in fills.itertuples():
-        opening = panel.bars.at[(f.date, f.code), "open"]
+        opening = openings.at[f.date, f.code]
         if not np.isfinite(opening) or opening <= 0:
             raise ValueError("Missing opening price")
         sell = f.side == "sell"
@@ -52,6 +52,10 @@ def _metrics(panel, result, signal, end, cfg):
 
 def replay(panel, sides, route, actual, *, hku=None, double=False):
     """Keys are unscaled sleeve names; sides holds the baskets of one risk tier."""
+    symbols = panel.symbols or list(panel.bars["open"].unstack().columns)
+    openings = pd.DataFrame(
+        panel.quotes["open"], index=panel.benchmark.index, columns=symbols, copy=False
+    )
     days = sorted(route)
     cfg = stress(Config()) if double else Config()
     events = []
@@ -81,8 +85,8 @@ def replay(panel, sides, route, actual, *, hku=None, double=False):
             initial_nav=actual.daily.at[day, "nav"],
             sessions=len(actual.daily.loc[day:end]) - 1,
         )
-        a = _metrics(panel, actual, day, end, cfg)
-        b = _metrics(panel, stay, day, end, cfg)
+        a = _metrics(openings, actual, day, end, cfg)
+        b = _metrics(openings, stay, day, end, cfg)
         for key, value in a.items():
             row["actual_" + key] = value
             row["stay_" + key] = b[key]

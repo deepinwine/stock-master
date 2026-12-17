@@ -80,3 +80,25 @@ def test_zero_events_have_no_win_rate():
     rows = aggregate([])
     assert len(rows) == 2
     assert all(r["events"] == 0 and pd.isna(r["win_rate"]) for r in rows)
+
+
+def test_packed_quotes_use_full_calendar_not_account_offset():
+    import numpy as np
+
+    from fishbowl.counterfactual import replay
+
+    panel, sides, route, actual = account()
+    cal = panel.benchmark
+    packed = Panel(
+        pd.DataFrame(),
+        {},
+        {},
+        pd.concat([pd.Series(100.0, index=[cal.index[0] - pd.Timedelta(days=1)]), cal]),
+        symbols=list("CBA"),
+    )
+    packed.quotes = {k: np.vstack([np.zeros(3), v[:, ::-1]]) for k, v in panel.quotes.items()}
+    packed.quotes["open"][:, 1] = 11.0
+    packed.quotes["open"][3, :] = 7.0
+    row, _ = replay(packed, sides, route, actual)
+    assert row["actual_slip"] == pytest.approx(499.50)
+    assert row["stay_slip"] > row["actual_slip"]
