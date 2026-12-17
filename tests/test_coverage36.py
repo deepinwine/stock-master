@@ -33,3 +33,13 @@ def test_nonempty_output_is_never_reused(tmp_path):
     with pytest.raises(SystemExit) as error:
         main(["--weights", "unused", "--out", str(tmp_path)])
     assert error.value.code == 2
+
+
+def test_page_fingerprint_includes_raw_disclosure_dates(tmp_path):
+    from fishbowl.coverage36 import page_fingerprint
+
+    file = tmp_path / "2025-1.json"
+    file.write_text('{"notice":"2026-04-15","updated":"2026-04-30"}')
+    before = page_fingerprint(tmp_path)
+    file.write_text('{"notice":"2026-04-16","updated":"2026-04-30"}')
+    assert before != page_fingerprint(tmp_path)

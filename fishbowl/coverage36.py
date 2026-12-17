@@ -73,6 +73,12 @@ def calendar_and_members(archive):
     return calendar, dates
 
 
+def page_fingerprint(folder):
+    pages = sorted(path for year in YEARS for path in folder.glob(f"{year}-*.json"))
+    joined = "".join(f"{p.name} {digest(p)}\n" for p in pages)
+    return len(pages), hashlib.sha256(joined.encode()).hexdigest()
+
+
 def inventory(folder, weights, reports, increment):
     import duckdb
 
@@ -104,12 +110,14 @@ def inventory(folder, weights, reports, increment):
         supplement = extension(old, tri(increment), calendar)
         files["tri_supplement"] = digest(increment)
     annual = pd.concat([load_year(reports, y) for y in YEARS], ignore_index=True)
+    pages, files["annual_raw"] = page_fingerprint(reports)
     files["annual_normalized"] = hashlib.sha256(annual.to_csv(index=False).encode()).hexdigest()
     return dict(
         inputs=files,
         latest=dates,
         supplement=supplement,
         filings=len(annual),
+        filing_pages=pages,
         fiscal_end=str(annual.period.max().date()),
         latest_available=str(annual.available.max().date()),
         freeze=FREEZE,
