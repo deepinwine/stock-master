@@ -61,10 +61,22 @@ def top_fifth(sample):
     return labels.astype(int).reindex(sample.index)
 
 
-def predictions(x, *, binary=False):
+def response(sample, target):
+    if target == "rank":
+        return sample.target.groupby(sample.date).rank(pct=True) - 0.5
+    if target == "return":
+        return sample.target
+    if target == "loss":
+        return (-sample.target).clip(lower=0)
+    raise ValueError(f"Unknown regression target: {target}")
+
+
+def predictions(x, *, binary=False, target="rank", features=FEATURES):
     import lightgbm as lgb
 
-    matrix = x[FEATURES].groupby(x.date).rank(pct=True)
+    if binary and target != "rank":
+        raise ValueError("Cannot combine a regression target with classification")
+    matrix = x[features].groupby(x.date).rank(pct=True)
     result = pd.Series(np.nan, index=x.index)
     log = []
     for year in range(2017, x.date.dt.year.max() + 1):
@@ -72,9 +84,7 @@ def predictions(x, *, binary=False):
         test = x.index[x.date.dt.year == year]
         if sample.date.nunique() < 12 or not len(test):
             raise ValueError(f"Missing training or prediction months: {year}")
-        labels = (
-            top_fifth(sample) if binary else sample.target.groupby(sample.date).rank(pct=True) - 0.5
-        )
+        labels = top_fifth(sample) if binary else response(sample, target)
         data = lgb.Dataset(matrix.loc[sample.index], label=labels)
         model = lgb.train(
             dict(

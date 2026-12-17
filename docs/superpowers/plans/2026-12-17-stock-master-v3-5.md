@@ -12,8 +12,8 @@
 
 ### 任务 1：预测与年报
 
-- [ ] 新增 tests/test_dual.py，执行 `python -m pytest tests/test_dual.py -q` 确认缺少目标参数和双模型模块。检验负收益、同日披露、过期、未来标签扰动和预测池一致。
-- [ ] 修改 fishbowl/models.py 的 predictions，复用 training 过滤后的样本；创建 fishbowl/dual.py，以 filings.align 对齐年报并计算覆盖。复跑测试和 tests/test_models.py 后提交。
+- [x] 新增 tests/test_dual.py，执行 `python -m pytest tests/test_dual.py -q` 确认缺少目标参数和双模型模块。检验负收益、同日披露、过期、未来标签扰动和预测池一致。
+- [x] 修改 fishbowl/models.py 的 predictions，复用 training 过滤后的样本；创建 fishbowl/dual.py，以 filings.align 对齐年报并计算覆盖。复跑测试和 tests/test_models.py 后提交。
 
 ```python
 import pandas as pd
