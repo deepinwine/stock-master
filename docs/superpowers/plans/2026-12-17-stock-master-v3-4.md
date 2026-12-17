@@ -12,8 +12,8 @@
 
 ### 任务 1：预测与分组
 
-- [ ] 独立运行下方 v3.1 命令，逐表对照 docs/v31/。在 tests/test_conviction.py 固定同分规则、月度分组、缺失收益不补位与训练截止，执行 `python -m pytest tests/test_conviction.py -q`，预期缺失新接口。
-- [ ] 修改 fishbowl/models.py 的 predictions 增加可选二分类；新增 fishbowl/conviction.py，先按分数降序和代码升序选前十，再与已兑现收益对齐。复跑同一命令，预期全部通过。提交预测模块和测试。
+- [x] 独立运行下方 v3.1 命令，逐表对照 docs/v31/。在 tests/test_conviction.py 固定同分规则、月度分组、缺失收益不补位与训练截止，执行 `python -m pytest tests/test_conviction.py -q`，预期缺失新接口。
+- [x] 修改 fishbowl/models.py 的 predictions 增加可选二分类；新增 fishbowl/conviction.py，先按分数降序和代码升序选前十，再与已兑现收益对齐。复跑同一命令，预期全部通过。提交预测模块和测试。
 
 ```python
 order = sample.sort_values(["date", "target", "code"], ascending=[True, False, True])

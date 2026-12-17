@@ -53,7 +53,15 @@ def training(x, year):
     return x.loc[ok]
 
 
-def predictions(x):
+def top_fifth(sample):
+    """Binary target on known outcomes, aligned with the original feature rows."""
+    order = sample.sort_values(["date", "target", "code"], ascending=[True, False, True])
+    groups = order.groupby("date")
+    labels = groups.cumcount() * 5 < groups.target.transform("size")
+    return labels.astype(int).reindex(sample.index)
+
+
+def predictions(x, *, binary=False):
     import lightgbm as lgb
 
     matrix = x[FEATURES].groupby(x.date).rank(pct=True)
@@ -64,11 +72,13 @@ def predictions(x):
         test = x.index[x.date.dt.year == year]
         if sample.date.nunique() < 12 or not len(test):
             raise ValueError(f"Missing training or prediction months: {year}")
-        labels = sample.target.groupby(sample.date).rank(pct=True) - 0.5
+        labels = (
+            top_fifth(sample) if binary else sample.target.groupby(sample.date).rank(pct=True) - 0.5
+        )
         data = lgb.Dataset(matrix.loc[sample.index], label=labels)
         model = lgb.train(
             dict(
-                objective="regression",
+                objective="binary" if binary else "regression",
                 learning_rate=0.05,
                 num_leaves=15,
                 min_data_in_leaf=50,
