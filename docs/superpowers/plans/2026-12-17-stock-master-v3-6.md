@@ -12,8 +12,8 @@
 
 ### 任务 1：逐次切换
 
-- [ ] 新建 tests/test_counterfactual.py，运行 `python -m pytest tests/test_counterfactual.py -q` 确认缺少重放功能。用三个月信号验证首次建仓排除、原方向换新股票、期末缺月，以及成交成本。
-- [ ] 新建 fishbowl/counterfactual.py。以信号收盘为基点，从原账户起点回放，核对成交、持仓、现金。只计之后实际成交的税费与滑点，分别计算两侧净值路径、回撤与差额。
+- [x] 新建 tests/test_counterfactual.py，运行 `python -m pytest tests/test_counterfactual.py -q` 确认缺少重放功能。用三个月信号验证首次建仓排除、原方向换新股票、期末缺月，以及成交成本。
+- [x] 新建 fishbowl/counterfactual.py。以信号收盘为基点，从原账户起点回放，核对成交、持仓、现金。只计之后实际成交的税费与滑点，分别计算两侧净值路径、回撤与差额。
 
 ```python
 import pandas as pd
@@ -22,7 +22,7 @@ assert round((nav / nav.cummax() - 1).min(), 5) == -.10
 assert round(nav.iloc[-1] / nav.iloc[0] - 1, 5) == .10
 ```
 
-- [ ] 重跑同一测试要求全绿，提交 `feat(归因): 增加逐月同账户切换重放`。
+- [x] 重跑同一测试要求全绿，提交 `feat(归因): 增加逐月同账户切换重放`。
 
 ### 任务 2：两档各四组
 
