@@ -28,7 +28,8 @@ def _metrics(openings, result, signal, end, cfg):
         if not np.isfinite(opening) or opening <= 0:
             raise ValueError("Missing opening price")
         sell = f.side == "sell"
-        gross = round(f.price * f.quantity, 2)
+        # itertuples converts the engine's NumPy scalars to Python floats.
+        gross = round(np.float64(f.price) * f.quantity, 2)
         if sell:
             stamp += round(gross * cfg.stamp, 2)
         slip += (opening * f.quantity - gross) * (1 if sell else -1)

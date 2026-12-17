@@ -102,3 +102,19 @@ def test_packed_quotes_use_full_calendar_not_account_offset():
     row, _ = replay(packed, sides, route, actual)
     assert row["actual_slip"] == pytest.approx(499.50)
     assert row["stay_slip"] > row["actual_slip"]
+
+
+def test_fractional_lot_gross_uses_engine_rounding():
+    from fishbowl.counterfactual import _metrics
+    from fishbowl.selection import Config
+
+    panel, _, route, actual = account()
+    signal, end = sorted(route)[1:]
+    sell = actual.orders.side.eq("sell")
+    actual.orders = actual.orders.loc[sell].copy()
+    actual.orders["quantity"] = 1010
+    actual.orders["price"] = 2.9985
+    opening = panel.bars["open"].unstack()
+    opening["A"] = 3.0
+    row = _metrics(opening, actual, signal, end, Config())
+    assert row["slip"] == pytest.approx(3030 - 3028.48)
