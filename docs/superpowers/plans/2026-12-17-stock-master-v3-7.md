@@ -12,8 +12,8 @@
 
 ### 任务 1：数据先行
 
-- [ ] 在 data/increments/20261217 独立收集 Qlib 成分包、沪深 300 价格与全收益、可用的日线和行业。用 tests/test_intake.py 构造日期错位、同日冲突、旧快照不可覆盖；运行 `python -m pytest tests/test_intake.py -q` 看缺模块失败。
-- [ ] 新建 fishbowl/intake.py，核对重叠日、证券覆盖、指纹及日期。缺项不进入盲测。复跑原命令和 tests/test_coverage36.py，全部通过，提交 `feat(数据): 隔离核验前瞻增量`。
+- [x] 在 data/increments/20261217 独立收集 Qlib 成分包、沪深 300 价格与全收益、可用的日线和行业。用 tests/test_intake.py 构造日期错位、同日冲突、旧快照不可覆盖；运行 `python -m pytest tests/test_intake.py -q` 看缺模块失败。
+- [x] 新建 fishbowl/intake.py，核对重叠日、证券覆盖、指纹及日期。缺项不进入盲测。复跑原命令和 tests/test_coverage36.py，全部通过，提交 `feat(数据): 隔离核验前瞻增量`。
 
 ```python
 from fishbowl.coverage36 import gaps
