@@ -26,8 +26,8 @@ assert round(nav.iloc[-1] / nav.iloc[0] - 1, 5) == .10
 
 ### 任务 2：两档各四组
 
-- [ ] 新建 tests/test_v36.py。运行 `python -m pytest tests/test_v36.py -q` 确认缺少组合构建。验证同档候选、信号月份、年度滞后以及四项验收。
-- [ ] 创建 fishbowl/v36.py，调用 ranked、plan、scaled、choose。2017 年起复验六组旧账户，2020 年起八组均现金起步。年度规则仅当年首个月末变化，另跑接续旧仓。两档各自判断，不重选压力测试规则。
+- [x] 新建 tests/test_v36.py。运行 `python -m pytest tests/test_v36.py -q` 确认缺少组合构建。验证同档候选、信号月份、年度滞后以及四项验收。
+- [x] 创建 fishbowl/v36.py，调用 ranked、plan、scaled、choose。2017 年起复验六组旧账户，2020 年起八组均现金起步。年度规则仅当年首个月末变化，另跑接续旧仓。两档各自判断，不重选压力测试规则。
 
 ```python
 from fishbowl.v32 import ORIGINS
@@ -36,7 +36,7 @@ assert len(ORIGINS) * 8 == 296
 assert not meets(dict(cagr=.1999999, sharpe=.8, max_dd=-.15))
 ```
 
-- [ ] 复跑测试及 tests/test_counterfactual.py 通过，提交 `feat(策略): 比较两档八组选择机制`。
+- [x] 复跑测试及 tests/test_counterfactual.py 通过，提交 `feat(策略): 比较两档八组选择机制`。
 
 ### 任务 3：审计与回测入口
 
