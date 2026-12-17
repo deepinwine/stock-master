@@ -1,0 +1,12 @@
+{
+  "simulation": "d86499f24a6b378eb5a2af74bcb74f68f288b406",
+  "verification": "292ec8de77350f419581281872c9b6388631e34a",
+  "historical_windows": 120,
+  "cash_accounts": 24,
+  "cash_starts": 444,
+  "opportunities": 8,
+  "paired_rows": 384,
+  "events": 432,
+  "pending": 24,
+  "accepted": 0
+}

@@ -1,0 +1,45 @@
+{
+  "inputs": {
+    "market.duckdb": "95601e2f1f5b62595a80e735a52da3a64c7446ebe7f8c984e3394b96f90e4778",
+    "tri.json": "c38c946010c0f24d970f277b2192ab1ef72548e9139f3fc2d8c85ffd5fb59819",
+    "qlib_bin.tar.gz": "c04323d539e11634b2028660f8b8378cd6b4c4eac675ea12e5abebc0d713fa71",
+    "weights": "68ac618dc4bf259347252974b210b9e88078c4255591e9c5c5030149fa9f38ec",
+    "annual_raw": "41531a3ad01e568840c8274cf597c09c35b04f27663cb884d42d7bbf16e13d8a",
+    "annual_normalized": "4d83c815a0abf5d6dcdfd0f3e22ac173a194c1239544e2b71cf6c18ac89e2dcc"
+  },
+  "latest": {
+    "csi1000": "2026-12-15",
+    "csi300": "2026-12-15",
+    "csi500": "2026-12-15",
+    "qlib_calendar": "2026-12-15",
+    "bars": "2026-09-24",
+    "calendar": "2026-09-24",
+    "price": "2026-09-24",
+    "industry": "2026-09-24",
+    "last_weight": "2026-08-12",
+    "tri": "2026-09-24"
+  },
+  "supplement": null,
+  "filings": 62081,
+  "filing_pages": 130,
+  "fiscal_end": "2025-12-31",
+  "latest_available": "2026-12-15",
+  "freeze": "2026-12-17",
+  "earliest_signal_month": "2026-12",
+  "holdout_months": 0,
+  "blind_test": "not_run",
+  "blockers": [
+    "weights_uncertified",
+    "members_unverified",
+    "filing_vintages_unverified",
+    "csi1000",
+    "csi300",
+    "csi500",
+    "qlib_calendar",
+    "bars",
+    "calendar",
+    "price",
+    "industry",
+    "tri"
+  ]
+}

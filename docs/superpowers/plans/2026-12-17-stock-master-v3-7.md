@@ -46,12 +46,13 @@ assert not meets(dict(cagr=.199999, sharpe=.8, max_dd=-.15))
 
 ### 任务 4：验证和发布
 
-- [ ] 按仓库布局运行以下命令。核验 12 组各四项、双倍费、444 个现金账户、重放净损益与 v3.6 双基线；逐项核实 v3.1、v3.2 参照数和前瞻缺口。
+- [x] 按仓库布局运行以下命令。依审查建议，历史账户与最终增量审计分两次执行，后者在采集退出后运行，避免将采集中间状态归档。核验 12 组各四项、双倍费、444 个现金账户、重放净损益与 v3.6 双基线；逐项核实 v3.1、v3.2 参照数和前瞻缺口。
 
 ```bash
-python -m fishbowl.v37 --data data --weights data/stock.db --reports data/annual --extra data/increments/20261217 --out outputs/v37 --hku
+python -m fishbowl.v37 --data data --weights data/stock.db --reports data/annual --out outputs/release37 --hku
+python -m fishbowl.verify37 --run outputs/release37 --data data --weights data/stock.db --extra data/increments/20261217 --out outputs/audit37
 python -m pytest -q
 ruff check fishbowl tests
 ```
 
-- [ ] 新增 docs/v3.7.md 与 docs/v37/ 汇总及明细，更新 README.md、CHANGELOG.md，核对链接、隐私和归档字节。提交 `docs(研究): 发布非对称切换验证报告`。运行 `git push -u origin codex/stock-master-v3-7` 并核对远端，不改主线。
+- [x] 新增 docs/v3.7.md 与 docs/v37/ 汇总及明细，更新 README.md、CHANGELOG.md，核对链接、隐私和归档字节。提交 `docs(研究): 发布非对称切换验证报告`。运行 `git push -u origin codex/stock-master-v3-7` 并核对远端，不改主线。

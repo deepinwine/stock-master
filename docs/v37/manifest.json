@@ -1,0 +1,112 @@
+{
+  "commit": "d86499f24a6b378eb5a2af74bcb74f68f288b406",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "lightgbm": "4.6.0",
+    "duckdb": "2.0.1",
+    "hikyuu": "3.0.3"
+  },
+  "policies": 12,
+  "origins": 444,
+  "goals": {
+    "cagr": 0.2,
+    "sharpe": 0.8,
+    "max_dd": -0.15
+  },
+  "checks": {
+    "switch": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "switch_step": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "trend": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "trend_step": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "breadth": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "breadth_step": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "switch_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "switch_step_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "trend_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "trend_step_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "breadth_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    },
+    "breadth_step_vol": {
+      "validation": false,
+      "test": true,
+      "all": false,
+      "cash": false,
+      "accepted": false
+    }
+  },
+  "august": {
+    "available": true,
+    "sessions": 21
+  },
+  "blind_test": "not_run",
+  "rows": 239400,
+  "symbols": 3435,
+  "sessions": 2325,
+  "months": 115
+}
