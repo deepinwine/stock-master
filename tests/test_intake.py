@@ -72,3 +72,23 @@ def test_matching_missing_volume_is_not_zero():
         False,
         True,
     ]
+
+
+def test_official_file_only_valid_on_printed_day():
+    from fishbowl.intake import official
+
+    x = pd.DataFrame(
+        {
+            "日期Date": ["20261217"],
+            "指数代码 Index Code": ["000300"],
+            "成份券代码Constituent Code": ["000001"],
+            "交易所Exchange": ["深圳证券交易所"],
+        }
+    )
+    assert official(x, "000300", 1, "20261217") == {"SZ000001"}
+    with pytest.raises(ValueError, match="snapshot"):
+        official(x, "000300", 1, "20261216")
+    with pytest.raises(ValueError, match="snapshot"):
+        official(x, "000905", 1, "20261217")
+    with pytest.raises(ValueError, match="snapshot"):
+        official(pd.concat([x, x]), "000300", 2, "20261217")

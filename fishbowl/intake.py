@@ -131,6 +131,22 @@ def _file(path):
     )
 
 
+def official(frame, code, size, day):
+    tickers = frame["成份券代码Constituent Code"]
+    market = frame["交易所Exchange"].map({"深圳证券交易所": "SZ", "上海证券交易所": "SH"})
+    names = market + tickers
+    if (
+        len(names) != size
+        or names.isna().any()
+        or not names.is_unique
+        or not names.str.fullmatch(r"(?:SH6|SZ[03])\d{5}").all()
+        or not frame["日期Date"].eq(day).all()
+        or not frame["指数代码 Index Code"].eq(code).all()
+    ):
+        raise ValueError("Invalid CSI snapshot")
+    return set(names)
+
+
 def inspect_extra(folder, extra, out):
     import duckdb
 
@@ -163,6 +179,20 @@ def inspect_extra(folder, extra, out):
         )
     )
     by_date = members.groupby("date").code.agg(set).to_dict()
+    changes = {}
+    pools = {"000300": 300, "000905": 500, "000852": 1000}
+    if any((extra / f"{code}cons.xls").exists() for code in pools):
+        current = set()
+        for code, size in pools.items():
+            path = extra / f"{code}cons.xls"
+            files[path.name] = _file(path)
+            names = official(pd.read_excel(path, dtype=str), code, size, "20261217")
+            prior = members[(members.date == qdays[-1]) & (members.pool == str(size))]
+            if current & names:
+                raise ValueError("Overlapping snapshots")
+            changes[code] = len(names - set(prior.code))
+            current.update(names)
+        by_date[pd.Timestamp("2026-12-17")] = current
     price = pd.DataFrame(json.loads((extra / "000300.json").read_bytes())["data"])
     if not price.indexCode.eq("000300").all():
         raise ValueError("Wrong index")
@@ -219,6 +249,7 @@ def inspect_extra(folder, extra, out):
         index_added=added,
         overlap=checks,
         qlib_checked=len(qdays),
+        official_20261217_additions_vs_last_qlib=changes,
         member_revisions=revisions,
         bar_sessions=sum(r["bars"] > 0 for r in coverage),
         status="audit_only",
