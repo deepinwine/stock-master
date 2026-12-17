@@ -216,6 +216,17 @@ def test_decomposition_full_pairs_only_by_realization_year_and_without_top(tmp_p
     assert not row.positive_without_top
 
 
+def test_roundoff_after_removing_only_contributor_is_not_positive():
+    from fishbowl.attribution39 import _pair
+
+    columns = ["allocation", "selection", "cash", "excess"]
+    a = pd.DataFrame([[0.1, 0.2, 0.0, 0.1 + 0.2]], columns=columns)
+    effects = pd.DataFrame({"I": [0.3, 0.0]}, index=pd.MultiIndex.from_tuples([("a", 0), ("b", 0)]))
+    row = _pair(a, a * 0, effects, "a", "b")
+    assert not row["positive_without_top"]
+    assert row["without_top"] == 0
+
+
 def test_reject_inconsistent_realization_dates(tmp_path):
     from fishbowl.attribution39 import diagnose
 

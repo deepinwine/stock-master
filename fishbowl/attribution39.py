@@ -108,6 +108,9 @@ def _pair(a, b, effects, name, ref):
     average = sector.dropna(axis=1, how="all").fillna(0).mean()
     top = average.idxmax()
     net = result["excess_diff"] - average[top]
+    # 与收益分解的误差容限一致，避免将舍入残差报告为正贡献。
+    if abs(net) <= 1e-12:
+        net = 0.0
     return dict(
         **result,
         top_industry=top,
